@@ -44,7 +44,7 @@ For a named product, acquire its actual logo, app screenshots or published foota
 
 ## Reusable motion and sound
 
-Reuse 19 basic animations, 19 compound source shots and 12 text-led graphics. Choose a transition at a change of claim, step or evidence. See the [plan contract](.agents/skills/muse-video-producer/references/plan-contract.md) for exact fields. In Remotion Studio, open `MuseLibraryReel` to see the new designs together, `TransitionAudition` to preview a specific direction, or `StudioSoundAudition` to play an individual WAV.
+Reuse 19 basic animations, 19 compound source shots and 12 text-led graphics. Clean cuts are the default, with in-shot motion to keep evidence visible. Choose a named transition when it clarifies the relationship between two shots. See the [archive motion review](.agents/skills/insiderforce-motion-engine/references/archive-motion-review.md) and the [plan contract](.agents/skills/muse-video-producer/references/plan-contract.md). In Remotion Studio, use `TransitionAudition` or `StudioSoundAudition` to preview an individual effect.
 
 The production stage uses monochrome typography and graphics around actual screenshots and footage. See the [reference study](.agents/skills/insiderforce-motion-engine/references/monochrome-reference.md) for the frame timings and how to review the edit.
 

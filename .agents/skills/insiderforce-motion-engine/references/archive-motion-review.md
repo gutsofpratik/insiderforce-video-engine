@@ -1,0 +1,22 @@
+# InsiderForce archive motion review
+
+ReelMimic processed the full length of all 87 locally archived Shorts, covering 126 minutes and 32 seconds. Reanimate extracted 2,582 frames across 87 one-second windows. The visual review covered frame strips and six points across the edit for each of 24 selected videos. The [analysis ledger](../../../../analysis/ARCHIVE_MOTION_REVIEW.json) records every video, its detected scene spans, its sampled window and the individual notes from visual review.
+
+## Editing decisions
+
+| Situation | What Muse should do | Reference examples |
+|---|---|---|
+| The narration moves to a different piece of evidence | Cut to the evidence. Let the incoming screenshot or footage settle. Bring the caption in with the spoken words. | [001 at 20.67s](https://www.youtube.com/shorts/23cUNfHdJcc?t=20), [028 at 28.40s](https://www.youtube.com/shorts/SwXcetzsSeI?t=28), [040 at 32.70s](https://www.youtube.com/shorts/9zxDEXFH7cc?t=32) |
+| The next clause explains part of the same source | Keep the actual source on screen. Move the crop on the clause that points to the detail and leave it readable. | [012 at 33.73s](https://www.youtube.com/shorts/ELsXhePjBxI?t=33), [020 at 34.33s](https://www.youtube.com/shorts/jaAI2evZF44?t=34), [058 at 24.63s](https://www.youtube.com/shorts/a7TTgpIWALw?t=24) |
+| The explanation is moving through a visible structure | Carry the same direction or geometry between shots. Use this when the movement itself explains sequence, position, or relationship. | [046 at 18.37s](https://www.youtube.com/shorts/AAtagrbBOto?t=18), [050 at 29.00s](https://www.youtube.com/shorts/5KX8wIu7g_A?t=29), [084 at 32.90s](https://www.youtube.com/shorts/B9UK2acm53s?t=32) |
+| Attention moves decisively from setup to result or summary | Consider a brief defocus or a breath on the neutral stage. Keep either move tied to the spoken beat. | [024 at 35.50s](https://www.youtube.com/shorts/4qIZmI_1Zgs?t=35), [032 at 26.03s](https://www.youtube.com/shorts/MBAwGQTOOe4?t=26), [068 at 38.47s](https://www.youtube.com/shorts/NgDLV0ersV8?t=38) |
+
+Start with clean cuts throughout. During playback, check whether the viewer has enough visual context at each new clause. Use an existing in-shot resource move first for the same object. Add a named handoff if the relationship is still unclear and the move explains it. A cut itself receives no automatic transition cue. Keep the sound cues for type arrival, object movement and visible contact.
+
+The edit should vary how it makes its point. Software walkthroughs often alternate a readable source, a tighter UI view, and a short typography beat. Several later monochrome explainers anchor a shot with one recognizable object, strong scale and a directional shadow. They continue a motif or path across successive scenes. Start with real evidence for software and use a relevant, sourced object for an analogy. [Software walkthrough 046](https://www.youtube.com/shorts/AAtagrbBOto) · [Monochrome explainer 084](https://www.youtube.com/shorts/B9UK2acm53s)
+
+## Method and limits
+
+- ReelMimic revision `0c3bfa108fbd1eb096756d7e863c85240aec08fa` supplied the original video probe, scene detector and shot-level optical-flow and palette analysis. Detection used uncropped, full-length 270-pixel-wide copies at the source frame rate. This pass focused on picture. Its 558 candidate boundaries across 80 clips guide review and do not establish the frequency of any editing technique. [ReelMimic](https://github.com/edenfunf/reelmimic)
+- Reanimate revision `3f7a55a2986a84ca2173e86ee9127eefe31d046d` supplied the 30 fps frame extraction. Each window was centered on the detected boundary closest to 30% of the source duration within range, or an early in-shot point for a clip without a boundary. Twenty-four windows were visually inspected for movement through the boundary and for what stayed visible on either side. Six storyboard frames per selected clip gave additional context across the edit. This is a selected sample. [Reanimate](https://github.com/NiazMorshed2007/reanimate)
+- The cut-first test render used six shots and zero animated between-shot transitions. A source shot held one real documentation screenshot across two clauses and moved from the full page to a crop. Reanimate compared 30 frames for the clean cut and another 30 for the same-source move. The comparison checks the edit pattern with different source artwork.

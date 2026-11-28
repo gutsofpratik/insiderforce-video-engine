@@ -15,29 +15,21 @@ import re
 ROLES={'hook','contrast','mechanism','walkthrough','proof','payoff','bridge','showcase','listicle','reveal','comparison'}
 TRANSITIONS = Path(__file__).resolve().parents[1] / 'remotion-test-v2/src/transitionPresets.catalog.json'
 EDITORIAL = TRANSITIONS.with_name('editorialPresets.catalog.json')
-ROLE_HANDOFF = {
-    'contrast': 'edge-sweep', 'mechanism': 'focus-window', 'walkthrough': 'track-push',
-    'proof': 'scan-gate', 'payoff': 'signal-bridge', 'bridge': 'focus-pull',
-    'showcase': 'tile-cascade', 'listicle': 'staggered-rails', 'reveal': 'lens-aperture',
-    'comparison': 'split-shutter', 'hook': 'ribbon-pass',
-}
 TOKEN=re.compile(r"[\w]+(?:['’][\w]+)?")
 def tokens(text):return TOKEN.findall(text.lower().replace('’',"'"))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def compile_handoff(request, role, index, shot_frames, fps, catalog):
-    if request is None or request == 'cut':
-        return None, None
-    if not index:
-        raise ValueError('A transition requires a previous beat')
+def compile_handoff(request, index, shot_frames, fps, catalog):
     if isinstance(request, str):
         request = {'id': request}
     if not isinstance(request, dict) or set(request) - {'id', 'frames', 'accent'}:
         raise ValueError('Use a transition ID or an object with id, frames and accent')
-    variants = catalog['variants']
     selected = request.get('id')
-    if selected == 'auto':
-        selected = ROLE_HANDOFF[role] + '-' + variants[(index - 1) % len(variants)]['id']
+    if selected in ('auto', 'cut'):
+        return None, None
+    if not index:
+        raise ValueError('A transition requires a previous beat')
+    variants = catalog['variants']
     styles = {
         style['id'] + '-' + variant['id']: {
             **style, 'asset_id': style['sound_ids'][variant_index % len(style['sound_ids'])],
@@ -174,10 +166,10 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
         elif 'graphic_items' in beat:
             raise ValueError('graphic_items requires an editorial motion preset')
         transition = beat.get('transition')
-        if transition is not None and transition != 'cut':
+        if transition not in (None, 'cut', 'auto'):
             if transition_catalog is None:
                 transition_catalog = json.loads(TRANSITIONS.read_text(encoding='utf-8-sig'))
-            handoff, transition_recipe = compile_handoff(transition, role, i, end-start, fps, transition_catalog)
+            handoff, transition_recipe = compile_handoff(transition, i, end-start, fps, transition_catalog)
             if handoff:
                 compiled['transition'] = handoff
                 if beat.get('sound') != 'silent':
@@ -191,7 +183,7 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
                         'purpose': transition_recipe['purpose'],
                         'priority': 4,
                     })
-            else:
+            elif transition_recipe is not None:
                 warnings.append(f"{beat['id']}: transition replaced by a cut to preserve reading time")
         beats.append(compiled)
         for sound in beat.get('sound_events',[]):

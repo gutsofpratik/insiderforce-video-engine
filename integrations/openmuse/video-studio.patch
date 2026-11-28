@@ -292,10 +292,10 @@ index 0000000..5aca402
 +}
 diff --git a/apps/server/src/video-studio.ts b/apps/server/src/video-studio.ts
 new file mode 100644
-index 0000000..e068bf6
+index 0000000..bb6598f
 --- /dev/null
 +++ b/apps/server/src/video-studio.ts
-@@ -0,0 +1,398 @@
+@@ -0,0 +1,400 @@
 +import { spawn } from "node:child_process";
 +import { createHash } from "node:crypto";
 +import { access, mkdir, open, readFile, stat, writeFile } from "node:fs/promises";
@@ -307,7 +307,7 @@ index 0000000..e068bf6
 +
 +const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 +export const videoInstructions =
-+  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. Use read_video_studio for the plan contract, resource shots, editorial graphics, shot transitions and sound library. Animate changes in position, scale, framing or emphasis. Use shot transitions at meaningful changes of idea, step or evidence, and let short adjacent beats cut. Keep the motion audio profile enabled unless the user asks for fewer effects. Select optional extra cues by exact asset ID for specific visible events. Music comes from the user. For software, source the actual interface. For other topics use relevant sourced media or an editorial motion graphic. Match the requested deliverable. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
++  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. Use read_video_studio for the plan contract, resource shots, editorial graphics and sound library. Keep an acquired resource on screen across related clauses and animate its crop, scale, framing or emphasis. Cut by default, including at changes of step or evidence. Choose a named shot transition only if its movement makes a relationship clearer. An edit can have zero animated transitions. Keep the motion audio profile enabled unless the user asks for fewer effects. Select optional extra cues by exact asset ID for specific visible events. Music comes from the user. For software, source the actual interface. For other topics use relevant sourced media or an editorial motion graphic. Match the requested deliverable. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
 +export type VideoState = {
 +  job_id: string;
 +  status: string;
@@ -396,6 +396,8 @@ index 0000000..e068bf6
 +      presets: JSON.parse(presets),
 +      editorial_presets: JSON.parse(editorial),
 +      transition_presets: JSON.parse(transitions),
++      transition_policy:
++        "Omit transition for a clean cut. Legacy auto also cuts. Use a named handoff only when its movement makes a relationship between shots clearer.",
 +      sound_palette: {
 +        source: soundLibrary.source,
 +        publisher: soundLibrary.publisher,
@@ -696,7 +698,7 @@ index 0000000..e068bf6
 +}
 diff --git a/docs/video-production.md b/docs/video-production.md
 new file mode 100644
-index 0000000..429dbe2
+index 0000000..2bfc034
 --- /dev/null
 +++ b/docs/video-production.md
 @@ -0,0 +1,35 @@
@@ -718,7 +720,7 @@ index 0000000..429dbe2
 +
 +Give Muse your topic, source material or script. Muse asks for the topic when it is missing and matches the requested deliverable. For a video, it builds assets and shots around the user’s script, then tracks the render to its receipt.
 +
-+The editing skill has 19 basic presets, 19 compound resource shots and 12 editorial graphics. Choose from 112 between-shot variants in 14 styles. Set `transition` on the incoming beat to use a handoff. The default mix scores visual stages and handoffs using 117 studio effects. Use `sound_events` to select individual assets and `sound_library_path` to import your own effects. Supply background music via `music_path`.
++The editing skill has 19 basic presets, 19 compound resource shots and 12 editorial graphics. Cut by default. Choose a named `transition` on the incoming beat when the handoff communicates a relationship. The default mix scores visual stages and selected handoffs using 117 studio effects. Use `sound_events` to select individual assets and `sound_library_path` to import your own effects. Supply background music via `music_path`.
 +
 +Jobs persist under `remotion-test-v2/public/muse_jobs/<owner-hash>-<operation-hash>/`: plan, final-word timing, compiled timeline, editable cue sheet, master mix, MP4, engineering QA and revision receipt. The adapter executes fixed local Python/Remotion commands; plans contain data rather than JSX or shell commands. Repeating an operation ID with the identical plan returns its existing job. A changed edit requires a new operation ID.
 +

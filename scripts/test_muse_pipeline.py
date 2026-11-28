@@ -97,10 +97,21 @@ class MusePlanTests(unittest.TestCase):
         second['transition'] = 'unknown'
         with self.assertRaisesRegex(ValueError, 'Unknown shot transition'):
             self.compile()
-        second['transition'] = 'auto'
+        second['transition'] = 'track-push-up'
         result = self.compile()
         self.assertNotIn('transition', result['beats'][1])
         self.assertIn('transition replaced by a cut', ' '.join(result['warnings']))
+
+    def test_automatic_selection_keeps_a_cut_even_when_the_beat_has_room(self):
+        first = self.plan['beats'][0]
+        first.update(word_range=[0, 2], accent_word_indices=[], motion_anchor_words=[])
+        second = {**first, 'id': 'next', 'role': 'proof', 'word_range': [2, 4]}
+        self.plan['beats'].append(second)
+        bare = self.compile()
+        for request in ('auto', 'cut', {'id': 'auto', 'frames': 10}):
+            with self.subTest(request=request):
+                second['transition'] = request
+                self.assertEqual(self.compile(), bare)
 
     def test_editorial_graphic_requires_readable_items_and_binds_stage_cues(self):
         self.plan['assets'] = []

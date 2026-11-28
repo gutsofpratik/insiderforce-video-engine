@@ -68,7 +68,8 @@ def run_job(job_id:str,plan_path:Path,prepare_only=False):
     try:
         check_cancel()
         plan=read(plan_path)
-        if not plan.get('script') or not plan.get('assets') or not plan.get('beats'):raise ValueError('Provide script, acquired assets and directed beats')
+        if not str(plan.get('subject','')).strip() or not plan.get('script') or not isinstance(plan.get('assets'), list) or not plan.get('beats'):
+            raise ValueError('Provide the requested subject, its script, an assets list, and directed beats')
         if plan.get('voice_path'):
             voice=ROOT/plan['voice_path'];timing=ROOT/plan['timing_path']
             for path in (voice,timing):

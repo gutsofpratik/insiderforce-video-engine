@@ -12,7 +12,7 @@ The previous average `pct_chg` curve is changed-pixel area aggregated across mix
 <KineticWordFlow words={timedWords} top={960} maxWidth={900}
   layout="reflow" verticalAnchor="center" align="center" />
 <HeroStatement top={610} lines={[
-  {text: 'Claude Code', size: 150},
+  {text: titleFromScript, size: 150},
   {text: 'Skills', size: 230, startFrame: 6},
 ]} />
 ```

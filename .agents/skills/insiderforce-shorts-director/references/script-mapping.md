@@ -81,43 +81,6 @@ Each event's `anchor` identifies a final-narration word/clause and an edge such 
 
 Use `continuity_id` when the same artifact remains mounted while its scale, crop, position or role changes. Each beat still names the real resource IDs it uses. A pure typography passage can retain the subject context without inventing replacement UI.
 
-## Small sourced-product example
-
-This example binds to the existing Claude resource plan. It illustrates the visible app and does not claim to measure performance or demonstrate a completed interaction. Another product uses the same contract with its own acquired resources.
-
-```json
-{
-  "subject": "Claude Code desktop",
-  "resource_plan": "production/claude-resources.json",
-  "format": "launch",
-  "script_units": [
-    {"id": "identify", "text": "This is Claude Code on desktop.", "function": "identity"},
-    {"id": "focus", "text": "Start with the workspace.", "function": "example"}
-  ],
-  "beats": [
-    {
-      "id": "actual-app", "script_unit_ids": ["identify"],
-      "resource_ids": ["claude-wordmark", "desktop-interface"],
-      "visual_action": "Reveal the genuine wordmark, then introduce the acquired app screenshot.",
-      "continuity_id": "desktop-artifact",
-      "events": [
-        {"id": "identity-arrival", "preset": "brand-pop", "anchor": {"unit": "identify", "token": "Claude", "edge": "onset"}, "intensity": 0.7, "sound_family": "card_land", "purpose": "Identify the actual subject"},
-        {"id": "app-arrival", "preset": "paper-rise", "anchor": {"unit": "identify", "token": "desktop", "edge": "onset"}, "intensity": 0.6, "sound_family": "paper_rise", "purpose": "Show the real interface"}
-      ]
-    },
-    {
-      "id": "workspace-detail", "script_unit_ids": ["focus"],
-      "resource_ids": ["desktop-interface"],
-      "visual_action": "Keep the screenshot mounted and move into a readable workspace crop.",
-      "continuity_id": "desktop-artifact",
-      "events": [
-        {"id": "workspace-focus", "preset": "focus-push", "anchor": {"unit": "focus", "token": "workspace", "edge": "onset"}, "intensity": 0.5, "sound_family": "focus_tick", "purpose": "Guide attention without rebuilding UI"}
-      ]
-    }
-  ]
-}
-```
-
 ## Compilation and review
 
 1. Resolve every resource ID to an inspected, source-attributed asset. Showing an app needs a genuine screenshot; it does not need a new live test. Actual result/performance claims need their own appropriately scoped support.

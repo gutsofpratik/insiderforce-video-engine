@@ -11,7 +11,7 @@ class JobCancellationTests(unittest.TestCase):
             root=Path(directory);public=root/'remotion-test-v2/public';public.mkdir(parents=True)
             (root/'remotion-test-v2/src').mkdir();(root/'remotion-test-v2/src/advancedPresets.catalog.json').write_text('{"presets":[]}')
             (public/'voice.wav').write_bytes(b'voice');(public/'words.json').write_text('{"words":[]}')
-            plan=root/'plan.json';plan.write_text(json.dumps({'script':'A real script','assets':[{}],'beats':[{}],'voice_path':'remotion-test-v2/public/voice.wav','timing_path':'remotion-test-v2/public/words.json'}))
+            plan=root/'plan.json';plan.write_text(json.dumps({'subject':'My topic','script':'A real script','assets':[{}],'beats':[{}],'voice_path':'remotion-test-v2/public/voice.wav','timing_path':'remotion-test-v2/public/words.json'}))
             job=public/'muse_jobs/cancel-test'
             class FinishedProcess:
                 returncode=0

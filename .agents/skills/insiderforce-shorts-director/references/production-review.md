@@ -4,7 +4,7 @@ Use these questions at the relevant stage; do not turn a simple short into unnec
 
 **Source assets first:** Is this the actual app/logo the user requested? Were official resources and existing web/app screenshots searched and inspected before motion was designed? Do the shot list and manifest identify the original URLs, downloaded files, and readable crops? A screenshot is enough to introduce an app or illustrate its visible interface. Do not replace it with an invented interface, generic orbit, or local fixture.
 
-**Script and claims:** Is the promise specific? When does the first useful example/detail arrive? Does the introduction repeat itself? Verify performance claims proportionately; an ordinary shot showing Claude Desktop does not need a live workflow test. Use a real interaction capture when claiming to demonstrate a changing action/result. Is any promised guide real?
+**Script and claims:** Is the promise specific? When does the first useful example/detail arrive? Does the introduction repeat itself? Verify performance claims proportionately; an ordinary shot showing an interface does not need a live workflow test. Use a real interaction capture when claiming to demonstrate a changing action/result. Is any promised guide real?
 
 **Storyboard:** Can a viewer recognize the real subject and focal point at phone scale? Are source screenshots/logos clearly visible, with motion supporting them? Does each beat add understanding? Are examples visually distinct? Are typography and media competing? Use the selected reference cohort, not pooled percentages.
 

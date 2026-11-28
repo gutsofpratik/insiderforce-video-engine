@@ -18,6 +18,8 @@ def tokens(text):return TOKEN.findall(text.lower().replace('’',"'"))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
 def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dict:
+    if not isinstance(plan.get('subject'),str) or not plan['subject'].strip():
+        raise ValueError('Provide the requested topic or the subject of the supplied script')
     fps=plan.get('fps',30)
     if not math.isfinite(fps) or fps<=0 or timing.get('fps')!=fps:raise ValueError('Plan and actual timing must use the same positive FPS')
     audio_hash=timing.get('source_audio_sha256') or timing.get('source',{}).get('sha256')
@@ -72,14 +74,23 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
         preset=beat.get('preset','auto')
         if preset=='auto':
             candidates=[p for p in recipes.values() if role in p['roles'] and p['min_resources']<=len(resources)]
-            if not candidates:raise ValueError(f'Acquire more resources or choose another shot for {role}')
-            preset=min(candidates,key=lambda p:used[p['id']])['id']
-        if preset not in recipes or recipes[preset]['min_resources']>len(resources):raise ValueError(f'Preset {preset} lacks required resources')
+            if candidates:
+                preset=min(candidates,key=lambda p:used[p['id']])['id']
+            elif not resources:
+                preset='editorial-type'
+            else:
+                raise ValueError(f'Acquire more resources or choose another shot for {role}')
+        recipe = recipes.get(preset)
+        if preset == 'editorial-type':
+            if resources:
+                raise ValueError('Text-only beats cannot reference visual assets')
+        elif recipe is None or recipe['min_resources']>len(resources):
+            raise ValueError(f'Preset {preset} lacks required resources')
         # Crop trajectories must sample the same image; otherwise they silently show unrelated pixels.
         if preset in {'detail-relay','document-to-detail'} and len({r['src'] for r in resources})!=1:raise ValueError('A source-focus trajectory must stay on the same actual image')
         used[preset]+=1
         start=0 if i==0 else words[a]['startFrame'];end=words[b]['startFrame'] if b<len(words) else math.ceil(duration*fps)+plan.get('tail_frames',24)
-        if end-start<recipes[preset]['min_hold_frames']:warnings.append(f"{beat['id']}: little reading time for {preset}; simplify or extend the spoken beat")
+        if recipe and end-start<recipe['min_hold_frames']:warnings.append(f"{beat['id']}: little reading time for {preset}; simplify or extend the spoken beat")
         accent=set(beat.get('accent_word_indices',[]));effects=beat.get('caption_effects',{})
         if any(not key.isdigit() or not a<=int(key)<b for key in effects):raise ValueError('Caption effect index outside its beat')
         for index in accent:
@@ -95,7 +106,8 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
             effect=effects.get(str(j),'')
             if effect not in {'','pill','underline'}:raise ValueError('Unknown caption effect')
             localwords.append({**words[j],'text':display[j],'startFrame':words[j]['startFrame']-start,'endFrame':words[j]['endFrame']-start,'accent':j in accent,'effect':effect,'index':j})
-        compiled={'id':beat['id'],'role':role,'understanding':beat['understanding'],'from':start,'to':end,'preset':preset,'resources':resources,'headline':beat.get('headline',''),'anchors':anchors,'words':localwords,'intensity':beat.get('intensity',.8),'evidence_mode':beat.get('evidence_mode','visible_ui_context')}
+        evidence_mode = beat.get('evidence_mode', 'source_context' if resources else 'editorial')
+        compiled={'id':beat['id'],'role':role,'understanding':beat['understanding'],'from':start,'to':end,'preset':preset,'resources':resources,'headline':beat.get('headline',''),'anchors':anchors,'words':localwords,'intensity':beat.get('intensity',.8),'evidence_mode':evidence_mode}
         if compiled['evidence_mode']=='demonstration' and not any(r['kind']=='video' for r in resources):raise ValueError('A still screenshot cannot demonstrate changing behavior')
         beats.append(compiled)
         for sound in beat.get('sound_events',[]):
@@ -107,7 +119,9 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
             else:at=start+sound.get('offset_frames',0)
             if not isinstance(at,(int,float)) or not math.isfinite(at) or not start<=at<end:raise ValueError('Sound event falls outside its visual beat')
             audio_events.append({**sound,'id':f"{beat['id']}-{sound['id']}",'event_frame':at,'sound_family':sound.get('sound_family','soft_sweep')})
-        for stage in recipes[preset]['stages']:
+        if recipe is None:
+            continue
+        for stage in recipe['stages']:
             at=start+stage['offset']
             if at>=end:continue
             events.append({'id':f"{beat['id']}-{stage['id']}",'preset':preset,'event_frame':at,'sound_family':stage['sound_family'],'gain':stage['gain'],'purpose':recipes[preset]['purpose']})

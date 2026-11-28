@@ -17,7 +17,9 @@ For complete narrative arcs and script-to-resource mapping, read [script mapping
 
 ## Acquire the subject before designing shots
 
-Search the internet and the actual app resources first: official brand/download pages for the logo; official product/help pages, press kits, or the actual app for relevant screenshots. Existing web screenshots are sufficient for showing what the app looks like. For example, a Claude Desktop video should begin with the real Claude logo and an actual Claude Desktop screenshot, not a newly invented chat panel.
+The user’s brief or supplied script sets the subject. Use reference analysis for structure and pacing. When there is no brief or script, ask what the video should be about.
+
+Search the internet and the actual app resources first: official brand/download pages for the logo; official product/help pages, press kits, or the actual app for relevant screenshots. Existing web screenshots are sufficient for showing what the app looks like.
 
 Make a small source-asset list before the shot list: source page URL, direct asset URL if different, local path/hash, dimensions, depicted app/state/version when known, and the crop/detail each shot will use. Inspect the acquired images at phone scale. Prefer a tight readable crop, official vector or transparent logo, and meaningful app state over a tiny full desktop capture. If the best resource is already a screenshot, animate that screenshot; recording a live session is optional unless the shot needs an actual changing interaction.
 

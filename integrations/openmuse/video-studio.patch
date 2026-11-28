@@ -292,10 +292,10 @@ index 0000000..5aca402
 +}
 diff --git a/apps/server/src/video-studio.ts b/apps/server/src/video-studio.ts
 new file mode 100644
-index 0000000..8a9bd98
+index 0000000..bfc3ea7
 --- /dev/null
 +++ b/apps/server/src/video-studio.ts
-@@ -0,0 +1,369 @@
+@@ -0,0 +1,377 @@
 +import { spawn } from "node:child_process";
 +import { createHash } from "node:crypto";
 +import { access, mkdir, open, readFile, stat, writeFile } from "node:fs/promises";
@@ -307,7 +307,7 @@ index 0000000..8a9bd98
 +
 +const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 +export const videoInstructions =
-+  " For video/Shorts production, use the local Muse video studio: read_video_studio first for actual resources, script mapping, and available motion presets; acquire real product logos/screenshots before drafting. Use acquire_video_resources for direct public image/official-inline-SVG resources, then start_video_production with an authored script map. Never replace actual app UI with invented UI. The studio generates optional narration, binds real word timing, stages original-resource motion and sound, and renders locally. A queued render is pending work, not completion. Inspect its receipt. Do not claim listening or premium creative approval from engineering checks. These local video tools are separate from the Linux computer. Delegate production requests so the durable worker can follow the render without asking the person to continue.";
++  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. Use read_video_studio for the plan contract and reusable motion. Choose assets that support that topic. For software, source the named product's actual interface. For other topics use relevant sourced media or an editorial typography beat. Match the requested deliverable: a script request does not require rendering. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
 +export type VideoState = {
 +  job_id: string;
 +  status: string;
@@ -367,12 +367,11 @@ index 0000000..8a9bd98
 +      };
 +    }
 +    const read = (path: string) => readFile(join(this.root, path), "utf8");
-+    const [skill, mapping, presets, example, resources] = await Promise.all([
++    const [skill, mapping, presets, planContract] = await Promise.all([
 +      read(".agents/skills/muse-video-producer/SKILL.md"),
 +      read(".agents/skills/insiderforce-shorts-director/references/script-mapping.md"),
 +      read("remotion-test-v2/src/advancedPresets.catalog.json"),
-+      read("production/muse/claude-plan.json"),
-+      read("remotion-test-v2/public/sourced_claude/assets.json"),
++      read(".agents/skills/muse-video-producer/references/plan-contract.md"),
 +    ]);
 +    return {
 +      available: true,
@@ -392,10 +391,7 @@ index 0000000..8a9bd98
 +      sound_palette: { assets: [] },
 +      audio_policy:
 +        "Default to narration only. Place effects only when the user supplies a local sound_library_path and selects the effect cues. Sound design is owned by the user.",
-+      example_plan: JSON.parse(example),
-+      acquired_example_resources: JSON.parse(resources),
-+      plan_contract:
-+        "Write new script and contiguous zero-based word_range [start,endExclusive] for each beat. Beat has id,role,understanding,preset or auto,resources [{asset_id,crop?,label?}],headline,accent_word_indices,motion_anchor_words. Optional sound_events [{id,asset_id,purpose,gain,anchor_word? or offset_frames}] use only user-selected effects from sound_library_path under remotion-test-v2/public/user-sfx. Omit both for narration only. Assets require id,path under remotion-test-v2/public,kind,width,height,sha256,source_url. Source screenshots show visible UI; do not claim fabricated execution. A source-focus trajectory uses crops from the same image. Optional voice_path requires matching timing_path; omit both for actual provider-generated narration. Optional music_path must be in public and intentionally supplied. No template strings or JSX in the plan.",
++      plan_contract: planContract,
 +    };
 +  }
 +  async start(
@@ -408,9 +404,21 @@ index 0000000..8a9bd98
 +    if (!serialized || serialized.length > 200000)
 +      throw new AppError("Video plan is too large", 422);
 +    if (
-+      !(plan && typeof plan === "object" && "script" in plan && "beats" in plan && "assets" in plan)
++      !(
++        plan &&
++        typeof plan === "object" &&
++        "subject" in plan &&
++        typeof plan.subject === "string" &&
++        plan.subject.trim() &&
++        "script" in plan &&
++        "beats" in plan &&
++        "assets" in plan
++      )
 +    )
-+      throw new AppError("Provide script, beats and acquired assets", 422);
++      throw new AppError(
++        "Provide the requested subject, its script, an assets list, and directed beats",
++        422,
++      );
 +    await access(this.python());
 +    await access(join(this.root, "scripts/muse_job.py"));
 +    const id = `${this.ownerPrefix(owner)}-${hash(operationId).slice(0, 40)}`;
@@ -667,7 +675,7 @@ index 0000000..8a9bd98
 +}
 diff --git a/docs/video-production.md b/docs/video-production.md
 new file mode 100644
-index 0000000..f820af1
+index 0000000..e14df05
 --- /dev/null
 +++ b/docs/video-production.md
 @@ -0,0 +1,35 @@
@@ -681,15 +689,15 @@ index 0000000..f820af1
 +
 +| Tool | Result |
 +|---|---|
-+| `read_video_studio` | Maintained skill, reference script mapping, source metadata, 13 compound shot definitions and executable example map |
++| `read_video_studio` | Maintained skill, script mapping, 13 compound shot definitions, and the topic-neutral plan contract |
 +| `acquire_video_resources` | Original images or official inline SVG paths, dimensions, source URLs and SHA256; no invented replacement UI |
 +| `start_video_production` | Idempotent local job from an authored JSON script/resource/shot map |
 +| `video_production_status` | Real worker stage, final engineering receipt and signed playback URL |
 +| `cancel_video_production` | Cancellation marker observed by the worker; existing work files remain available |
 +
-+Ask Muse, for example: “Create a vertical explainer about this product using its real logo/screenshots, an outcome-led script, useful UI detail shots, and the advanced motion library. Keep the voice clear and use restrained detailed sound.” Muse should research/acquire the actual subject, write the script map and delegate the production. A returned queued job is pending work. The durable worker checks it on scheduled runs without repeatedly asking the user to continue, and reports a real failure when the renderer/QA fails.
++Give Muse your topic, source material or script. Muse asks for the topic when it is missing and matches the requested deliverable. For a video, it builds assets and shots around the user’s script, then tracks the render to its receipt.
 +
-+The editing skill keeps 19 basic presets and 13 compound recipes. The default example renders with narration only. For effects the user has selected, pass `sound_library_path` for the local manifest and explicit `sound_events`. The sound palette in the studio guide is empty until the user supplies their own effects through the plan. The reference analysis covers 87 full archived caption streams with six manually interpreted software arcs.
++The editing skill keeps 19 basic presets and 13 compound recipes. The default audio policy is narration only. For effects the user has selected, pass `sound_library_path` for the local manifest and explicit `sound_events`. The sound palette in the studio guide is empty until the user supplies their own effects through the plan. The reference analysis covers 87 full archived caption streams with six manually interpreted software arcs.
 +
 +Jobs persist under `remotion-test-v2/public/muse_jobs/<owner-hash>-<operation-hash>/`: plan, final-word timing, compiled timeline, editable cue sheet, master mix, MP4, engineering QA and revision receipt. The adapter executes fixed local Python/Remotion commands; plans contain data rather than JSX or shell commands. Repeating an operation ID with the identical plan returns its existing job. A changed edit requires a new operation ID.
 +
@@ -708,10 +716,10 @@ index 0000000..f820af1
 +```
 diff --git a/tests/video-studio.test.ts b/tests/video-studio.test.ts
 new file mode 100644
-index 0000000..8de5044
+index 0000000..02b2220
 --- /dev/null
 +++ b/tests/video-studio.test.ts
-@@ -0,0 +1,291 @@
+@@ -0,0 +1,295 @@
 +import assert from "node:assert/strict";
 +import { createHash } from "node:crypto";
 +import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -743,7 +751,11 @@ index 0000000..8de5044
 +    );
 +    await mkdir(join(root, "scripts"));
 +    await writeFile(join(root, "scripts/muse_job.py"), "fixture");
-+    const plan = { script: "A real script", beats: [], assets: [] };
++    const plan = { subject: "My topic", script: "A real script", beats: [], assets: [] };
++    await assert.rejects(
++      studio.start(owner, "no-topic", { ...plan, subject: "" }),
++      /requested subject/,
++    );
 +    let reserved = "";
 +    await assert.rejects(
 +      studio.start(owner, "must-register-before-launch", plan, async (job) => {

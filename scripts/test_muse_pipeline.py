@@ -51,4 +51,16 @@ class MusePlanTests(unittest.TestCase):
         result=self.compile();self.assertGreater(len(result['motion_events']),0);self.assertEqual(result['audio_events'],[])
         self.plan['beats'][0]['sound_events']=[{'id':'move','anchor_word':2,'offset_frames':3,'asset_id':'swish-short','purpose':'Camera reaches the detail'}]
         event=self.compile()['audio_events'][0];self.assertEqual(event['event_frame'],23);self.assertEqual(event['id'],'show-move')
+    def test_text_led_topic_does_not_inherit_sample_assets_or_copy(self):
+        self.plan.update(subject='Personal habits', assets=[])
+        self.plan['beats'][0].update(preset='auto', resources=[])
+        result = self.compile()
+        self.assertEqual(result['subject'], 'Personal habits')
+        self.assertEqual(result['script'], self.plan['script'])
+        self.assertEqual(result['beats'][0]['preset'], 'editorial-type')
+        self.assertEqual(result['beats'][0]['resources'], [])
+        self.assertIsNone(result['brand_src'])
+        self.plan['subject'] = ''
+        with self.assertRaisesRegex(ValueError, 'requested topic'):
+            self.compile()
 if __name__=='__main__':unittest.main()

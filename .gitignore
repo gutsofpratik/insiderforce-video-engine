@@ -16,7 +16,6 @@ remotion-test-v2/public/muse_sources/
 remotion-test-v2/public/user-sfx/
 remotion-test-v2/public/premium-sfx/
 remotion-test-v2/public/motion-sfx/preset-gallery-*
-remotion-test-v2/public/sourced_claude/desktop-official-demo.mp4
 *.info.json
 production/muse/*-job.json
 production/cleanup/

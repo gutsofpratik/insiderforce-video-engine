@@ -17,7 +17,7 @@ from validate_production import ROOT, production_revision, sha256, validate
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--episode',choices=['sourced-claude','listicle','comparison','workflow','all'],default='sourced-claude')
+    parser.add_argument('--episode',choices=['listicle','comparison','workflow','all'],required=True)
     parser.add_argument('--concurrency',type=int,default=4)
     args=parser.parse_args()
     if args.concurrency<1:parser.error('concurrency must be positive')
@@ -28,16 +28,16 @@ def main():
     node=shutil.which('node');probe=shutil.which('ffprobe')
     if not node or not probe or not cli.exists():raise RuntimeError('Install the project Node dependencies and static_ffmpeg first')
     failures=[]
-    for key in ['sourced-claude','listicle','comparison','workflow']:
+    for key in ['listicle','comparison','workflow']:
         if args.episode not in (key,'all'):continue
         manifest_path=ROOT/'production/manifests'/(key+'.json')
         manifest=json.loads(manifest_path.read_text(encoding='utf-8'))
         checked=validate(manifest)
         if not checked['ok']:raise ValueError(json.dumps(checked,indent=2))
         revision=production_revision(manifest)
-        output=project/'out'/('claude_desktop_motion_v2.mp4' if key=='sourced-claude' else f'proof_first_{key}.mp4')
+        output=project/'out'/f'proof_first_{key}.mp4'
         print(f'Rendering {key} from production revision {revision[:12]}',flush=True)
-        composition='ClaudeDesktopSourced' if key=='sourced-claude' else f'ProofFirst-{key}'
+        composition=f'ProofFirst-{key}'
         subprocess.run([node,str(cli),'render','src/index.ts',composition,str(output),'--codec=h264','--crf=17',f'--concurrency={args.concurrency}','--log=error'],cwd=project,check=True)
         if production_revision(manifest)!=revision:raise RuntimeError('Source changed while rendering; regenerate this export')
         audio_report=output.with_suffix('.audio-qa.json')

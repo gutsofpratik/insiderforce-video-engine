@@ -28,7 +28,7 @@
 
 `anchors` are **local shot frames** supplied from final spoken-word timing. Use them for a new thought/detail, not every word. Typical move windows are 14–22 frames; these are authored defaults. Reading time belongs to the visible detail and narration, not to an arbitrary effect quota. Intensity controls spatial flourish; use simpler flat staging for dense text. `reducedMotion` suppresses depth/flourish but still permits layout changes.
 
-The `AdvancedMotionLibrary` composition demonstrates all recipes with original Claude screenshot pixels without a prescribed soundtrack. A separate `MuseMappedShort` exercises selected recipes as a narration-led product short. Source transparency does not guarantee that an image is legible: inspect crop choice, typography collisions, blank exposure, perspective distortion and holds at phone size.
+The silent `AdvancedMotionLibrary` demonstrates the shot recipes with abstract artwork. For production, supply the topic’s actual resources to `MuseMappedShort`. Inspect crop choice, typography collisions, source exposure, perspective distortion and holds at phone size.
 
 Reference observations include 046 f317–338 (artifact transport), f889–911 (three distinct showcase resources), f1317–1339 (vertical transport), 062 f0–11 (editorial hierarchy), f399–410 (persistent context), f1219–1241 (detail overview to editorial reset), and 031 f547–569 (directional resource handoff). Perspective decomposition, spotlight, crop relays and sound layering extend that grammar. They are not claims that the reference uses these exact 13 effects.
 

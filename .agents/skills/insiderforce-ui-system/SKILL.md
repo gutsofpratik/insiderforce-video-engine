@@ -9,9 +9,9 @@ Use the channel as a visual reference while preserving the user's own topic, bra
 
 ## Before building frames
 
-For a named product, acquire its actual visual resources first. Use its official logo asset and a screenshot of the real app, captured directly or sourced from an existing published image/video. Do not draw a substitute Claude logo, rebuild Claude Desktop as a React chat panel, or replace the requested tool with an original test interface. A screenshot is sufficient when the shot is showing the interface; a live interaction is only needed when the shot depends on changing state.
+For a named product, acquire its actual visual resources first. Use its official logo asset and a screenshot of the real app, captured directly or sourced from an existing published image/video. Use the actual product for any shot that shows its interface. A screenshot is sufficient when the shot is showing the interface; a live interaction is only needed when the shot depends on changing state.
 
-Search official brand/product/help pages, published demos, press assets and useful existing screenshots. Save the source page/direct URL and inspect the downloaded image. Use a relevant crop rather than defaulting to a webpage screenshot or recreating the UI. `scripts/acquire_media.py` at the repository root accepts a resource plan; `production/claude-resources.json` is a concrete sourced-product example.
+Search official brand/product/help pages, published demos, press assets and useful existing screenshots. Save the source page/direct URL and inspect the downloaded image. Use a relevant crop rather than defaulting to a webpage screenshot or recreating the UI. `scripts/acquire_media.py` at the repository root accepts a resource plan for the current topic.
 
 Create the framing, camera moves, highlights, connectors, typography and transitions around the acquired resources. Original motion graphics remain useful for explanation, but cannot silently replace the identifiable product. Only invent or redesign the app itself when the user explicitly asks for that.
 

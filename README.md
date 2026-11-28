@@ -6,7 +6,7 @@ The current inventory snapshot has **91 Shorts**, with **87 archived locally**. 
 
 ## Current production workflow
 
-1. Choose listicle, workflow, comparison, showcase or launch from the topic and available evidence. Define audience, promise and first useful payoff.
+1. Start with the user’s topic or supplied script. Choose a structure that fits the subject and evidence. Define audience, promise and first useful payoff.
 2. Assign suitable evidence to every claim. Documentation proves resource existence; successful behavior needs actual results. Original explanatory graphics do not prove an external product works.
 3. Lock narration, generate provider boundaries or align the actual recording, and bind timing to the audio SHA256. Estimated timing stays draft.
 4. Bind script, assets, claims, shots, captions, sound anchors, master mix and dependencies in a manifest.
@@ -20,34 +20,27 @@ The sibling OpenMuse project now loads [Muse's video skill](.agents/skills/muse-
 
 The [OpenMuse adapter patch](integrations/openmuse/video-studio.patch) is based on OpenMuse commit `1ac68f3909f2478ab6280883f1ab5ea65eb5719d`. Run `git apply --check <path-to-patch>` from a clean OpenMuse checkout at that revision, then run `git apply <path-to-patch>`. Set `MUSE_VIDEO_WORKSPACE` to the absolute path of this repository before starting OpenMuse. The patch adds the video adapter and leaves the upstream authentication setup in place.
 
-Write the script and resource map as JSON following [the executable plan contract](.agents/skills/muse-video-producer/references/plan-contract.md). The compiler binds contiguous script word ranges, semantic emphasis and motion anchors to actual final narration. Acquired asset hashes, source bounds, actual audio hashes and renderer dependencies are validated. The example [Claude map](production/muse/claude-plan.json) can be adapted to another subject without editing JSX. Script guidance is supported by [87 complete caption streams and six manually interpreted software arcs](analysis/SCRIPT_STRUCTURE_REPORT.json), with [whole-arc editorial decisions](.agents/skills/insiderforce-shorts-director/references/script-mapping.md).
+Write the script and resource map as JSON following [the executable plan contract](.agents/skills/muse-video-producer/references/plan-contract.md). The compiler binds contiguous script word ranges, semantic emphasis and motion anchors to actual final narration. Acquired asset hashes, source bounds, actual audio hashes and renderer dependencies are validated. Each job takes its script and assets from the user’s topic. Text-led topics can use `editorial-type` without visual assets. Script guidance is supported by [87 complete caption streams and six manually interpreted software arcs](analysis/SCRIPT_STRUCTURE_REPORT.json), with [whole-arc editorial decisions](.agents/skills/insiderforce-shorts-director/references/script-mapping.md).
 
 The expanded library has **32 motion recipes**: 19 small presets plus **13 compound shots**, including perspective source staging, real UI region separation, crop relays, masked reveals, continuity docks and depth stacks. The Muse example renders with narration only. Supply your own effects to opt into cue placement.
 
-`npm run build --prefix remotion-test-v2` now renders the Muse example by default. `render:sourced` preserves the previous approved sourced-resource baseline. The reusable default Muse example keeps its small media fixture under `public/muse-demo`; live job folders stay outside version control.
+Provide your own plan for a full Muse render. The command below expects the plan you authored for your topic. Use `--prepare-only` to generate props, cues and audio before rendering.
 
 ```powershell
-# Full local job, also callable by Muse's native adapter:
-.\.venv\Scripts\python.exe scripts/muse_job.py --job-id my-edit --plan production/muse/claude-plan.json
-# The --prepare-only flag writes the timeline, editable cues and master before rendering.
-npm run render:advanced --prefix remotion-test-v2
+.\.venv\Scripts\python.exe scripts/muse_job.py --job-id my-edit --plan path/to/my-plan.json
 ```
 
-The native validation render is copied to `remotion-test-v2/out/muse_claude_premium.mp4`; its receipt is `muse_claude_premium.qa.json`. The silent 39-second `advanced_motion_library.mp4` demonstrates all 13 compound recipes using real Claude pixels. These are reviewable previews, with creative/listening reviews explicitly pending. Muse integration/configuration details live in the OpenMuse project's `docs/video-production.md`.
+To render an already prepared timeline directly, run this from `remotion-test-v2`:
+
+```powershell
+npm run render:muse -- out/my-edit.mp4 --props public/muse_jobs/my-edit/props.json
+```
+
+Remotion Studio shows an empty Muse composition until a job supplies its timeline.
 
 ## Real resources first
 
-For a product video, acquire its actual logo, app screenshots or published footage before designing shots. Animate those resources with crops, zooms, masks, typography and transitions. Do not recreate the product UI or substitute a generic test interface. Published screenshots are sufficient for showing an app; live capture is optional unless the explanation depends on an interaction.
-
-The retained sourced-resource baseline is **ClaudeDesktopSourced**: the official Claude wordmark and screenshot frames from Claude’s official desktop demo, with custom motion around the original pixels. Source URLs, timestamps and hashes are in `remotion-test-v2/public/sourced_claude/assets.json`.
-
-```powershell
-.\.venv\Scripts\python.exe scripts/acquire_media.py --plan production/claude-resources.json
-.\.venv\Scripts\python.exe scripts/build_claude_sample.py
-npm run render:sourced --prefix remotion-test-v2
-# Or render and verify the actual MP4:
-.\.venv\Scripts\python.exe scripts/render_production.py
-```
+For a named product, acquire its actual logo, app screenshots or published footage before designing shots. For other topics, choose relevant sourced images, documents or footage, or use a text-led beat where words carry the idea. Give each visual a reason to appear in the current script.
 
 ## Reusable motion and optional sound
 
@@ -56,12 +49,11 @@ All **32 animation recipes** remain reusable: choose real resources, crops, timi
 Muse starts with narration only. To place effects you have chosen, supply a [local sound library](.agents/skills/insiderforce-audio-design/references/preset-sound-palette.md) and explicit `sound_events`. The animation and soundtrack can be edited independently.
 
 ```powershell
-npm run build --prefix remotion-test-v2
 npm run render:presets --prefix remotion-test-v2
 npm run render:advanced --prefix remotion-test-v2
 ```
 
-The previous 11-second Claude baseline and older examples are retained for reference. Their old sound-bank files remain only where those fixtures depend on them. The rejected generation helpers and redundant audition builders are retired outside active skills; they are never loaded by Muse. Do not use their variant counts as a quality target.
+The galleries use abstract artwork to preview motion. Use actual topic assets or text-led beats in production.
 
 ## Optional original-engine diagnostics
 
@@ -91,7 +83,7 @@ npm run render:workflow --prefix remotion-test-v2
 For a hash-bound render plus actual MP4 frame/FPS/duration and audio QA, run:
 
 ```powershell
-.\.venv\Scripts\python.exe scripts/render_production.py
+.\.venv\Scripts\python.exe scripts/render_production.py --episode listicle
 ```
 
 Cached narration is reused only if its actual provenance, audio hash and script agree. Use `--regenerate-voice` to intentionally synthesize a new recording.
@@ -119,6 +111,6 @@ Run `audio_qa.py --help` and `mix_audio.py --help` in the audio skill scripts di
 
 ## Archived experiments
 
-Earlier Krafto, Top3 and MCP compositions remain in Remotion Studio under `Legacy-study-only`. They inherit repaired shared primitives and smooth estimated-phrase music gain, but their old narration timing and product proof need review before reuse. Historical exported MP4s were not overwritten. Eight old footage assets are explicitly unverified/context-only until recaptured. Builds now default to the corrected Muse example. Original studies are optional diagnostics.
+Earlier Krafto compositions remain in Remotion Studio under `Legacy-study-only`. They inherit repaired shared primitives and smooth estimated-phrase music gain, but their old narration timing and product proof need review before reuse. Historical exported MP4s were not overwritten. Eight old footage assets are explicitly unverified/context-only until recaptured. Original studies are optional diagnostics.
 
 Universal 93 BPM, exact spring physics, fixed shot counts, mandatory books/cursors and exact isolated-layer loudness have been removed from current guidance. Retain actual observations and measurements; evaluate visual resemblance and audience response separately.

@@ -44,9 +44,9 @@ The table records historical candidate pairings, not automatic playback. Muse no
 
 ## One selected audio event, one cue identity
 
-Keep event frame, preset, sound family and purpose together. The sourced Claude example adds `motion_events` and per-word cue identities to its production manifest. `scripts/build_preset_cues.py` selects deterministic timbre variants and measured source anchors. Choose `minimal`, `balanced` or `rich`; these are mix choices, not reference-channel statistics.
+Keep the selected audio event’s frame, asset and purpose together in the cue sheet. Apply effects only when the user supplies and selects them.
 
-The silent gallery (`MotionPresetLibrary`) demonstrates all 19 recipes with actual Claude screenshots. The main Claude video exercises a selected subset in context, retaining the original voice and resources.
+The silent `MotionPresetLibrary` demonstrates all 19 recipes with abstract artwork.
 
 ## Reference basis and limits
 

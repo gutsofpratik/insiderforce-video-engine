@@ -1,3 +1,5 @@
+import {legacyMusicEnvelope} from './LegacyAudio';
+import legacySchedule from '../public/audio/krafto_motion_word_timings.json';
 import React from 'react';
 import {
   AbsoluteFill,
@@ -1609,17 +1611,10 @@ const OutroCtaScene: React.FC<{
 export const KraftoMotionShort: React.FC<KraftoMotionShortProps> = (props) => {
   const frame = useCurrentFrame();
 
-  // Signature Channel Background Music Volume Curve (matching KraftoAudioShort & Top3ClaudeSkillsShort)
-  // Steady at 0.15, swells to 0.22 at scene transitions, smooth fade-out at outro
-  const bgmVolume = (f: number) => {
-    if (f < 10) return interpolate(f, [0, 10], [0, 0.15]);
-    if (f >= 1980) return interpolate(f, [1980, 2034], [0.15, 0], { extrapolateRight: 'clamp' });
-    const cuts = [240, 535, 904, 1234, 1529, 1828];
-    for (const cut of cuts) {
-      if (Math.abs(f - cut) <= 8) return 0.22;
-    }
-    return 0.15;
-  };
+  // Archived narration schedule: smooth phrase gain, pending acoustic verification.
+  // Gains are mix choices; cuts do not automatically raise music during speech.
+  // Smooth automation from the archived estimate; requires acoustic review for delivery.
+  const bgmVolume = legacyMusicEnvelope(legacySchedule, 2034, 0.15, 0.22);
 
   return (
     <StudioCanvas watermark={props.branding.watermark}>

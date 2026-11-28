@@ -1,0 +1,41 @@
+{
+  "listicle": {
+    "title": "Three changes that make a demo clear",
+    "format": "listicle",
+    "audience": "AI and software explainer creators",
+    "outcome": "See result-first staging, deliberate typography hierarchy and object continuity in actual original animations.",
+    "clauses": [
+      {"id":"outcome","purpose":"result","view":"showcase","text":"Three changes make an AI demo easier to follow.","claim":"The opening plays original moving examples."},
+      {"id":"first","purpose":"proof","view":"result","text":"First, show the result. A moving example tells viewers what they can get before you explain the setup.","claim":"An original animation is visibly playing."},
+      {"id":"second","purpose":"contrast","view":"comparison","text":"Second, give each idea a clear visual hierarchy. Make the main claim large, and keep supporting details quiet.","claim":"The same words receive different typography hierarchy."},
+      {"id":"third","purpose":"explanation","view":"continuity","text":"Third, move objects when their role changes. Carry the same result into a phone, then reveal the action that produced it.","claim":"The same original animated artifact changes position and framing."},
+      {"id":"sound","purpose":"proof","view":"contact","text":"Use sound at the contact, not on every word.","claim":"A sound contact is anchored to the visible landing."},
+      {"id":"resolve","purpose":"result","view":"resolve","text":"One clear promise, visible evidence, and a result worth waiting for. Build the explanation around those beats.","claim":"The three demonstrated principles resolve into a summary."}
+    ]
+  },
+  "comparison": {
+    "title": "Same words. Clearer hierarchy.",
+    "format": "comparison",
+    "audience": "Creators reviewing explainer typography",
+    "outcome": "Compare a small uniform caption treatment with a deliberate hierarchy using identical wording.",
+    "clauses": [
+      {"id":"compare","purpose":"result","view":"comparison","text":"Same words. Different hierarchy. Watch what changes when the important idea gets more space.","claim":"Identical wording is displayed in two original layouts."},
+      {"id":"focus","purpose":"proof","view":"type","text":"The main claim becomes the visual. Supporting words stay smaller, and the emphasis follows the meaning.","claim":"Original text hierarchy separates the claim from supporting detail."},
+      {"id":"hold","purpose":"explanation","view":"result","text":"Then hold the result long enough to understand it. A bigger headline cannot rescue an irrelevant example.","claim":"A readable original result remains visible."},
+      {"id":"finish","purpose":"result","view":"resolve","text":"Make the idea clear first. Add motion where it helps the viewer follow.","claim":"The summary gives priority to meaning and selected motion."}
+    ]
+  },
+  "workflow": {
+    "title": "Show the action and its result",
+    "format": "workflow",
+    "audience": "Creators demonstrating real software interactions",
+    "outcome": "See an actual local browser interaction and a measured change in headline hierarchy.",
+    "clauses": [
+      {"id":"result","purpose":"result","view":"live-result","text":"Here is a layout change you can actually see. The headline now leads the page.","claim":"The captured local fixture shows the improved headline."},
+      {"id":"before","purpose":"contrast","view":"live-before","text":"Before the change, its headline was barely larger than the body copy.","claim":"Computed styles report the original headline to body size ratio."},
+      {"id":"action","purpose":"proof","view":"live-action","text":"Click improve hierarchy. This recording shows the real browser state change, and the measured ratio updates with it.","claim":"An actual browser click changes the DOM and computed size ratio."},
+      {"id":"after","purpose":"proof","view":"live-result","text":"The result stays visible while we explain the difference. No reconstructed terminal or unrelated documentation is needed.","claim":"The captured after state displays the updated hierarchy."},
+      {"id":"finish","purpose":"result","view":"resolve","text":"Show the result, the action, and the evidence connecting them.","claim":"The demonstration resolves into its three observed steps."}
+    ]
+  }
+}

@@ -1,5 +1,10 @@
 import React from 'react';
-import { Composition } from 'remotion';
+import { Composition, Folder } from 'remotion';
+import {SourcedClaudeShort,SOURCED_CLAUDE_DURATION} from './SourcedClaudeShort';
+import {PresetGallery,PRESET_GALLERY_DURATION} from './PresetGallery';
+import {AdvancedPresetGallery,ADVANCED_GALLERY_DURATION} from './AdvancedPresetGallery';
+import {MuseMappedShort,MUSE_DEFAULT_TIMELINE,MuseTimeline} from './MuseMappedShort';
+import {ProofFirstShort, PROOF_FIRST_EPISODES, ProofFirstFormat} from './ProofFirstShort';
 import { ClaudeMcpShort } from './ClaudeMcpShort';
 import { Top3ClaudeSkillsShort } from './Top3ClaudeSkillsShort';
 import {
@@ -25,6 +30,18 @@ import {
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="ClaudeDesktopSourced" component={SourcedClaudeShort} durationInFrames={SOURCED_CLAUDE_DURATION} fps={30} width={1080} height={1920}/>
+      <Composition id="MotionPresetLibrary" component={PresetGallery} durationInFrames={PRESET_GALLERY_DURATION} fps={30} width={1080} height={1920}/>
+      <Composition id="AdvancedMotionLibrary" component={AdvancedPresetGallery} durationInFrames={ADVANCED_GALLERY_DURATION} fps={30} width={1080} height={1920}/>
+      <Composition id="MuseMappedShort" component={MuseMappedShort} defaultProps={{timeline:MUSE_DEFAULT_TIMELINE}} durationInFrames={MUSE_DEFAULT_TIMELINE.canvas.duration_frames} fps={30} width={1080} height={1920} calculateMetadata={({props})=>({durationInFrames:(props.timeline as MuseTimeline).canvas.duration_frames,fps:(props.timeline as MuseTimeline).canvas.fps})}/>
+      <Folder name="Original-engine-tests">
+      {(['listicle','comparison','workflow'] as ProofFirstFormat[]).map(format=>(
+        <Composition key={format} id={`ProofFirst-${format}`} component={ProofFirstShort}
+          defaultProps={{format}} durationInFrames={PROOF_FIRST_EPISODES[format].canvas.duration_frames}
+          fps={30} width={1080} height={1920}/>
+      ))}
+      </Folder>
+      <Folder name="Legacy-study-only">
       <Composition
         id="KraftoMotionShort"
         component={KraftoMotionShort}
@@ -73,6 +90,7 @@ export const RemotionRoot: React.FC = () => {
         width={1080}
         height={1920}
       />
+      </Folder>
     </>
   );
 };

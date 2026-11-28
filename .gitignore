@@ -4,11 +4,21 @@ node_modules/
 env/
 venv/
 .remotion/
+.cache/
+.archive/
 **/.remotion/
 
 # Rendered Video Outputs (keep source code & public assets, ignore heavy MP4 renders)
 out/
 **/out/
+remotion-test-v2/public/muse_jobs/
+remotion-test-v2/public/muse_sources/
+remotion-test-v2/public/premium-sfx/
+remotion-test-v2/public/motion-sfx/preset-gallery-*
+remotion-test-v2/public/sourced_claude/desktop-official-demo.mp4
+*.info.json
+production/muse/*-job.json
+production/cleanup/
 *.mp4.crdownload
 
 # Raw external video scrapings (keep all forensic reports/JSONs, ignore GBs of raw downloaded MP4/WAV dumps)

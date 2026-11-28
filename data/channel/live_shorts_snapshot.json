@@ -1,0 +1,2016 @@
+{
+  "checked_at_utc": "2026-11-21T06:51:28.646742+00:00",
+  "playlist": {
+    "id": "UC8L6EV01fAJ2A0sDpsQ-T5g",
+    "channel": "InsiderForce",
+    "channel_id": "UC8L6EV01fAJ2A0sDpsQ-T5g",
+    "title": "InsiderForce - Shorts",
+    "availability": "public",
+    "channel_follower_count": 92300,
+    "description": "• I study how businesses use AI to scale from 0 to 1M. \n• Then I reverse-engineer business growth.\n🤝 Collabs : contact.insiderforce@gmail.com\n",
+    "tags": [],
+    "thumbnails": [
+      {
+        "url": "https://yt3.googleusercontent.com/ACw-H3UH25UWknnOpJrR9qOyus_PDnxlvosmP27k0he-_8l3A7d50ymlnbJg2HS7JcL8kd-Skg=w1060-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "height": 175,
+        "width": 1060,
+        "preference": -10,
+        "id": "0",
+        "resolution": "1060x175"
+      },
+      {
+        "url": "https://yt3.googleusercontent.com/ACw-H3UH25UWknnOpJrR9qOyus_PDnxlvosmP27k0he-_8l3A7d50ymlnbJg2HS7JcL8kd-Skg=w1138-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "height": 188,
+        "width": 1138,
+        "preference": -10,
+        "id": "1",
+        "resolution": "1138x188"
+      },
+      {
+        "url": "https://yt3.googleusercontent.com/ACw-H3UH25UWknnOpJrR9qOyus_PDnxlvosmP27k0he-_8l3A7d50ymlnbJg2HS7JcL8kd-Skg=w1707-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "height": 283,
+        "width": 1707,
+        "preference": -10,
+        "id": "2",
+        "resolution": "1707x283"
+      },
+      {
+        "url": "https://yt3.googleusercontent.com/ACw-H3UH25UWknnOpJrR9qOyus_PDnxlvosmP27k0he-_8l3A7d50ymlnbJg2HS7JcL8kd-Skg=w2120-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "height": 351,
+        "width": 2120,
+        "preference": -10,
+        "id": "3",
+        "resolution": "2120x351"
+      },
+      {
+        "url": "https://yt3.googleusercontent.com/ACw-H3UH25UWknnOpJrR9qOyus_PDnxlvosmP27k0he-_8l3A7d50ymlnbJg2HS7JcL8kd-Skg=w2276-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "height": 377,
+        "width": 2276,
+        "preference": -10,
+        "id": "4",
+        "resolution": "2276x377"
+      },
+      {
+        "url": "https://yt3.googleusercontent.com/ACw-H3UH25UWknnOpJrR9qOyus_PDnxlvosmP27k0he-_8l3A7d50ymlnbJg2HS7JcL8kd-Skg=w2560-fcrop64=1,00005a57ffffa5a8-k-c0xffffffff-no-nd-rj",
+        "height": 424,
+        "width": 2560,
+        "preference": -10,
+        "id": "5",
+        "resolution": "2560x424"
+      },
+      {
+        "url": "https://yt3.googleusercontent.com/ACw-H3UH25UWknnOpJrR9qOyus_PDnxlvosmP27k0he-_8l3A7d50ymlnbJg2HS7JcL8kd-Skg=s0",
+        "id": "banner_uncropped",
+        "preference": -5
+      },
+      {
+        "url": "https://yt3.googleusercontent.com/jNjH5aurflHZRBuhGoJUJ9BERtQPPb7jF69EiMsu-roN5MIH8Th7CVNQVrgfTYqcLsZHN4F5xQ=s900-c-k-c0x00ffffff-no-rj",
+        "height": 900,
+        "width": 900,
+        "id": "7",
+        "resolution": "900x900"
+      },
+      {
+        "url": "https://yt3.googleusercontent.com/jNjH5aurflHZRBuhGoJUJ9BERtQPPb7jF69EiMsu-roN5MIH8Th7CVNQVrgfTYqcLsZHN4F5xQ=s0",
+        "id": "avatar_uncropped",
+        "preference": 1
+      }
+    ],
+    "uploader_id": "@InsiderForce",
+    "uploader_url": "https://www.youtube.com/@InsiderForce",
+    "modified_date": null,
+    "view_count": null,
+    "playlist_count": 91,
+    "uploader": "InsiderForce",
+    "channel_url": "https://www.youtube.com/channel/UC8L6EV01fAJ2A0sDpsQ-T5g",
+    "_type": "playlist",
+    "entries": [
+      {
+        "title": "Cursor, Codex, Claude Code Users : How to Get Your Whole Team on One AI Agent With Shared Skills",
+        "view_count": 3300,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Tjkk7rFqYPQ/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBwaIubSGSi7mlVcem-wrtFlHfW-w",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Tjkk7rFqYPQ/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCkh1zO_OtVHvwGpJryEe12EwKHbg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Tjkk7rFqYPQ",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Tjkk7rFqYPQ",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "How to Build and Sell Full Apps With AI Agents Running Your Business 24/7, No Code Needed",
+        "view_count": 38000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/iL7T0P48i-A/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBq6-pGSaPGCQhZgv1GCUJCwbn8fA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/iL7T0P48i-A/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDPHT5wgEUaoMlC5bK8XrNYSGdGpA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "iL7T0P48i-A",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/iL7T0P48i-A",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "ChatGPT Can Now Create and Run a Professional AI Influencer Using CapCut",
+        "view_count": 13000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/jlPVufdNQm4/sardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDkvF4mgU6u0yc0IAAYYm3p9PbKyg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/jlPVufdNQm4/sardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAN5Ls3dh7aCutIZ1-rBmwxWOdFSA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "jlPVufdNQm4",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/jlPVufdNQm4",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "How to Automate Your Entire Business With an AI Agent, No Code Needed",
+        "view_count": 22000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/IDe-B7UEojs/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDgyL-0IjYtblB42VJkrFFMjPFvJQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/IDe-B7UEojs/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLB2WT4DEICilKGwY0IHM8ahlz3-3Q",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "IDe-B7UEojs",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/IDe-B7UEojs",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Claude Code Can Now Launch Any Website It Builds Live on the Internet for Free - AweShell",
+        "view_count": 273000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/23cUNfHdJcc/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLB6-V8r0ALrQUohThIbzXl2tzuUgw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/23cUNfHdJcc/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLC3iqLNHVoXCAqWU2Lfbl6yWoIDvg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "23cUNfHdJcc",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/23cUNfHdJcc",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "You Can Now Build Immersive Websites using AI and Rank It on Google, ChatGPT, Perplexity - No Code",
+        "view_count": 17000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/j5-XLj2E9g4/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLB2IisRO-NxFhai6XVnPBLwHxaHqQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/j5-XLj2E9g4/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCy3mEQa0yg8qHfxARntYw9h6LSgA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "j5-XLj2E9g4",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/j5-XLj2E9g4",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Top 5 Free Claude Code Plugins Every Vibe Coder Needs Before They Ship",
+        "view_count": 34000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/qGuDcRRJAD4/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLA1lILATJJcWrMKt_HYmIqFTJghOA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/qGuDcRRJAD4/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBPNc0LQPE9BPkJ_SyEnUZIYo11Ag",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "qGuDcRRJAD4",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/qGuDcRRJAD4",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Free GitHub Repo That Could End Your AI API Bill Forever",
+        "view_count": 42000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/RKZOKc51wz4/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLC9VeDCrYjmA4ekGI8K3Ix_Q1oCtQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/RKZOKc51wz4/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDBAPshQTdmihOk44x5odpbQYWVUA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "RKZOKc51wz4",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/RKZOKc51wz4",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Claude Can Now Build Your Entire Online Business and Run It 24/7 for Free",
+        "view_count": 56000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/TWSOfNXgL-c/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLANLyEW-Ya3NEgh3k8fPujXBV6MYw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/TWSOfNXgL-c/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAQSnq44Pq47E8iPyuLhBLOTKqpQg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "TWSOfNXgL-c",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/TWSOfNXgL-c",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "There Is Finally a Claude That Builds Entire Worlds and Lets You Walk Through Them - Neta Art",
+        "view_count": 49000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/CvelXUzEopU/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAX_FrOHdVDNtu5a2iZZyJ76IUETg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/CvelXUzEopU/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLD6g02yJWapf_WuNTt6CTpg0HPhlw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "CvelXUzEopU",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/CvelXUzEopU",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Claude, Codex, Cursor, and Grok Hallucinate Real Data and This Free Skill Fixes It - Glasser AI",
+        "view_count": 21000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/gwdJ9EzNJDI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBbHvJR-pSHHGijqybwlgRc4JK2Zg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/gwdJ9EzNJDI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBvbJi7d8CbZV0mkhBsFboYxENYoA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "gwdJ9EzNJDI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/gwdJ9EzNJDI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "8 Free Claude Code Commands That Turn Your Agent’s Technical Output Into Plain English",
+        "view_count": 21000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/OGrLbo3dskw/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDW0oIndPWQtHMcrtjQ-mBXqcyTFw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/OGrLbo3dskw/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBr-FDgyI8XlzgnZLbOQ-BT5GHt4g",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "OGrLbo3dskw",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/OGrLbo3dskw",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "ChatGPT Can Now Create and Edit Professional Videos Using CapCut",
+        "view_count": 23000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/jeR2zez-Jk4/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDV0i9zvcgYBOQ13fpWt8tH8Z1qdA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/jeR2zez-Jk4/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLD3xhBFb1MgGDxH4yuKiBj-mxIq6w",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "jeR2zez-Jk4",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/jeR2zez-Jk4",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Cursor, Codex, and Claude Code Have a Price Tag - This Free Platform does the work end to end.",
+        "view_count": 32000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/2BWt4v3jXSU/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLADp5xyL2leoSkipI7AjkZ4y7Z79Q",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/2BWt4v3jXSU/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLADhmCzgLr7uMpfVRzfr-7Ntlzg4w",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "2BWt4v3jXSU",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/2BWt4v3jXSU",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "The Open Source Model Beating Claude Now Runs on a 4GB Laptop for Free",
+        "view_count": 1000000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/irXFtcohTco/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDifOkUdDZ1HQ4nZFI4Qk55FqWcXA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/irXFtcohTco/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBjcpagTi6htid18bn0N03lD-Ur9Q",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "irXFtcohTco",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/irXFtcohTco",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "This Free Tool Cuts Claude Code Token Usage by 49x on Large Codebases",
+        "view_count": 508000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/ELsXhePjBxI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCHs0b1mOz-6mtoguu4CQKih-fP_Q",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/ELsXhePjBxI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDqqQOFss7DNR2UUlLgoh2KFyznzg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "ELsXhePjBxI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/ELsXhePjBxI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Cursor, Codex, and Claude Code Are Twice as Powerful When You Play This Free Game - Coddy Tech",
+        "view_count": 11000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/HXbnn-sSNfg/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDLSbw9uxlBu99XrCOJDnh0JH0vkQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/HXbnn-sSNfg/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDN0NsMN0AjV-nuE5c1iI6_H7eTEA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "HXbnn-sSNfg",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/HXbnn-sSNfg",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "5 Free Claude Code Plugins That Fix the Biggest Claude Problems Forever",
+        "view_count": 26000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/7IiDEWOUc6c/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCVOoRDVtrs_cGqQ0mDTGkVZrP6mA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/7IiDEWOUc6c/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBT4xi4Z2v5_bn3lih0lgYJSw0I9Q",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "7IiDEWOUc6c",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/7IiDEWOUc6c",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "A 17 Year Old Just Made ManyChat's Most Profitable Feature Completely Free",
+        "view_count": 23000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/3PdrMVnTqX4/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLA5psUM0LRte4LS06zjnipF4b-r6w",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/3PdrMVnTqX4/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDC0-Qur8Gj66p-UeHfYjuaWbiOFA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "3PdrMVnTqX4",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/3PdrMVnTqX4",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Top 5 Claude Skills Out of 100,000 That Actually Matter",
+        "view_count": 100000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/KGGpiYJWXHU/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDke2apzPD1Mit0CSb9QDfKYh1Grw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/KGGpiYJWXHU/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLB81gHWjtdzjiaPWdlM8vb74twqPQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "KGGpiYJWXHU",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/KGGpiYJWXHU",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Run a 744 Billion Parameter AI Model on a Regular Laptop for Free",
+        "view_count": 164000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/CaHT7D_B03s/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBKO1NyxwSkicsPkt55rPRgDOl4Nw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/CaHT7D_B03s/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCQrcoe1ldy-Vo_WI4rSqFRPTIIKA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "CaHT7D_B03s",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/CaHT7D_B03s",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "How to Create Viral Marketing Videos for Any Product Using CapCut AI Skills",
+        "view_count": 10000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/LJ9B7esJpkI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCJxZXmcyV31UeU5SiIwHV8z5Hgdg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/LJ9B7esJpkI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAzo2jwE6WH1wUPTdmz6KGmgG4s1Q",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "LJ9B7esJpkI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/LJ9B7esJpkI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "This AI Creates Viral Videos Around What the Algorithm Actually Rewards - Korpi AI",
+        "view_count": 16000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/PDgvmrfICDg/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDtucRc_ewN1ecquYe56-0ZhUlW7Q",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/PDgvmrfICDg/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDLcKs1HZbx6PCpu4VameUk4Anr3A",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "PDgvmrfICDg",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/PDgvmrfICDg",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Give Claude, Codex, and Cursor Access to Live Premium Data - Glasser AI",
+        "view_count": 13000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/jaAI2evZF44/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBshsBamQ_OG17U4KBkFUZTwNtI0g",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/jaAI2evZF44/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAcxuCOLpg2Py8p_i87XYNa9x-xCA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "jaAI2evZF44",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/jaAI2evZF44",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "This Free Tool Cuts Claude Code Web Browsing Tokens by 90 Percent Permanently",
+        "view_count": 79000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/bS6IlkUozAI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBRrjxHZbekn1EPu9-uYQOWbl5F_Q",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/bS6IlkUozAI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCtPFq4UXlXuXTFUo01L0yIF-O0Pg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "bS6IlkUozAI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/bS6IlkUozAI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "This Claude MCP Tool Replaces Your Entire Marketing Stack in One Workspace - TopView AI MCP",
+        "view_count": 90000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/rgSR8ggOwV4/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDAUFoRtFscihpLN53Vij6E8KZ-lw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/rgSR8ggOwV4/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBBdqYpRSu3qmdXsybe5WFt8IX4Kw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "rgSR8ggOwV4",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/rgSR8ggOwV4",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "AI Agent Tool That Runs Your Entire Business While You Sleep",
+        "view_count": 26000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/sExZjaZPcpM/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBEQ1pTYHQzYkG_FSEl6xBIq0CgAw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/sExZjaZPcpM/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCpyF175k4252z387FAvrAyOGHOuQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "sExZjaZPcpM",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/sExZjaZPcpM",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Get 1000 Free APIs for Claude Code to Build Anything You Want",
+        "view_count": 260000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/4qIZmI_1Zgs/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCBkpJwrUjEiGWDyf-1ewYO6Kob7A",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/4qIZmI_1Zgs/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLB9KPOLU0Mvp0vyQlmlkmaWectIqA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "4qIZmI_1Zgs",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/4qIZmI_1Zgs",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Claude Code, Codex, and Cursor Just Got Ten Times Faster With This One Tool",
+        "view_count": 36000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/J_xP1PhUmqg/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDsbV1dvLBFxOidqMe2vExKVgn0Tw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/J_xP1PhUmqg/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLA763fl85kk8h707trWMrosq8YFkw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "J_xP1PhUmqg",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/J_xP1PhUmqg",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Top 5 Claude Code Plugins Every Developer Needs From Day One",
+        "view_count": 133000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/PWRWO749oro/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBqF-xo_HNQOd57DB5dj3FAGk2TRg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/PWRWO749oro/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBxy-I4LCGL8hOzcHjOdsD0x5DAwQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "PWRWO749oro",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/PWRWO749oro",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Give Claude, ChatGPT, and Gemini an Expert Brain in Every Field - AgentVolt AI",
+        "view_count": 28000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Yi_itCkwbbI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCXnfCvMRCKrd4oy8bJNxC8QQ0-nA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Yi_itCkwbbI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLADf3yq-fyNFor2kPHMlwSVMt5ilQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Yi_itCkwbbI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Yi_itCkwbbI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Claude, Gemini, ChatGPT, and Grok Combined Into One Tool - ChatLLM by Abacus AI",
+        "view_count": 42000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/SwXcetzsSeI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLC_b3bauaxkKM4UfRuOZBVt298luQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/SwXcetzsSeI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAmeRhQwzhDwDjWFJfGBmpx3C2tDA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "SwXcetzsSeI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/SwXcetzsSeI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "There Is Finally a Claude That Lets You Walk Through Your Own Imaginary World - Neta Art",
+        "view_count": 54000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/_ENDJNDJFas/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCyIKkONTCFf7kMeAXujB1JnlGQ_w",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/_ENDJNDJFas/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCOELE-zOyleZ_lc2fznn5T_2mwxA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "_ENDJNDJFas",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/_ENDJNDJFas",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Run Claude Code With Unlimited Usage for Free - 9Router",
+        "view_count": 198000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/21LvkiDcMi0/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAw4TnpS9xHso2h2UDJirPF4DHqig",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/21LvkiDcMi0/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDnLms8uTxWJs4c3eEaou7qIvc60g",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "21LvkiDcMi0",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/21LvkiDcMi0",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "This Anthropic Hackathon Winner Just Released His Entire Claude Code Setup for Free - ECC",
+        "view_count": 2400000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/g3Mh8Hws-jo/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDEz0rILqqC5Dxtk7B3WXgrtV5Z9w",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/g3Mh8Hws-jo/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAYkcWTul_5Irb_EID4gvpRrwSqrw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "g3Mh8Hws-jo",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/g3Mh8Hws-jo",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Top 3 Claude Code Skills You Need to Install Right Now",
+        "view_count": 98000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/MBAwGQTOOe4/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAguQ4gNRQwAQ4HBsH-cjo_LSD-qg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/MBAwGQTOOe4/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLC47-Hab-3zdPBekUoc1m8vX9kgoQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "MBAwGQTOOe4",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/MBAwGQTOOe4",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "5 MCP servers every Claude Code user needs right now.",
+        "view_count": 807000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/aX7QAfld7hs/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAdLJtNM2gBcVvuBnNAh-oU1H5AkA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/aX7QAfld7hs/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLD1fSLRXVZohqP6ud4BvpZi4bWsGQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "aX7QAfld7hs",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/aX7QAfld7hs",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Someone just open sourced Claude Design and made it completely free.",
+        "view_count": 114000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/O1zei0WXHvY/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDKyDMwWVgYcKO7nzo9rAcY6gmPiA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/O1zei0WXHvY/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBGqknTF3aWX7ysF0yOWdYYDUpbnQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "O1zei0WXHvY",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/O1zei0WXHvY",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Stop Installing Claude Skills Manually, This Skill Does It For You",
+        "view_count": 197000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/vfLtsYbtJf0/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLC0OLX3ncw0_u30KOldLexYLbqvHg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/vfLtsYbtJf0/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDYahfPA1tIwaR1VgU7-JYxF6ORRg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "vfLtsYbtJf0",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/vfLtsYbtJf0",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "4 Claude settings everyone should do before they type a single prompt.",
+        "view_count": 20000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/fUJXjHjqVJE/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBARjGIXS-smd5u2lDCTJ2VB88jZQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/fUJXjHjqVJE/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCB1fmvSS5fRy1OSOAiiAwp2DlzNA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "fUJXjHjqVJE",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/fUJXjHjqVJE",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "1000 Expert Skills You Can Drop Into Claude, ChatGPT, or Cursor Right Now - AgentVolt",
+        "view_count": 31000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/c_7ZjWwN04k/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBt_iBM76qtBt27J6V-uMhynIijmw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/c_7ZjWwN04k/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLC_4OGo8yYKS0kOQM3bAD-hR3etKg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "c_7ZjWwN04k",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/c_7ZjWwN04k",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Someone just gave Claude Code permanent memory and It's Free - Claude-mem",
+        "view_count": 43000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/VRqW0d8-dIU/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDpbwy4-hVWt_kK3tWIAkEN4zjuOA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/VRqW0d8-dIU/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDmJOMWkuOcjmiakZmpMkOc2OGzZQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "VRqW0d8-dIU",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/VRqW0d8-dIU",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "You Can Now Build a Full App and Run It With AI - No Code, No Developer",
+        "view_count": 149000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/DQtj7GJE8-I/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAoLT3yvPKvFgqd5X6JHCoPR5kjyQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/DQtj7GJE8-I/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDD-J-nI5g8LkiJZMB2h_Fizqi-ag",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "DQtj7GJE8-I",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/DQtj7GJE8-I",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Cursor, Codex, and Claude Code All Have This Blind Spot - This Free Tool Fixes All Three - V3Code",
+        "view_count": 33000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/9zxDEXFH7cc/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBAZxKuG3MrsMcIXo3lnOMh7DNvzg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/9zxDEXFH7cc/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCyder-wMtOrm6Jix5EO9ySWgwQTA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "9zxDEXFH7cc",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/9zxDEXFH7cc",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "First three Claude Code MCPs you install before anything else.",
+        "view_count": 24000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Dx5BQtMlPYs/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDCDyZAI-vu3sQGG-2wCW-wP86YLQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Dx5BQtMlPYs/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCYjarQx0RdQGM-HYHMTRqvwQQVQg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Dx5BQtMlPYs",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Dx5BQtMlPYs",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Create a Viral Map Animation for Free Without After Effects - Dzine AI",
+        "view_count": 9700,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/RhKMAIJny3Q/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDnMDExp-TrxMiioPRflUiBullc9w",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/RhKMAIJny3Q/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAB19umP3R_4J3FbuY7fd5jjHXUuQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "RhKMAIJny3Q",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/RhKMAIJny3Q",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Your Competitor Paid $4,000 to Find This Ad - You Can Copy It for Free",
+        "view_count": 11000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/v4x3xmXXhjU/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDhf2HZlAaAdYqwtEruoshWtGjsyw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/v4x3xmXXhjU/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAL5h7xziCNWFRCL8NtrhI_M_FS5g",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "v4x3xmXXhjU",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/v4x3xmXXhjU",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Claude agrees with everything you say. This skill fixes that - Claude Council",
+        "view_count": 134000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/8VPok4vbYBk/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBm1J77HnaC69oI9fVdyfoPnOWltQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/8VPok4vbYBk/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLANrKxQTxIpHbpoPG6wYDGpG641Lg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "8VPok4vbYBk",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/8VPok4vbYBk",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "This Hidden AI Automation Tool Runs Real Phones 24/7",
+        "view_count": 17000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Dn7joxP2jO0/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAZbUjJn_8rzErl4bnTi8s0UxOdBA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Dn7joxP2jO0/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLB25etkvTqC9zmR4X9RrCrQvlIueQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Dn7joxP2jO0",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Dn7joxP2jO0",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "One skill and Claude Code becomes a full motion design studio - Remotion",
+        "view_count": 410000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/AAtagrbBOto/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAMlXH4yOxEfBiW8AjMSiW8tsiJHg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/AAtagrbBOto/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBZuWe9REV7koKKHbgWbQ2Zp_yD2g",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "AAtagrbBOto",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "There is finally a Claude for AI video - Pexo AI",
+        "view_count": 196000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/3YCaEsf1mlM/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCJ1BFSNBjsaiST_UUhi4umJJiIjQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/3YCaEsf1mlM/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAg0CSsjX-vCW0UQdgd9uXjXIqyyA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "3YCaEsf1mlM",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/3YCaEsf1mlM",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "The most powerful free coding agent on the market. And nobody's talking about it.",
+        "view_count": 1000000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/enFgYQvI1dM/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLC8q96kXrwg0Qr8FOOChRxR42aVkA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/enFgYQvI1dM/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAyE2yNTH-YNu9yb7VPZNuKwSh_NA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "enFgYQvI1dM",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/enFgYQvI1dM",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "You can now build a full APP for free.",
+        "view_count": 491000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/3iUo7bnsN30/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAp0kb5L7awvQXU7kCIuDdgukGMFw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/3iUo7bnsN30/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCdGyeiq_5mnA-QM7E5QhQPODRuqA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "3iUo7bnsN30",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/3iUo7bnsN30",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "AI Agents Are Taking Over - This Platform Puts Them on Your Team - Bloome.im",
+        "view_count": 90000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/5KX8wIu7g_A/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLC_kpHRVsAqPJoJvlDXNrO99pkzNQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/5KX8wIu7g_A/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLD8KVulhoPqrNpqavBaZnifv9mOpw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "5KX8wIu7g_A",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/5KX8wIu7g_A",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "One Developer Accidentally Broke Claude Code's Most Expensive Plan",
+        "view_count": 8900,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/zERBnd7_xjI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBtdADBjRX7K7U4H4jSG1bCxR9o8g",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/zERBnd7_xjI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCl404EeWTWFiDEnrrT5LzaN2vnlw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "zERBnd7_xjI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/zERBnd7_xjI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Chatbox AI - ChatGPT, Claude, Gemini, DeepSeek, and Grok, all in one window",
+        "view_count": 7900,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/pT0SgR3s0RI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBTsK6HlRFSEYlrR8d-PzWaXmYh0A",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/pT0SgR3s0RI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDmPDRL6bepe5m6DchXvJ6n9gkhRQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "pT0SgR3s0RI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/pT0SgR3s0RI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "5 secret ChatGPT codes nobody is talking about.",
+        "view_count": 12000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/8E8XURd8uHE/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBpQmWhm589y1NkkDFcvqFgu1-_ZQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/8E8XURd8uHE/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDDAARQqOUTaMzDBs2k0awY_FUexw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "8E8XURd8uHE",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/8E8XURd8uHE",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "5 secret Claude codes nobody is talking about. Part 3.",
+        "view_count": 9400,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/87gxpySpYKA/oardefault.jpg",
+            "height": 640,
+            "width": 360
+          },
+          {
+            "url": "https://i.ytimg.com/vi/87gxpySpYKA/oardefault.jpg?sqp=-oaymwEkCOgCEJwESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAorWpGv9dLGC_gXphjTU8fnAnj8Q",
+            "height": 540,
+            "width": 360
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "87gxpySpYKA",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/87gxpySpYKA",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "3 secret ChatGPT steps to pull the biggest discount out of any online store.",
+        "view_count": 3300,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Xqw4WpGnuvc/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBUbM2sorcpMlErUj5FIccbZyqPUA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Xqw4WpGnuvc/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAsoUJwLDd0RBpgFGbhHXZxf5EAwQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Xqw4WpGnuvc",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Xqw4WpGnuvc",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "4 Claude skills to make your RESUME unrejectable",
+        "view_count": 83000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/DSTOK9Ui2rw/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDkPzAVsTwZ582XJvdp2JRg95yxKw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/DSTOK9Ui2rw/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBVI0yb2zrF_h0V5Vq0iZaGQ4xrmQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "DSTOK9Ui2rw",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/DSTOK9Ui2rw",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Stop starting your AI image prompts from scratch.",
+        "view_count": 3800,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/79oXNy3rVGI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLD56mVMUDUKHVuFiuHQxikZz3OkLw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/79oXNy3rVGI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLC2YKTI3WfqXkUlcEr2m2DUCzzKzw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "79oXNy3rVGI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/79oXNy3rVGI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "This AI animation app going viral right now",
+        "view_count": 5100,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/a7TTgpIWALw/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLA21oBHhX5Tdbhg9Sp1onQ59_XAVg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/a7TTgpIWALw/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLC6IyrQdjyy9RJzl1RQL4VKUHzhAg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "a7TTgpIWALw",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/a7TTgpIWALw",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "5 secret Claude codes nobody is talking about. Part 2.",
+        "view_count": 4700,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Aatt2BPJvN0/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAK18e7e5kbxSLNvhfUqgKlsm1Iyw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Aatt2BPJvN0/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDzJ0GH8I48Bx6TEUc63MkUug_NHw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Aatt2BPJvN0",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Aatt2BPJvN0",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "5 Claude features that run your entire business while you sleep.",
+        "view_count": 597000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/I7B7-R-4s9c/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBokabXZmcM1lhBqDSilSoCeFsmdw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/I7B7-R-4s9c/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDsjl4tUPkpiE7pegHKKXFfjNDuJg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "I7B7-R-4s9c",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/I7B7-R-4s9c",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "6 ways to turn Claude Code into a full engineering team in under 5 minutes",
+        "view_count": 4900,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/3QGodkf-F8M/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBLFqjIoF066fpRlmFqeET1PN7hTQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/3QGodkf-F8M/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDhVL0hoblOOE18-Abj_0tQvtSQJQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "3QGodkf-F8M",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/3QGodkf-F8M",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Top 3 Claude Code Skills for Non-Designers",
+        "view_count": 937000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/0JZtdAtJiyk/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLA2gRYRf8yziC0xBQ-4lER6ilAYhQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/0JZtdAtJiyk/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDU-8cbcfmFfhEFrjppLkBbQVGlKg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "0JZtdAtJiyk",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/0JZtdAtJiyk",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Claude AI Find and Pitches Clients for You",
+        "view_count": 2700,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/TU5UgtGaKrE/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLA9kWq9uCPubHrSAkAhXtaBZDvBgQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/TU5UgtGaKrE/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBVvj4fRpZmrxDzL9hEpSdx7HoOVQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "TU5UgtGaKrE",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/TU5UgtGaKrE",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "How I turned Claude code into a six-person team in 30 seconds.",
+        "view_count": 3000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/fxR6UX6KfeY/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLC-QFtxBK4BK-aAu-OI-gnpz_feFQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/fxR6UX6KfeY/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDGAgzZge43zEEwIWZibM8XxtUbmg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "fxR6UX6KfeY",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/fxR6UX6KfeY",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "ChatGPT vs Claude - which one is actually better for you?",
+        "view_count": 2700,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/8KUx1HzrDDA/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBPIZTj89j2w_5dYZ8jbH4bGXlPzA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/8KUx1HzrDDA/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLD9JnVaQfayTYaNAvQMUsXMKCWkOQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "8KUx1HzrDDA",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/8KUx1HzrDDA",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Five secret Claude codes nobody is talking about.",
+        "view_count": 4400,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/JBA2MaADaVA/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAXZJgCEicL9sp-0HRImS7rFgcP2A",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/JBA2MaADaVA/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCpeCs-RqZlOMB9-mLyA4_j6Uw79A",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "JBA2MaADaVA",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/JBA2MaADaVA",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Stop confusing “BRANDING” with “MARKETING”. 🛑",
+        "view_count": 1200,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/3vj5VFwATHA/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDns-Vx3TomcejNnFFssVDchSh0Ig",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/3vj5VFwATHA/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCh0jiP3opBEUActyk3huH7OYItDQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "3vj5VFwATHA",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/3vj5VFwATHA",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "3 Psychology concepts your marketing is “MISSING!”",
+        "view_count": 1100,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/NgDLV0ersV8/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCvbQuvyDWe1ztjisTaE19KCrZEUw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/NgDLV0ersV8/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDOxyRVPFzkJRHg_2u_n2NY-u9M2g",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "NgDLV0ersV8",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/NgDLV0ersV8",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Want to build a stronger brand? Steal these “3 SALES SECRETS” 💡💰",
+        "view_count": 1500,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/gq26XX1obfs/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLD9Z_0lnGFX68MX-0NiIuW6WZ5jqg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/gq26XX1obfs/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLABGXV-gM3YlmNWaAChutwmqJY-Zg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "gq26XX1obfs",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/gq26XX1obfs",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Stop Selling Products, Sell \"RESULTS\"",
+        "view_count": 1500,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/LWN_Gr5Gzpk/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDaRiWk1Mb-IA93OgOe7E0i55JJ1A",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/LWN_Gr5Gzpk/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCEumft2lFZx1prnxPOe6Gwk__SRA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "LWN_Gr5Gzpk",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/LWN_Gr5Gzpk",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "7 words to NEVER say in Sales. ❌",
+        "view_count": 1800,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/QtZCDSHlwlY/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLD4hzAxOVzBWGmNBCZx5JxbWBXfOw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/QtZCDSHlwlY/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLBKsk9uRJMyyZyPuEFvHSeEwNr_tg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "QtZCDSHlwlY",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/QtZCDSHlwlY",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "🔥 Tesla Didn't Win By Being Better. They Won By Being Different - Law of Category",
+        "view_count": 1700,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Ni0-FtjFKdY/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDftdMrCaA8Vk_u2qDLYKNhaLX8mA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Ni0-FtjFKdY/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCvqmkZkn9dSc0yoSPE90zfo1XoBA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Ni0-FtjFKdY",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Ni0-FtjFKdY",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Sell Without Selling - Watch People Come to You Every Single Time!",
+        "view_count": 5200,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/uCJ3dt9sYnE/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAPAdw6mzQ_HrGzPBkbf9Zvp6tHPw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/uCJ3dt9sYnE/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDuS3bah8Ir5tyKGWVmsRBEfxom9A",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "uCJ3dt9sYnE",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/uCJ3dt9sYnE",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "How the Biggest Companies Make Billions Without Owning a Thing",
+        "view_count": 932,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/2kKED1a0PlY/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLANkrPKOCkiYaAgqLWl_X6qofos2g",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/2kKED1a0PlY/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLArMWPCaHkSNHp_dXHIOvx0rgcYCg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "2kKED1a0PlY",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/2kKED1a0PlY",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "✨ Luxury Branding Is Not About Price. It Is About Desire.",
+        "view_count": 1400,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/nJyioNJPDeE/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLB7k4th639UNbJkVPYYmw3lFpEKtw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/nJyioNJPDeE/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAN5seOGkqnHU1OkCr_f__U76Q5Rg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "nJyioNJPDeE",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/nJyioNJPDeE",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "🔥 One Person. AI Leverage. Billion-Dollar Reality.",
+        "view_count": 3000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Ox_rVzRp93E/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBDBfzThekw2D7bAwaLzTiaINg9Hw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Ox_rVzRp93E/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCKP8-0ghqNXSShTGdelY6PINsbEg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Ox_rVzRp93E",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Ox_rVzRp93E",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "🧩 If your idea feels safe, it is already crowded.",
+        "view_count": 784,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/rjliPjp2jJg/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBqA83seFC8Q_OWswAxEMHdnttVgQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/rjliPjp2jJg/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLD6nkaYP0hmdH30RUdZeqEckoJ1rw",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "rjliPjp2jJg",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/rjliPjp2jJg",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "🔥 Make People Buy Without Saying a Single Word!",
+        "view_count": 1600,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/LGMqSi1xa_Y/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLCDJ33O44IDR-2FAjam3b7PD-OuLA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/LGMqSi1xa_Y/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAcu6yKKGfaMpNbffLf-t0NEkyxfQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "LGMqSi1xa_Y",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/LGMqSi1xa_Y",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "🔥 Ultra Convenience Is the Real Money Machine Nobody Talks About!",
+        "view_count": 790,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/63du85k1bng/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBmN4BvK-lF1TFGZ-9YcaprP6YYqA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/63du85k1bng/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLA4ei9umd0Bu_2YHV6GsIDOd_jkJA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "63du85k1bng",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/63du85k1bng",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "5 Proven Steps Brands Use to Turn Ordinary Products Into Massive Profit!",
+        "view_count": 798,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/hAXcHfuigtU/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAnwqJYJIMRdKiTXwzzWAKPBv7Fpw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/hAXcHfuigtU/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCSPQDcVEZOMRlhImgXK625SoX9Fg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "hAXcHfuigtU",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/hAXcHfuigtU",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "🔥Part 7 | The Gift Card Scam That Makes Businesses Rich.",
+        "view_count": 796,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/afleTFEUjic/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAAs62Vh1QB_0ECtskxb4q1g52mHQ",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/afleTFEUjic/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAwt7fYgV0Mp1gMrDG-olEYVqqK8Q",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "afleTFEUjic",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/afleTFEUjic",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Part 6 | Why $200 Steak Makes You Choose $80 🍽️ | The Secret Psychology Restaurants Don’t Tell You.",
+        "view_count": 844,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/GVqRSnXPlqQ/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAZi7GlmVF3bj9Ov7QMBC5uHxgFAg",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/GVqRSnXPlqQ/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLDRiZ7AjGMwrZebpgxBU6ja9UbkiA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "GVqRSnXPlqQ",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/GVqRSnXPlqQ",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Part 5 | Sell More by Saying Less, The Silent Sales Advantage Nobody Teaches",
+        "view_count": 827,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/HCOSF90eqWI/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLBkDtJMtuc4t8VN9QXduBeJjIdSqA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/HCOSF90eqWI/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLANaGDBY0Ts7O84uwPUXewlKHLH9w",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "HCOSF90eqWI",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/HCOSF90eqWI",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Part 4 | Why Your Skills Aren’t Making You Money #growyourbrand #entrepreneurlife",
+        "view_count": 868,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/B9UK2acm53s/oar1.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDfLUxzfUWhbF6atYpTLuAhT8UFyA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/B9UK2acm53s/oar1.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLACAeoblwt4SX3CwjrRunc4Acz7vg",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "B9UK2acm53s",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/B9UK2acm53s",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Part 3 | Target Audience vs Target Customer – Stop Chasing Likes, Start Attracting Buyers!",
+        "view_count": 1100,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/F6smRuq0Mpo/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDVCz6LdahfGSNktY8h_C0cC-YwOA",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/F6smRuq0Mpo/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAcHucW2nf9zk_ou1r0-BhO9AfQ4g",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "F6smRuq0Mpo",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/F6smRuq0Mpo",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Part 2 | How to Make People Pay More - Without Feeling Overpriced 💡",
+        "view_count": 1600,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/tZPNjOPUYbM/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLAt4KuMGrS0vI2gQ81oJgVa4O0z6w",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/tZPNjOPUYbM/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLCqIHh--YroIdAFD9C2W18QLl9ydQ",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "tZPNjOPUYbM",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/tZPNjOPUYbM",
+        "__x_forwarded_for_ip": null
+      },
+      {
+        "title": "Part 1 | You will NEVER Grow Your Business Until You Understand This!",
+        "view_count": 4000,
+        "thumbnails": [
+          {
+            "url": "https://i.ytimg.com/vi/Jn530mh7s-w/oardefault.jpg?sqp=-oaymwEhCJUDENAFSFWQAgHyq4qpAxAIARUAAIhCcAHAAQa4AvcY&rs=AOn4CLDuRHxHu9lD71donTZkt1ZIDIjGEw",
+            "height": 720,
+            "width": 405
+          },
+          {
+            "url": "https://i.ytimg.com/vi/Jn530mh7s-w/oardefault.jpg?sqp=-oaymwEkCJUDEOAESFWQAgHyq4qpAxMIARUAAIhCcAHAAQbIAQG4AvcY&rs=AOn4CLAIzzrZHhUqM9jz2L_PeY81gxJIYA",
+            "height": 608,
+            "width": 405
+          }
+        ],
+        "ie_key": "Youtube",
+        "id": "Jn530mh7s-w",
+        "_type": "url",
+        "url": "https://www.youtube.com/shorts/Jn530mh7s-w",
+        "__x_forwarded_for_ip": null
+      }
+    ],
+    "extractor_key": "YoutubeTab",
+    "extractor": "youtube:tab",
+    "webpage_url": "https://www.youtube.com/@InsiderForce/shorts",
+    "original_url": "https://www.youtube.com/@InsiderForce/shorts",
+    "webpage_url_basename": "shorts",
+    "webpage_url_domain": "youtube.com",
+    "release_year": null,
+    "epoch": 1795243888,
+    "__files_to_move": {},
+    "_version": {
+      "version": "2026.10.26",
+      "current_git_head": null,
+      "release_git_head": "c91f8de0bfb3577894abad716eaaa01659e6bd14",
+      "repository": "yt-dlp/yt-dlp"
+    }
+  }
+}

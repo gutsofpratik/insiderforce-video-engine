@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""
-Record REAL 30fps MP4 footage clips for InsiderForce Shorts (never fake GUI boxes):
-  Mode 1 (`web-scroll`): Captures a real live full-height webpage at 2x HiDPI via headless
-    Chrome/Edge (`--headless=new`), hides scrollbars/cookie banners via CDP/JS or full capture,
-    and renders a butter-smooth eased vertical scroll + optional cursor glide at 30fps H.264 MP4.
-  Mode 2 (`terminal-run`): Executes an actual shell command locally via subprocess, captures
-    real stdout/stderr output with syntax-aware coloring, and renders a crisp 30fps H.264 MP4
-    macOS terminal screen-recording with realistic typing speed, blinking caret, and output stream.
+"""Capture a real browser, animate a screenshot, or reconstruct captured terminal output.
+
+Every output gets a provenance sidecar. Browser screencasts retain actual capture cadence;
+encoded CFR does not imply every frame is a unique browser sample. Screenshot animations
+and terminal reconstructions are illustrative assets, never live-interaction proof.
 """
 
 import argparse
+import datetime as dt
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -29,6 +29,9 @@ BROWSER_CANDIDATES = [
 
 
 def find_browser() -> str:
+    bundled = Path(__file__).resolve().parents[4] / ".remotion/chrome-headless-shell/win64/chrome-headless-shell-win64/chrome-headless-shell.exe"
+    if bundled.exists():
+        return str(bundled)
     for c in BROWSER_CANDIDATES:
         if os.path.isabs(c) and os.path.exists(c):
             return c
@@ -51,7 +54,72 @@ def find_ffmpeg() -> str:
     return ff
 
 
-def record_web_scroll(
+def write_provenance(out_mp4: Path, **metadata) -> None:
+    digest = hashlib.sha256(out_mp4.read_bytes()).hexdigest()
+    kind = {"real_browser_capture": "live_capture", "animated_screenshot": "animated_screenshot",
+            "terminal_reconstruction": "terminal_reconstruction"}.get(metadata.get("asset_type"), "unverified")
+    payload = {"schema_version": "1.0", "created_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+               "output": str(out_mp4.resolve()), "sha256": digest, "output_sha256": digest,
+               "asset_kind": kind, **metadata}
+    out_mp4.with_suffix(out_mp4.suffix + ".provenance.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
+
+
+def record_web_scroll(url: str, out_mp4: Path, duration_s: float = 4.0, fps: int = 30,
+                      viewport: str = "1160x720", scroll_px: int = 620, wait_ms: int = 1200,
+                      crop_x: int = 0, crop_y_start: int = 0, actions: list | None = None) -> None:
+    """Record live browser viewport changes and explicit click actions with actual timestamps."""
+    width, height = [int(value) for value in viewport.lower().split("x")]
+    if duration_s <= 0 or fps <= 0 or width <= 0 or height <= 0 or not 0 <= crop_x < width:
+        raise ValueError("Invalid duration, FPS, viewport, or crop")
+    target_url = Path(url).resolve().as_uri() if os.path.exists(url) else url
+    script = Path(__file__).with_name("capture_browser.cjs")
+    root = Path(__file__).resolve().parents[4]
+    module = root / "remotion-test-v2/node_modules/puppeteer-core"
+    if not module.exists():
+        raise FileNotFoundError("Install the existing remotion-test-v2 npm dependencies (puppeteer-core required)")
+    node = shutil.which("node")
+    if not node:
+        raise FileNotFoundError("Node.js is required for browser capture")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp_dir:
+        temp = Path(temp_dir)
+        frames_dir = temp / "frames"
+        frames_dir.mkdir()
+        result_file = temp / "capture.json"
+        config = {"browser": find_browser(), "puppeteer_module": str(module), "url": target_url,
+                  "width": width, "height": height, "duration_ms": duration_s * 1000,
+                  "request_fps": fps, "scroll_start": crop_y_start, "scroll_px": scroll_px,
+                  "wait_ms": wait_ms, "actions": actions or [], "frames_dir": str(frames_dir), "result_file": str(result_file)}
+        config_file = temp / "config.json"
+        config_file.write_text(json.dumps(config), encoding="utf-8")
+        result = subprocess.run([node, str(script), str(config_file)], capture_output=True, text=True,
+                                timeout=duration_s + wait_ms / 1000 + 60)
+        if result.returncode:
+            raise RuntimeError(f"Browser capture failed: {result.stderr.strip()}")
+        captured = json.loads(result_file.read_text(encoding="utf-8"))
+        samples = captured["frames"]
+        concat_lines = []
+        for index, sample in enumerate(samples):
+            end_ms = samples[index + 1]["elapsed_ms"] if index + 1 < len(samples) else captured["duration_ms"]
+            begin_ms = sample["elapsed_ms"] if index else 0
+            concat_lines += [f"file '{sample['file']}'", f"duration {max(0.001, (end_ms - begin_ms) / 1000):.6f}"]
+        concat_lines.append(f"file '{samples[-1]['file']}'")
+        concat_file = frames_dir / "frames.txt"
+        concat_file.write_text("\n".join(concat_lines), encoding="utf-8")
+        out_mp4.parent.mkdir(parents=True, exist_ok=True)
+        filters = f"crop={width - crop_x}:{height}:{crop_x}:0,scale=trunc(iw/2)*2:trunc(ih/2)*2,fps={fps}"
+        subprocess.run([find_ffmpeg(), "-y", "-f", "concat", "-safe", "0", "-i", str(concat_file),
+                        "-vf", filters, "-t", str(duration_s), "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                        "-crf", "16", str(out_mp4.resolve())], check=True, capture_output=True)
+        write_provenance(out_mp4, asset_type="real_browser_capture", source_url=target_url,
+                         evidence_scope="Only visible captured state changes; not an independent performance benchmark",
+                         capture_method=captured["method"], source_sample_count=len(samples), encoded_fps=fps,
+                         capture_duration_ms=captured["duration_ms"], requested_duration_sec=duration_s,
+                         viewport=[width, height], crop_x=crop_x, before=captured["before"], after=captured["after"],
+                         actions=captured["events"], source_sample_times_ms=[sample["elapsed_ms"] for sample in samples])
+    print(f"Captured actual browser states -> {out_mp4}")
+
+
+def animate_web_screenshot(
     url: str,
     out_mp4: Path,
     duration_s: float = 4.0,
@@ -62,6 +130,8 @@ def record_web_scroll(
     crop_x: int = 0,
     crop_y_start: int = 0,
 ) -> None:
+    if duration_s <= 0 or fps <= 0:
+        raise ValueError("Duration and FPS must be positive")
     browser = find_browser()
     ffmpeg = find_ffmpeg()
     w, h = [int(x) for x in viewport.lower().split("x")]
@@ -103,7 +173,7 @@ def record_web_scroll(
             y0 = crop_y_start + int(round(actual_scroll * ease))
             frame_img = page.crop((crop_x, y0, crop_x + crop_w, y0 + h))
 
-            # Subtle real cursor pointer gliding smoothly while reading
+            # Illustrative pointer, not a recorded click or actual browser cursor.
             d = ImageDraw.Draw(frame_img)
             cx = int(crop_w * (0.62 - 0.14 * ease))
             cy = int(h * (0.48 + 0.12 * ease))
@@ -128,11 +198,14 @@ def record_web_scroll(
             check=True,
             capture_output=True,
         )
-    print(f"Recorded live web scroll video ({total_frames} frames @ {fps}fps) -> {out_mp4}")
+    write_provenance(out_mp4, asset_type="animated_screenshot", source_url=target_url,
+                     evidence_scope="Static page appearance only; crop pan and pointer are reconstructed",
+                     encoded_fps=fps, duration_sec=duration_s, viewport=[w, h])
+    print(f"Animated static webpage screenshot -> {out_mp4}")
 
 
 def record_terminal_run(
-    command: str,
+    command: list[str],
     display_prompt: str,
     out_mp4: Path,
     duration_s: float = 4.5,
@@ -140,13 +213,24 @@ def record_terminal_run(
     title: str = "zsh — ~/workspace",
     width: int = 1200,
     height: int = 720,
-) -> None:
-    """Execute a real command, capture real live output lines, and render crisp 30fps terminal footage."""
+    execute: bool = False,
+) -> int:
+    """Execute explicit argv and illustrate its captured output; this is not terminal screen recording."""
+    if not execute:
+        raise ValueError("Command execution requires explicit execute=True / --execute")
+    if not isinstance(command, list) or not command or not all(isinstance(arg, str) for arg in command):
+        raise ValueError("Supply an explicit nonempty argv list via --command-json")
+    exact_prompt = subprocess.list2cmdline(command)
+    if display_prompt and display_prompt != exact_prompt:
+        raise ValueError("Displayed prompt must match the executed command exactly")
+    display_prompt = exact_prompt
+    if duration_s <= 0 or fps <= 0 or width <= 0 or height <= 0:
+        raise ValueError("Duration, FPS, and dimensions must be positive")
     ffmpeg = find_ffmpeg()
-    res = subprocess.run(command, shell=True, capture_output=True, text=True, timeout=20)
+    res = subprocess.run(command, shell=False, capture_output=True, text=True, timeout=20)
     raw_lines = (res.stdout + ("\n" + res.stderr if res.stderr.strip() else "")).strip().splitlines()
     if not raw_lines:
-        raw_lines = ["Done."]
+        raw_lines = ["[no stdout or stderr]"]
 
     out_lines = [l[:82] for l in raw_lines[:16]]
     total_frames = int(round(duration_s * fps))
@@ -218,35 +302,52 @@ def record_terminal_run(
             check=True,
             capture_output=True,
         )
-    print(f"Recorded real command terminal video ({total_frames} frames @ {fps}fps) -> {out_mp4}")
+    transcript_path = out_mp4.with_suffix(out_mp4.suffix + ".transcript.json")
+    transcript_path.write_text(json.dumps({"argv": command, "returncode": res.returncode,
+                                           "stdout": res.stdout, "stderr": res.stderr}, indent=2), encoding="utf-8")
+    write_provenance(out_mp4, asset_type="terminal_reconstruction", executed_argv=command,
+                     returncode=res.returncode, transcript_path=str(transcript_path.resolve()),
+                     output_truncated=len(raw_lines) > 16 or any(len(line) > 82 for line in raw_lines),
+                     evidence_scope="Recorded subprocess output, reconstructed visual/timing; inspect return code and full transcript",
+                     encoded_fps=fps, duration_sec=duration_s)
+    print(f"Reconstructed captured command output (exit {res.returncode}) -> {out_mp4}")
+    return res.returncode
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Record real web-scroll or terminal execution MP4 clips.")
+    parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
 
-    p_web = sub.add_parser("web-scroll", help="Record smooth real webpage scroll clip")
-    p_web.add_argument("--url", required=True)
-    p_web.add_argument("--out", required=True)
-    p_web.add_argument("--duration", type=float, default=4.0)
-    p_web.add_argument("--fps", type=int, default=30)
-    p_web.add_argument("--viewport", default="1160x720")
-    p_web.add_argument("--scroll-px", type=int, default=620)
-    p_web.add_argument("--wait-ms", type=int, default=3200)
-    p_web.add_argument("--crop-x", type=int, default=0)
-    p_web.add_argument("--crop-y-start", type=int, default=0)
+    for mode, help_text in [("web-scroll", "Capture actual browser scroll/state changes"),
+                            ("animated-screenshot", "Animate one screenshot; illustrative only")]:
+        p_web = sub.add_parser(mode, help=help_text)
+        p_web.add_argument("--url", required=True)
+        p_web.add_argument("--out", required=True)
+        p_web.add_argument("--duration", type=float, default=4.0)
+        p_web.add_argument("--fps", type=int, default=30)
+        p_web.add_argument("--viewport", default="1160x720")
+        p_web.add_argument("--scroll-px", type=int, default=620)
+        p_web.add_argument("--wait-ms", type=int, default=1200)
+        p_web.add_argument("--crop-x", type=int, default=0)
+        p_web.add_argument("--crop-y-start", type=int, default=0)
+        if mode == "web-scroll":
+            p_web.add_argument("--actions-json", type=Path, help="JSON array of explicit {type:click, at_sec, selector} actions")
 
-    p_term = sub.add_parser("terminal-run", help="Execute a real command and record crisp terminal video")
-    p_term.add_argument("--cmd", required=True, help="Actual command to execute locally")
-    p_term.add_argument("--prompt", required=True, help="Clean command string shown in prompt bar")
+    p_term = sub.add_parser("terminal-run", help="Explicitly execute argv and reconstruct captured output")
+    p_term.add_argument("--command-json", required=True, help="JSON array of exact executable and arguments; no shell")
+    p_term.add_argument("--execute", action="store_true", help="Explicitly enable the requested local command")
+    p_term.add_argument("--prompt", default="", help="Optional; must exactly equal the executed command")
     p_term.add_argument("--out", required=True)
     p_term.add_argument("--duration", type=float, default=4.5)
     p_term.add_argument("--fps", type=int, default=30)
     p_term.add_argument("--title", default="zsh — ~/workspace")
 
     args = parser.parse_args()
-    if args.mode == "web-scroll":
-        record_web_scroll(
+    if args.mode in ("web-scroll", "animated-screenshot"):
+        kwargs = {}
+        if args.mode == "web-scroll":
+            kwargs["actions"] = json.loads(args.actions_json.read_text(encoding="utf-8")) if args.actions_json else []
+        (record_web_scroll if args.mode == "web-scroll" else animate_web_screenshot)(
             args.url,
             Path(args.out),
             args.duration,
@@ -256,11 +357,14 @@ def main() -> int:
             args.wait_ms,
             args.crop_x,
             args.crop_y_start,
+            **kwargs,
         )
     elif args.mode == "terminal-run":
-        record_terminal_run(
-            args.cmd, args.prompt, Path(args.out), args.duration, args.fps, args.title
+        returncode = record_terminal_run(
+            json.loads(args.command_json), args.prompt, Path(args.out), args.duration, args.fps, args.title,
+            execute=args.execute,
         )
+        return 0 if returncode == 0 else 1
     return 0
 
 

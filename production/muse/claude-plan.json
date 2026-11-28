@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "id": "muse-claude",
+  "subject": "Claude Code desktop",
+  "fps": 30,
+  "script": "Claude Code keeps the conversation and the work in one desktop workspace. Sessions sit on the left. The preview, code changes, and terminal stay beside the conversation. Review the changes in one place.",
+  "assets": [
+    {
+      "id": "desktop-interface",
+      "path": "remotion-test-v2/public/sourced_claude/desktop-interface.png",
+      "kind": "product_screenshot",
+      "width": 1920,
+      "height": 1080,
+      "sha256": "4e75be7806ab29ca82bab4c63c84fafd88f252581b5d8ae92e536ebcd3c94a29",
+      "source_url": "https://www.youtube.com/watch?v=rWaQSQEm_aY"
+    },
+    {
+      "id": "claude-wordmark",
+      "path": "remotion-test-v2/public/sourced_claude/claude-official-wordmark.svg",
+      "kind": "sourced_logo",
+      "width": 573,
+      "height": 125,
+      "sha256": "3f2f5db5f788a98c68a18aa09518eebc65ed8ee55e08c390d5b5df96d640eafc",
+      "source_url": "https://claude.com/product/claude-code"
+    }
+  ],
+  "beats": [
+    {
+      "id": "one-workspace",
+      "word_range": [
+        0,
+        12
+      ],
+      "role": "hook",
+      "understanding": "Conversation and work share a desktop workspace",
+      "preset": "type-resource-lockup",
+      "headline": "One workspace.",
+      "resources": [
+        {
+          "asset_id": "desktop-interface",
+          "label": "Actual desktop"
+        }
+      ],
+      "accent_word_indices": [
+        0,
+        1,
+        4,
+        7,
+        9,
+        10,
+        11
+      ],
+      "motion_anchor_words": [
+        4,
+        10
+      ],
+      "sound_events": [
+        {
+          "id": "main-move",
+          "offset_frames": 10,
+          "asset_id": "swish-light",
+          "sound_family": "soft_sweep",
+          "gain": 0.24,
+          "purpose": "Screenshot enters and title settles"
+        }
+      ]
+    },
+    {
+      "id": "sessions",
+      "word_range": [
+        12,
+        17
+      ],
+      "role": "mechanism",
+      "understanding": "Where sessions live in the actual UI",
+      "preset": "caption-spotlight",
+      "headline": "Your sessions.",
+      "resources": [
+        {
+          "asset_id": "desktop-interface",
+          "label": "Actual desktop"
+        },
+        {
+          "asset_id": "desktop-interface",
+          "label": "Sessions",
+          "crop": {
+            "x": 0.083,
+            "y": 0.18,
+            "width": 0.15,
+            "height": 0.25
+          }
+        }
+      ],
+      "accent_word_indices": [
+        12,
+        16
+      ],
+      "motion_anchor_words": [
+        12
+      ],
+      "sound_events": [
+        {
+          "id": "main-move",
+          "offset_frames": 10,
+          "asset_id": "swish-short",
+          "sound_family": "soft_sweep",
+          "gain": 0.19,
+          "purpose": "Focus lifts the actual session crop"
+        }
+      ]
+    },
+    {
+      "id": "work-panels",
+      "word_range": [
+        17,
+        27
+      ],
+      "role": "mechanism",
+      "understanding": "Preview, code changes and terminal sit beside the conversation",
+      "preset": "ui-plane-explode",
+      "headline": "The work stays visible.",
+      "resources": [
+        {
+          "asset_id": "desktop-interface",
+          "label": "Actual desktop"
+        },
+        {
+          "asset_id": "desktop-interface",
+          "label": "Preview",
+          "crop": {
+            "x": 0.592,
+            "y": 0.12,
+            "width": 0.325,
+            "height": 0.135
+          }
+        },
+        {
+          "asset_id": "desktop-interface",
+          "label": "Changes",
+          "crop": {
+            "x": 0.592,
+            "y": 0.345,
+            "width": 0.325,
+            "height": 0.16
+          }
+        },
+        {
+          "asset_id": "desktop-interface",
+          "label": "Terminal",
+          "crop": {
+            "x": 0.592,
+            "y": 0.525,
+            "width": 0.325,
+            "height": 0.085
+          }
+        }
+      ],
+      "accent_word_indices": [
+        18,
+        20,
+        22,
+        26
+      ],
+      "motion_anchor_words": [
+        18,
+        20,
+        22
+      ],
+      "sound_events": [
+        {
+          "id": "main-move",
+          "offset_frames": 11,
+          "asset_id": "swish-low",
+          "sound_family": "soft_sweep",
+          "gain": 0.24,
+          "purpose": "Actual UI regions separate"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "word_range": [
+        27,
+        33
+      ],
+      "role": "payoff",
+      "understanding": "The visible changes can be reviewed together",
+      "preset": "document-to-detail",
+      "headline": "Review in one place.",
+      "resources": [
+        {
+          "asset_id": "desktop-interface",
+          "label": "Actual desktop"
+        },
+        {
+          "asset_id": "desktop-interface",
+          "label": "Code changes",
+          "crop": {
+            "x": 0.592,
+            "y": 0.345,
+            "width": 0.325,
+            "height": 0.16
+          }
+        }
+      ],
+      "accent_word_indices": [
+        27,
+        29,
+        31,
+        32
+      ],
+      "motion_anchor_words": [
+        29
+      ],
+      "sound_events": [
+        {
+          "id": "main-move",
+          "offset_frames": 17,
+          "asset_id": "swish-short",
+          "sound_family": "soft_sweep",
+          "gain": 0.2,
+          "purpose": "Camera moves into code changes"
+        }
+      ]
+    }
+  ],
+  "brand_asset_id": "claude-wordmark",
+  "sound_profile": "clean"
+}

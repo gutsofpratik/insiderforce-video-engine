@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "fps_reference": 30,
+  "evidence_note": "Source ranges were inspected as image strips. Recipes and sound mappings are authored approximations, not recovered original parameters. Authored overlay variants are explicitly identified.",
+  "presets": [
+    {
+      "id": "word-lift",
+      "kind": "type",
+      "duration": 5,
+      "x": 0,
+      "y": 14,
+      "scale_from": 0.94,
+      "rotate_from": 0,
+      "sound_family": "word_tick",
+      "default_gain": 0.075,
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 6,
+        "to_frame": 11,
+        "url": "https://www.youtube.com/shorts/0JZtdAtJiyk"
+      },
+      "observation": "Light word entry; gray ink resolves to dark."
+    },
+    {
+      "id": "word-punch",
+      "kind": "type",
+      "duration": 7,
+      "x": 0,
+      "y": 8,
+      "scale_from": 0.91,
+      "rotate_from": 0,
+      "sound_family": "word_pop",
+      "default_gain": 0.13,
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 6,
+        "to_frame": 11,
+        "url": "https://www.youtube.com/shorts/0JZtdAtJiyk"
+      },
+      "observation": "Stressed word gets a brief optical punch."
+    },
+    {
+      "id": "brand-pop",
+      "kind": "entry",
+      "duration": 13,
+      "x": 0,
+      "y": 32,
+      "scale_from": 0.84,
+      "rotate_from": -2,
+      "sound_family": "card_land",
+      "default_gain": 0.17,
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 400,
+        "to_frame": 410,
+        "url": "https://www.youtube.com/shorts/0JZtdAtJiyk"
+      },
+      "observation": "Brand element resolves independently of changing content."
+    },
+    {
+      "id": "paper-rise",
+      "kind": "entry",
+      "duration": 14,
+      "x": 0,
+      "y": 64,
+      "scale_from": 0.96,
+      "rotate_from": -1.4,
+      "sound_family": "paper_rise",
+      "default_gain": 0.18,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 1331,
+        "to_frame": 1339,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Framed resource rises into the next visual stage."
+    },
+    {
+      "id": "side-reveal",
+      "kind": "entry",
+      "duration": 12,
+      "x": 85,
+      "y": 0,
+      "scale_from": 0.985,
+      "rotate_from": 0,
+      "sound_family": "camera_sweep",
+      "default_gain": 0.18,
+      "reference": {
+        "slug": "031_g3Mh8Hws-jo",
+        "from_frame": 547,
+        "to_frame": 569,
+        "url": "https://www.youtube.com/shorts/g3Mh8Hws-jo"
+      },
+      "observation": "Directional artifact handoff with a sharp settle."
+    },
+    {
+      "id": "focus-push",
+      "kind": "entry",
+      "duration": 16,
+      "x": 0,
+      "y": 0,
+      "scale_from": 0.95,
+      "rotate_from": 0,
+      "sound_family": "focus_tick",
+      "default_gain": 0.12,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 317,
+        "to_frame": 328,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Reframe an existing artifact to direct attention."
+    },
+    {
+      "id": "bullet-stagger",
+      "kind": "entry",
+      "duration": 7,
+      "x": 0,
+      "y": 16,
+      "scale_from": 0.98,
+      "rotate_from": 0,
+      "sound_family": "word_tick",
+      "default_gain": 0.09,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 1317,
+        "to_frame": 1327,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Short list entries resolve in a readable rhythm."
+    },
+    {
+      "id": "pill-sweep",
+      "kind": "overlay",
+      "duration": 8,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "pill_swipe",
+      "default_gain": 0.12,
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 6,
+        "to_frame": 11,
+        "url": "https://www.youtube.com/shorts/0JZtdAtJiyk"
+      },
+      "observation": "Authored emphasis treatment; observed mixed-weight emphasis is the reference, not exact geometry."
+    },
+    {
+      "id": "underline-draw",
+      "kind": "overlay",
+      "duration": 7,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "underline_write",
+      "default_gain": 0.11,
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 6,
+        "to_frame": 11,
+        "url": "https://www.youtube.com/shorts/0JZtdAtJiyk"
+      },
+      "observation": "Authored drawn emphasis supporting a stressed phrase."
+    },
+    {
+      "id": "focus-brackets",
+      "kind": "overlay",
+      "duration": 10,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "focus_tick",
+      "default_gain": 0.12,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 1317,
+        "to_frame": 1339,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Authored attention overlay around real UI; no claim of exact source brackets."
+    },
+    {
+      "id": "marker-circle",
+      "kind": "overlay",
+      "duration": 12,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "underline_write",
+      "default_gain": 0.1,
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 399,
+        "to_frame": 410,
+        "url": "https://www.youtube.com/shorts/0JZtdAtJiyk"
+      },
+      "observation": "Authored annotation variant for a visible control."
+    },
+    {
+      "id": "trace-arrow",
+      "kind": "overlay",
+      "duration": 9,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "connector_pulse",
+      "default_gain": 0.12,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 317,
+        "to_frame": 328,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Authored guided pointer around a real resource."
+    },
+    {
+      "id": "connector-flow",
+      "kind": "overlay",
+      "duration": 14,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "connector_pulse",
+      "default_gain": 0.13,
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 399,
+        "to_frame": 410,
+        "url": "https://www.youtube.com/shorts/0JZtdAtJiyk"
+      },
+      "observation": "Authored relationship trace that preserves the genuine assets."
+    },
+    {
+      "id": "hero-handoff",
+      "kind": "handoff",
+      "duration": 14,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "camera_sweep",
+      "default_gain": 0.18,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 317,
+        "to_frame": 328,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Keep the same source artifact mounted while changing its role."
+    },
+    {
+      "id": "lens-replace",
+      "kind": "transition",
+      "duration": 10,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "lens_breath",
+      "default_gain": 0.18,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 677,
+        "to_frame": 688,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Defocus clears one thought and resolves the next."
+    },
+    {
+      "id": "whip-replace",
+      "kind": "transition",
+      "duration": 12,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "camera_sweep",
+      "default_gain": 0.2,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 1317,
+        "to_frame": 1339,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Directional transport changes the artifact, preserving context."
+    },
+    {
+      "id": "stack-fan",
+      "kind": "stack",
+      "duration": 14,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "stack_shuffle",
+      "default_gain": 0.15,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 889,
+        "to_frame": 911,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Authored fan arrangement of multiple real screenshots."
+    },
+    {
+      "id": "cursor-press",
+      "kind": "cursor",
+      "duration": 6,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "pointer_press",
+      "default_gain": 0.12,
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 317,
+        "to_frame": 328,
+        "url": "https://www.youtube.com/shorts/AAtagrbBOto"
+      },
+      "observation": "Pointer contact is an annotation, not proof of an actual recorded click."
+    },
+    {
+      "id": "counter-roll",
+      "kind": "counter",
+      "duration": 16,
+      "x": 0,
+      "y": 0,
+      "scale_from": 1,
+      "rotate_from": 0,
+      "sound_family": "soft_confirm",
+      "default_gain": 0.14,
+      "reference": {
+        "slug": "031_g3Mh8Hws-jo",
+        "from_frame": 559,
+        "to_frame": 569,
+        "url": "https://www.youtube.com/shorts/g3Mh8Hws-jo"
+      },
+      "observation": "Animated numeric emphasis; actual values must come from the project source."
+    }
+  ]
+}

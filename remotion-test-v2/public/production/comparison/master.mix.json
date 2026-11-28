@@ -1,0 +1,47 @@
+{
+  "source_voice_sha256": "78d9f4259fae74cf014e3c2302973386cec8166a4bbe9aa3cc554763496af9f5",
+  "output_sha256": "e4856e8c4b527ca147148e4542337f6cdc6250a9e5cfe307363826d55837b7e7",
+  "alignment_sha256": "f3f03bfb17f7014c4601ff2b9fb664f2176073933d8928dd923a0f74e829643d",
+  "duration_sec": 21.5,
+  "target_lufs": -14,
+  "target_true_peak_dbtp": -1.5,
+  "final_loudness": {
+    "input_i": "-14.00",
+    "input_tp": "-1.94",
+    "input_lra": "2.10",
+    "input_thresh": "-24.58"
+  },
+  "alignment_validation": {
+    "errors": [],
+    "warnings": [],
+    "word_count": 60,
+    "structurally_valid": true,
+    "review_clear": false
+  },
+  "cue_placements": [
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\production\\audio\\whoosh_air.wav",
+      "event_frame": 52.0,
+      "anchor_ms": 110.0,
+      "start_sample": 71589,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 14112
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\production\\audio\\pop_woody.wav",
+      "event_frame": 355.0,
+      "anchor_ms": 0.0,
+      "start_sample": 521850,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2998
+    }
+  ],
+  "music_envelope": {
+    "method": "acoustic_phrase_smoothstep",
+    "speech_gain": 0.15,
+    "idle_gain": 0.22
+  },
+  "listening_review_complete": false
+}

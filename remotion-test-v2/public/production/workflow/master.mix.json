@@ -1,0 +1,38 @@
+{
+  "source_voice_sha256": "08398964e1f6609aeba3878d7ea445b66bcd125a44e4b6e6bd9042b64019b689",
+  "output_sha256": "e1d604583489f546a52247548a1c1aa728814a17b89d6ab73c7a945abd4cfd42",
+  "alignment_sha256": "4d8837510acf551b9056be01d2eb2a34ba774ab6b337f1a32b7433a70eed2fdf",
+  "duration_sec": 25.266666666666666,
+  "target_lufs": -14,
+  "target_true_peak_dbtp": -1.5,
+  "final_loudness": {
+    "input_i": "-14.00",
+    "input_tp": "-2.84",
+    "input_lra": "2.50",
+    "input_thresh": "-24.48"
+  },
+  "alignment_validation": {
+    "errors": [],
+    "warnings": [],
+    "word_count": 72,
+    "structurally_valid": true,
+    "review_clear": false
+  },
+  "cue_placements": [
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\production\\audio\\click_tactile.wav",
+      "event_frame": 298.0,
+      "anchor_ms": 10.0,
+      "start_sample": 437619,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2425
+    }
+  ],
+  "music_envelope": {
+    "method": "acoustic_phrase_smoothstep",
+    "speech_gain": 0.15,
+    "idle_gain": 0.22
+  },
+  "listening_review_complete": false
+}

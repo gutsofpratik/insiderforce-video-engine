@@ -1,7 +1,8 @@
-"""Measure exact quantitative design-system, easing, layout, and audio-sync metrics across all 87 Shorts."""
+"""Summarize media metadata and heuristic activity; never infer exact physics or semantic sync."""
 
 from __future__ import annotations
 
+import argparse
 import json
 from collections import Counter
 from pathlib import Path
@@ -17,6 +18,11 @@ OUT_PATH = ROOT / "analysis" / "QUANTITATIVE_METRICS.json"
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input-root", type=Path, default=ROOT / "analysis" / "candidate-scans")
+    parser.add_argument("--out", type=Path, default=ROOT / "analysis" / "CANDIDATE_ACTIVITY_METRICS.json")
+    parser.add_argument("--selection", help="Slug substring to define a reference cohort")
+    args = parser.parse_args()
     index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
 
     fps_hist = Counter()
@@ -45,7 +51,9 @@ def main() -> None:
     processed = 0
     for item in index:
         slug = item["slug"]
-        tpath = ANALYSIS_DIR / slug / "telemetry.json"
+        if args.selection and args.selection not in slug:
+            continue
+        tpath = args.input_root / slug / "telemetry.json"
         if not tpath.exists():
             continue
         processed += 1
@@ -127,6 +135,13 @@ def main() -> None:
     y_zone_pct = {k: round(100.0 * v / total_yz, 1) for k, v in y_zones.items()}
 
     out = {
+        "evidence_status": "heuristic_candidate_summary_not_ground_truth_or_production_targets",
+        "input_root": str(args.input_root),
+        "cohort_filter": args.selection,
+        "limitations": ["Historical inputs may impose a 1.4-second minimum and artificial 4.5-second boundaries",
+                        "Changed-pixel activity is not object displacement or velocity and cannot identify spring physics",
+                        "Nearest transient/candidate proximity is not semantic synchronization",
+                        "Activity bounding-box centers do not establish safe zones or object layout"],
         "videos_measured": processed,
         "fps_distribution": dict(fps_hist),
         "resolution_distribution": dict(res_hist),
@@ -135,19 +150,20 @@ def main() -> None:
         "estimated_bpm": summarize(bpms),
         "speech_active_pct": summarize(speech_pcts),
         "music_floor_during_pauses_db": summarize(ducking_floors),
-        "shots_per_video": summarize([float(x) for x in shot_counts]),
-        "shot_duration_sec": summarize(shot_durs),
+        "candidate_segments_per_video": summarize([float(x) for x in shot_counts]),
+        "candidate_segment_duration_sec": summarize(shot_durs),
         "anim_burst_dur_frames": summarize([float(x) for x in burst_durs_f]),
         "anim_burst_dur_ms": summarize(burst_durs_ms),
         "static_hold_pct": summarize(static_hold_pcts),
-        "avg_normalized_motion_curve_12f": mean_curve,
-        "motion_vertical_zone_pct": y_zone_pct,
+        "avg_normalized_changed_pixel_activity_12_samples": mean_curve,
+        "activity_bbox_center_vertical_zone_pct": y_zone_pct,
         "top_shot_corner_bg_hex": dict(bg_hex_counts.most_common(20)),
-        "audio_visual_sync_offset_frames": dict(sync_offsets.most_common(15)),
-        "transient_kinds_total": dict(transient_kinds.most_common()),
+        "nearest_audio_transient_candidate_offset_frames": dict(sync_offsets.most_common(15)),
+        "spectral_transient_guess_counts": dict(transient_kinds.most_common()),
     }
-    OUT_PATH.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print(f"Wrote {OUT_PATH} ({processed} videos)")
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(json.dumps(out, indent=2), encoding="utf-8")
+    print(f"Wrote {args.out} ({processed} videos)")
 
 
 if __name__ == "__main__":

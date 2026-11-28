@@ -5,10 +5,18 @@
   "main": "src/index.ts",
   "type": "commonjs",
   "scripts": {
-    "build": "remotion render src/index.ts ClaudeMcpShort out/insiderforce_mcp_v3.mp4",
+    "build": "remotion render src/index.ts MuseMappedShort out/muse_claude_premium.mp4 --codec=h264 --crf=17",
+    "render:presets": "remotion render src/index.ts MotionPresetLibrary out/motion_preset_library.mp4 --codec=h264 --crf=17",
+    "render:original-study": "remotion render src/index.ts ProofFirst-listicle out/proof_first_listicle.mp4 --codec=h264 --crf=17",
+    "render:comparison": "remotion render src/index.ts ProofFirst-comparison out/proof_first_comparison.mp4 --codec=h264 --crf=17",
+    "render:workflow": "remotion render src/index.ts ProofFirst-workflow out/proof_first_workflow.mp4 --codec=h264 --crf=17",
+    "render:legacy-mcp": "remotion render src/index.ts ClaudeMcpShort out/insiderforce_mcp_v3.mp4",
     "render:krafto": "remotion render src/index.ts KraftoMcpShort out/krafto_mcp_short.mp4",
     "studio": "remotion studio src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:advanced": "remotion render src/index.ts AdvancedMotionLibrary out/advanced_motion_library.mp4 --codec=h264 --crf=17",
+    "render:muse": "remotion render src/index.ts MuseMappedShort out/muse_claude_premium.mp4 --codec=h264 --crf=17",
+    "render:sourced": "remotion render src/index.ts ClaudeDesktopSourced out/claude_desktop_motion_v2.mp4 --codec=h264 --crf=17"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.543",

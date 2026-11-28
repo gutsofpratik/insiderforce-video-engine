@@ -1,0 +1,437 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence-led short production manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "format",
+    "canvas",
+    "promise",
+    "script",
+    "narration",
+    "assets",
+    "claims",
+    "beats",
+    "sound_cues",
+    "reviews"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "format": {
+      "enum": [
+        "listicle",
+        "workflow",
+        "comparison",
+        "showcase",
+        "launch",
+        "calibration"
+      ]
+    },
+    "canvas": {
+      "type": "object",
+      "required": [
+        "width",
+        "height",
+        "fps",
+        "duration_frames"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "fps": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "duration_frames": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "promise": {
+      "type": "object",
+      "required": [
+        "audience",
+        "outcome",
+        "first_payoff_by_frame"
+      ],
+      "properties": {
+        "audience": {
+          "type": "string"
+        },
+        "outcome": {
+          "type": "string"
+        },
+        "first_payoff_by_frame": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "script": {
+      "type": "string",
+      "minLength": 1
+    },
+    "narration": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "timing_path",
+        "timing_method"
+      ],
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "timing_path": {
+          "type": "string"
+        },
+        "timing_method": {
+          "enum": [
+            "provider_word_boundaries",
+            "acoustic_asr",
+            "forced_alignment",
+            "manual_reviewed",
+            "estimated"
+          ]
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "origin",
+          "evidence_scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "live_capture",
+              "screenshot",
+              "animated_screenshot",
+              "terminal_reconstruction",
+              "original_graphic",
+              "original_animation",
+              "reference_excerpt",
+              "audio",
+              "unverified",
+              "sourced_logo",
+              "product_screenshot",
+              "product_recording",
+              "sourced_media"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "origin": {
+            "type": "string"
+          },
+          "evidence_scope": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "context",
+                "resource_exists",
+                "illustrates",
+                "demonstrates_result",
+                "demonstrates_interaction"
+              ]
+            }
+          },
+          "capture_sidecar": {
+            "type": "string"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "source_page": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "mode",
+          "asset_ids",
+          "scope"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "illustration",
+              "demonstration",
+              "context"
+            ]
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scope": {
+            "enum": [
+              "own_visual_example",
+              "external_product"
+            ]
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to",
+          "purpose",
+          "visual_action",
+          "asset_ids",
+          "claim_ids"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "from": {
+            "type": "number",
+            "minimum": 0
+          },
+          "to": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "purpose": {
+            "enum": [
+              "hook",
+              "proof",
+              "result",
+              "explanation",
+              "contrast",
+              "context",
+              "cta",
+              "transition"
+            ]
+          },
+          "visual_action": {
+            "type": "string",
+            "minLength": 1
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "claim_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transition": {
+            "type": "string"
+          },
+          "shows_product_ui": {
+            "type": "boolean"
+          },
+          "shows_product_logo": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "sound_cues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "asset_id",
+          "event_frame",
+          "anchor",
+          "anchor_offset_frames",
+          "purpose",
+          "gain"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string"
+          },
+          "event_frame": {
+            "type": "number"
+          },
+          "anchor": {
+            "enum": [
+              "onset",
+              "peak",
+              "contact",
+              "tail"
+            ]
+          },
+          "anchor_offset_frames": {
+            "type": "number",
+            "minimum": 0
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "gain": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "reviews": {
+      "type": "object",
+      "properties": {
+        "script": {
+          "$ref": "#/$defs/review"
+        },
+        "storyboard": {
+          "$ref": "#/$defs/review"
+        },
+        "motion": {
+          "$ref": "#/$defs/review"
+        },
+        "silent": {
+          "$ref": "#/$defs/review"
+        },
+        "listening": {
+          "$ref": "#/$defs/review"
+        },
+        "phone": {
+          "$ref": "#/$defs/review"
+        }
+      }
+    },
+    "render": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        },
+        "qa_path": {
+          "type": "string"
+        }
+      }
+    },
+    "source_dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "audio_master": {
+      "type": "object",
+      "required": [
+        "path",
+        "sha256",
+        "mix_receipt_path",
+        "mix_receipt_sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mix_receipt_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mix_receipt_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "renderer_manifest_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "asset_policy": {
+      "enum": [
+        "real_product_assets",
+        "original_visual_study"
+      ]
+    }
+  },
+  "$defs": {
+    "review": {
+      "type": "object",
+      "required": [
+        "status",
+        "notes"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "passed",
+            "failed"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "revision_sha256": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

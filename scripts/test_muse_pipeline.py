@@ -1,0 +1,54 @@
+"""Binding failures that would otherwise create convincing but incorrect video output."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from muse_pipeline import compile_plan
+ROOT=Path(__file__).resolve().parents[1]
+class MusePlanTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup);self.root=Path(self.temp.name);self.public=self.root/'public';self.public.mkdir();(self.public/'voice.wav').write_bytes(b'actual fixture audio');(self.public/'ui.png').write_bytes(b'actual fixture source')
+        digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+        self.words={'fps':30,'duration_sec':2,'method':'provider_word_boundaries','source_audio_sha256':digest(self.public/'voice.wav'),'words':[{'text':w,'startFrame':i*10,'endFrame':i*10+8} for i,w in enumerate(['See','the','actual','changes'])]}
+        self.registry=json.loads((ROOT/'remotion-test-v2/src/advancedPresets.catalog.json').read_text())
+        self.plan={'id':'test','subject':'An actual product','script':'See the actual changes.','fps':30,'voice_path':'public/voice.wav','assets':[{'id':'ui','kind':'product_screenshot','path':'public/ui.png','width':1920,'height':1080,'sha256':digest(self.public/'ui.png'),'source_url':'https://example.org/original.png'}],'beats':[{'id':'show','word_range':[0,4],'role':'hook','understanding':'Locate the changes','preset':'cinematic-resource','resources':[{'asset_id':'ui'}],'accent_word_indices':[3],'motion_anchor_words':[2]}]}
+    def compile(self):return compile_plan(self.plan,self.words,self.root,self.public,self.registry)
+    def test_actual_words_bind_semantic_motion_and_accent_without_product_keywords(self):
+        result=self.compile();self.assertEqual(result['beats'][0]['anchors'],[20]);self.assertTrue(result['beats'][0]['words'][3]['accent']);self.assertFalse(result['beats'][0]['words'][0]['accent']);self.assertEqual(result['beats'][0]['words'][3]['text'],'changes.')
+    def test_changed_voice_or_asset_blocks_stale_map(self):
+        for path in ['voice.wav','ui.png']:
+            with self.subTest(path=path):
+                original=(self.public/path).read_bytes();(self.public/path).write_bytes(b'changed')
+                with self.assertRaises(ValueError):self.compile()
+                (self.public/path).write_bytes(original)
+    def test_script_gap_and_outside_crop_are_rejected(self):
+        self.plan['beats'][0]['word_range']=[1,4]
+        with self.assertRaises(ValueError):self.compile()
+        self.plan['beats'][0]['word_range']=[0,4];self.plan['beats'][0]['resources'][0]['crop']={'x':.9,'y':0,'width':.3,'height':1}
+        with self.assertRaises(ValueError):self.compile()
+    def test_focus_cannot_slide_between_unrelated_sources(self):
+        self.plan['assets'].append({**self.plan['assets'][0],'id':'other','path':'public/other.png'});(self.public/'other.png').write_bytes((self.public/'ui.png').read_bytes())
+        self.plan['beats'][0].update(preset='detail-relay',resources=[{'asset_id':'ui'},{'asset_id':'other'}])
+        with self.assertRaisesRegex(ValueError,'same actual image'):self.compile()
+    def test_invented_timing_or_missing_resources_do_not_render(self):
+        self.words['method']='character_proportional'
+        with self.assertRaises(ValueError):self.compile()
+        self.words['method']='provider_word_boundaries';self.plan['beats'][0]['preset']='workflow-relay'
+        with self.assertRaisesRegex(ValueError,'lacks required'):self.compile()
+    def test_static_ui_does_not_become_a_behavior_demo(self):
+        self.plan['beats'][0]['evidence_mode']='demonstration'
+        with self.assertRaisesRegex(ValueError,'still screenshot'):self.compile()
+    def test_existing_nested_acoustic_provenance_is_accepted_without_invented_timing(self):
+        self.words['source']={'sha256':self.words.pop('source_audio_sha256'),'duration_sec':self.words.pop('duration_sec')}
+        self.words['provenance']={'method':'faster_whisper_acoustic_asr_word_estimates'};self.words.pop('method')
+        self.assertEqual(self.compile()['timing_provenance']['method'],'faster_whisper_acoustic_asr_word_estimates')
+    def test_words_beyond_the_real_recording_are_rejected(self):
+        self.words['words'][-1]['endFrame']=200
+        with self.assertRaisesRegex(ValueError,'boundaries'):self.compile()
+    def test_animation_events_do_not_implicitly_create_sound_events(self):
+        result=self.compile();self.assertGreater(len(result['motion_events']),0);self.assertEqual(result['audio_events'],[])
+        self.plan['beats'][0]['sound_events']=[{'id':'move','anchor_word':2,'offset_frames':3,'asset_id':'swish-short','purpose':'Camera reaches the detail'}]
+        event=self.compile()['audio_events'][0];self.assertEqual(event['event_frame'],23);self.assertEqual(event['id'],'show-move')
+if __name__=='__main__':unittest.main()

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
-Generate studio-quality neural English voiceover (`edge-tts`) mastered to InsiderForce's
-measured ~16 dB RMS presence curve + exact word-by-word 30fps timestamps (`word_timings.json`)
-so Remotion kinetic typography locks cleanly to every spoken word.
+Generate optional Edge-TTS narration and provider-estimated word boundaries.
+EQ and loudness settings are creative defaults, not recovered channel processing.
 """
 
 import argparse
 import asyncio
+import hashlib
 import json
+import re
 import shutil
 import subprocess
 import tempfile
@@ -32,26 +33,34 @@ def find_ffmpeg() -> str:
 async def synth_with_boundaries(
     text: str, voice: str, rate: str, pitch: str, raw_mp3: Path
 ) -> list[dict]:
-    comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch, boundary="WordBoundary")
-    boundaries = []
-    with open(raw_mp3, "wb") as f:
-        async for chunk in comm.stream():
-            if chunk["type"] == "audio":
-                f.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                # offset and duration are in 100-nanosecond ticks -> divide by 10_000 for ms
-                start_ms = chunk["offset"] / 10_000.0
-                dur_ms = chunk["duration"] / 10_000.0
-                boundaries.append({
-                    "text": chunk["text"],
-                    "start_ms": round(start_ms, 1),
-                    "end_ms": round(start_ms + dur_ms, 1),
-                })
-    return boundaries
+    # Retry only this known transient provider failure; recreate the stream and
+    # truncate partial audio so retries cannot duplicate speech or boundaries.
+    for attempt in range(3):
+        comm = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch, boundary="WordBoundary")
+        boundaries = []
+        try:
+            with open(raw_mp3, "wb") as f:
+                async for chunk in comm.stream():
+                    if chunk["type"] == "audio":
+                        f.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        # 100-nanosecond ticks -> milliseconds.
+                        start_ms = chunk["offset"] / 10_000.0
+                        dur_ms = chunk["duration"] / 10_000.0
+                        boundaries.append({"text": chunk["text"], "start_ms": round(start_ms, 1),
+                                           "end_ms": round(start_ms + dur_ms, 1)})
+            if not boundaries:
+                raise ValueError("Provider returned audio without word boundaries; do not guess timings.")
+            return boundaries
+        except edge_tts.exceptions.NoAudioReceived:
+            if attempt == 2:
+                raise
+            await asyncio.sleep(.75 * (2 ** attempt))
+    raise RuntimeError("Provider did not return audio")
 
 
 def master_voiceover(raw_mp3: Path, out_wav: Path, fps: int) -> tuple[float, float]:
-    """Apply crisp studio voice EQ/compression & trim leading dead silence, returning (trim_offset_ms, total_dur_s)."""
+    """Master voice and trim only confirmed leading silence; return (offset_ms, duration_s)."""
     ffmpeg = find_ffmpeg()
     ffprobe = shutil.which("ffprobe") or ffmpeg.replace("ffmpeg", "ffprobe")
 
@@ -74,18 +83,7 @@ def master_voiceover(raw_mp3: Path, out_wav: Path, fps: int) -> tuple[float, flo
             capture_output=True,
             text=True,
         )
-        trim_s = 0.0
-        for line in det.stderr.splitlines():
-            if "silence_start: 0" in line:
-                continue
-            if "silence_end:" in line and trim_s == 0.0:
-                try:
-                    val = float(line.split("silence_end:")[1].split("|")[0].strip())
-                    if val < 0.8:
-                        trim_s = max(0.0, val - 0.03)
-                except Exception:
-                    pass
-                break
+        trim_s = leading_silence_trim(det.stderr)
 
         out_wav.parent.mkdir(parents=True, exist_ok=True)
         subprocess.run(
@@ -108,8 +106,17 @@ def master_voiceover(raw_mp3: Path, out_wav: Path, fps: int) -> tuple[float, flo
     return round(trim_s * 1000.0, 1), round(dur_s, 3)
 
 
+def leading_silence_trim(log: str) -> float:
+    """Do not mistake the first interword pause for leading silence."""
+    first_start = re.search(r"silence_start:\s*([0-9.eE+-]+)", log)
+    if not first_start or float(first_start.group(1)) > .001:
+        return 0.0
+    first_end = re.search(r"silence_end:\s*([0-9.eE+-]+)", log[first_start.end():])
+    return max(0.0, float(first_end.group(1)) - .03) if first_end else 0.0
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate mastered neural voiceover + 30fps word timings.")
+    parser = argparse.ArgumentParser(description="Generate narration with provider-estimated word timings.")
     parser.add_argument("--text", required=True, help="Script narration text (clean spoken sentences)")
     parser.add_argument("--out-wav", required=True, help="Output mastered WAV path")
     parser.add_argument("--out-json", required=True, help="Output word_timings.json path")
@@ -130,17 +137,28 @@ def main() -> int:
     words = []
     for b in boundaries:
         adj_start = max(0.0, b["start_ms"] - trim_ms)
-        adj_end = max(adj_start + 33.0, b["end_ms"] - trim_ms)
+        adj_end = min(dur_s * 1000, max(adj_start + 1.0, b["end_ms"] - trim_ms))
+        if adj_start >= adj_end:
+            raise ValueError(f"Provider boundary outside mastered audio: {b['text']}")
         words.append({
             "text": b["text"],
             "start_ms": round(adj_start, 1),
             "end_ms": round(adj_end, 1),
             "startFrame": int(round((adj_start / 1000.0) * args.fps)),
             "endFrame": int(round((adj_end / 1000.0) * args.fps)),
+            "confidence": None,
+            "review_required": False,
         })
 
     wpm = round((len(words) / max(0.1, dur_s)) * 60.0, 1)
     payload = {
+        "schema_version": 1,
+        "method": "provider_word_boundaries",
+        "source_audio_sha256": hashlib.sha256(out_wav.read_bytes()).hexdigest(),
+        "source": {"path": str(out_wav.resolve()), "sha256": hashlib.sha256(out_wav.read_bytes()).hexdigest(), "duration_sec": dur_s},
+        "provenance": {"method": "provider_word_boundaries", "provider": "edge-tts", "trim_offset_ms": trim_ms,
+                       "limitations": "Provider word boundaries are estimates, not manually verified acoustic onsets. Confidence is unavailable."},
+        "human_reviewed": False,
         "voice": args.voice,
         "rate": args.rate,
         "fps": args.fps,

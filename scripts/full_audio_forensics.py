@@ -1,15 +1,8 @@
 #!/usr/bin/env python3
 """
-Full Start-to-End Audio, Music Bed, Voiceover & SFX Forensics across all 87 Shorts.
-Extracts:
-  1. Speech vs gap segments across full track (`voice_rms_db`, `music_pause_floor_db`, ducking depth).
-  2. Multi-band energy breakdown (sub 20-90Hz, warm_bass 90-260Hz, voice_mid 300-3500Hz, air 4k-14kHz).
-  3. Exact SFX transient taxonomy throughout 0%->100%:
-     - micro_clicks (<25ms, >2kHz sharp impulse)
-     - soft_pops (25-80ms, mid-focused)
-     - whooshes (120-450ms broadband envelope swell)
-     - sub_thuds (<120Hz energy hits)
-  4. Saves `audio_forensics.json` per video + `analysis/FULL_AUDIO_FORENSICS.json`.
+Mixed-soundtrack exploratory audio metrics across the local reference archive.
+Percentiles do not isolate voice/music; transient candidates may be speech or percussion.
+Legacy fields remain explicitly deprecated aliases. This does not recover source stems.
 """
 
 import json
@@ -29,6 +22,8 @@ def analyze_audio(wav_path: Path) -> dict | None:
     with wave.open(str(wav_path), "rb") as wf:
         sr = wf.getframerate()
         ch = wf.getnchannels()
+        if wf.getsampwidth() != 2:
+            raise ValueError("Reference analyzer expects PCM16 WAV; convert explicitly before analysis.")
         raw = np.frombuffer(wf.readframes(wf.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
     if ch > 1:
         raw = raw.reshape(-1, ch).mean(axis=1)
@@ -42,29 +37,31 @@ def analyze_audio(wav_path: Path) -> dict | None:
     frames_rms = np.array([np.sqrt(np.mean(raw[i : i + hop] ** 2) + 1e-12) for i in range(0, len(raw) - hop, hop)])
     db_env = 20.0 * np.log10(frames_rms)
 
-    # Bottom 15% frames represent brief breath gaps where music bed alone is exposed
+    # Mixed-track level percentiles: NOT isolated music and voice measurements.
     music_floor_db = float(np.percentile(db_env, 12))
     voice_peak_db = float(np.percentile(db_env, 85))
     overall_rms_db = float(20.0 * np.log10(np.sqrt(np.mean(raw ** 2)) + 1e-12))
 
-    # Multi-band filtering over quietest ~3s of music gaps vs full signal
+    # Quiet-window spectrum remains a mixed-signal estimate. Filter the continuous
+    # waveform BEFORE masking; concatenating quiet windows creates false transients.
     quiet_mask = np.repeat(db_env <= np.percentile(db_env, 25), hop)
     n_m = min(len(quiet_mask), len(raw))
-    music_only = raw[:n_m][quiet_mask[:n_m]]
-    if music_only.size < sr // 2:
-        music_only = raw
+    spectrum_mask = quiet_mask[:n_m]
+    if np.count_nonzero(spectrum_mask) < sr // 2:
+        spectrum_mask = np.ones(n_m, dtype=bool)
 
     def rms_band(sig: np.ndarray, lo: float, hi: float) -> float:
         sos = butter(3, [lo, min(hi, sr * 0.45)], btype="bandpass", fs=sr, output="sos")
         filt = sosfilt(sos, sig)
-        return float(20.0 * np.log10(np.sqrt(np.mean(filt ** 2)) + 1e-12))
+        selected = filt[:n_m][spectrum_mask]
+        return float(20.0 * np.log10(np.sqrt(np.mean(selected ** 2)) + 1e-12))
 
     # Band profiles for the exposed music bed
     music_bands = {
-        "sub_20_90hz_db": round(rms_band(music_only, 20.0, 90.0), 1),
-        "warm_90_280hz_db": round(rms_band(music_only, 90.0, 280.0), 1),
-        "pad_280_1200hz_db": round(rms_band(music_only, 280.0, 1200.0), 1),
-        "hi_2k_10khz_db": round(rms_band(music_only, 2000.0, 10000.0), 1),
+        "sub_20_90hz_db": round(rms_band(raw, 20.0, 90.0), 1),
+        "warm_90_280hz_db": round(rms_band(raw, 90.0, 280.0), 1),
+        "pad_280_1200hz_db": round(rms_band(raw, 280.0, 1200.0), 1),
+        "hi_2k_10khz_db": round(rms_band(raw, 2000.0, 10000.0), 1),
     }
 
     # SFX Event Detection across entire timeline:
@@ -81,7 +78,7 @@ def analyze_audio(wav_path: Path) -> dict | None:
             last_sub = k
 
     # 2. High-frequency sharp clicks/taps (>3500 Hz impulses with short burst)
-    hi_sig = sosfilt(butter(3, [3500.0, 14000.0], btype="bandpass", fs=sr, output="sos"), raw)
+    hi_sig = sosfilt(butter(3, [min(3500.0, sr * .2), min(14000.0, sr * .45)], btype="bandpass", fs=sr, output="sos"), raw)
     hi_hop = int(sr * 0.01)
     hi_env = np.array([np.max(np.abs(hi_sig[i : i + hi_hop])) for i in range(0, len(hi_sig) - hi_hop, hi_hop)])
     hi_med = float(np.median(hi_env)) + 1e-6
@@ -104,7 +101,27 @@ def analyze_audio(wav_path: Path) -> dict | None:
             whoosh_times.append(round(k * 0.04, 2))
             last_w = k
 
+    candidate_density = {
+        "low_frequency_rises": round(len(sub_hits) / (dur_s / 60.0), 1),
+        "high_frequency_impulses": round(len(hi_peaks) / (dur_s / 60.0), 1),
+        "mid_frequency_swells": round(len(whoosh_times) / (dur_s / 60.0), 1),
+    }
     return {
+        "schema_version": 2,
+        "measurement_scope": "mixed_soundtrack_proxy_estimates",
+        "limitations": ["No source separation: percentiles cannot measure voice/music separation.",
+                        "Candidate transients may be speech, music or effects; not verified cue counts.",
+                        "Unequal-width band energies do not establish a flat music spectrum.",
+                        "RMS dBFS is not integrated LUFS or true peak."],
+        "mixed_rms_dbfs": round(overall_rms_db, 1),
+        "mixed_rms_p85_dbfs": round(voice_peak_db, 1),
+        "mixed_rms_p12_dbfs": round(music_floor_db, 1),
+        "mixed_percentile_contrast_db": round(voice_peak_db - music_floor_db, 1),
+        "quiet_window_band_rms_dbfs": music_bands,
+        "transient_candidate_density_per_min": candidate_density,
+        "deprecated_aliases": {"overall_rms_db": "mixed_rms_dbfs", "voice_peak_db": "mixed_rms_p85_dbfs",
+            "music_floor_db": "mixed_rms_p12_dbfs", "voice_to_music_separation_db": "mixed_percentile_contrast_db",
+            "music_bands": "quiet_window_band_rms_dbfs", "sfx_density_per_min": "transient_candidate_density_per_min"},
         "duration_sec": round(dur_s, 2),
         "overall_rms_db": round(overall_rms_db, 1),
         "voice_peak_db": round(voice_peak_db, 1),
@@ -132,6 +149,10 @@ def main() -> int:
             results.append(res)
 
     summary = {
+        "schema_version": 2,
+        "measurement_scope": "mixed_soundtrack_proxy_estimates",
+        "legacy_fields_deprecated": True,
+        "limitations": "All voice/music/SFX-labelled legacy fields are mixed-signal proxies, not isolated stems or verified cue counts.",
         "videos_analyzed": len(results),
         "median_overall_rms_db": round(float(np.median([r["overall_rms_db"] for r in results])), 1),
         "median_voice_peak_db": round(float(np.median([r["voice_peak_db"] for r in results])), 1),
@@ -144,6 +165,13 @@ def main() -> int:
         "median_sub_hits_per_min": round(float(np.median([r["sfx_density_per_min"]["sub_hits_per_min"] for r in results])), 1),
         "median_clicks_per_min": round(float(np.median([r["sfx_density_per_min"]["crisp_clicks_per_min"] for r in results])), 1),
         "median_whooshes_per_min": round(float(np.median([r["sfx_density_per_min"]["whoosh_swells_per_min"] for r in results])), 1),
+    }
+    summary["median_mixed_rms_dbfs"] = summary["median_overall_rms_db"]
+    summary["median_mixed_percentile_contrast_db"] = summary["median_voice_music_gap_db"]
+    summary["median_transient_candidates_per_min"] = {
+        "low_frequency_rises": summary["median_sub_hits_per_min"],
+        "high_frequency_impulses": summary["median_clicks_per_min"],
+        "mid_frequency_swells": summary["median_whooshes_per_min"],
     }
     Path("analysis/FULL_AUDIO_FORENSICS.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2))

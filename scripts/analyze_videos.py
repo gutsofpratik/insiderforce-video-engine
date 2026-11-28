@@ -1,7 +1,12 @@
-"""Frame-by-frame visual, layout, color, and audio-transient analyzer for all Shorts."""
+"""Export media metadata, pixel activity and unreviewed shot/audio-transient candidates.
+
+These are detector outputs, not frame-labeled editorial ground truth. Source audio
+frequency heuristics do not identify semantic SFX or establish voice/music stems.
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 import os
@@ -359,10 +364,11 @@ def make_contact_sheet(
 
 
 def analyze_video(item: dict[str, Any]) -> dict[str, Any]:
+    config = item.get("_analysis_config", {})
     slug = item["slug"]
     vid_dir = VIDEOS_DIR / slug
     mp4_path = vid_dir / f"{slug}.mp4"
-    out_dir = ANALYSIS_DIR / slug
+    out_dir = Path(config.get("output_root", ROOT / "analysis" / "candidate-scans")) / slug
     out_dir.mkdir(parents=True, exist_ok=True)
     telemetry_path = out_dir / "telemetry.json"
 
@@ -469,7 +475,10 @@ def analyze_video(item: dict[str, Any]) -> dict[str, Any]:
     # Compare both frame-to-frame spikes AND difference against the current shot's settled visual state
     # so clean minimal UI motion-graphics on a constant background still segment into real scenes!
     cut_frames = [0]
-    min_shot_frames = max(12, int(round(1.4 * fps)))
+    # Candidate suppression is configurable and is not an editorial shot duration.
+    min_shot_frames = max(1, int(round(config.get("min_candidate_gap_sec", 0.1) * fps)))
+    forced_gap_sec = config.get("force_boundary_after_sec")
+    boundary_reasons = [{"frame": 0, "reasons": ["start_of_media"]}]
     ref_small = cv2.resize(cached_frames[min(5, nb_frames - 1)], (90, 160), interpolation=cv2.INTER_AREA) if nb_frames else None
     last_shot_f = 0
 
@@ -481,10 +490,13 @@ def analyze_video(item: dict[str, Any]) -> dict[str, Any]:
 
         is_hard_cut = (m["hist_diff"] > 0.30 and m["mad"] > 10.0) or (m["pct_chg"] > 55.0 and m["mad"] > 18.0)
         is_ui_scene_change = (ref_pct > 14.0 and m["pct_chg"] < 3.0) or (ref_diff > 10.0 and m["pct_chg"] < 3.0)
-        is_long_gap = (fi_idx - last_shot_f) >= int(round(4.5 * fps)) and m["pct_chg"] < 2.5
+        is_long_gap = forced_gap_sec is not None and (fi_idx - last_shot_f) >= int(round(forced_gap_sec * fps)) and m["pct_chg"] < 2.5
 
         if (fi_idx - last_shot_f) >= min_shot_frames and (is_hard_cut or is_ui_scene_change or is_long_gap):
             cut_frames.append(fi_idx)
+            boundary_reasons.append({"frame": fi_idx, "reasons": [name for name, active in
+                [("pixel_hard_cut", is_hard_cut), ("settled_layout_change", is_ui_scene_change),
+                 ("configured_forced_boundary", is_long_gap)] if active]})
             last_shot_f = fi_idx
             # Set new reference frame slightly after settle
             ref_idx = min(nb_frames - 1, fi_idx + max(2, int(round(0.25 * fps))))
@@ -684,6 +696,15 @@ def analyze_video(item: dict[str, Any]) -> dict[str, Any]:
     # Aggregate motion style summary
     burst_durs_ms = [b["dur_ms"] for b in bursts if 2 <= b["dur_f"] <= int(1.5 * fps)]
     telemetry = {
+        "schema_version": "2.0-candidates",
+        "evidence_status": {
+            "shot_boundaries": "unreviewed_heuristic_candidates",
+            "motion_curve": "changed_pixel_activity_not_object_velocity",
+            "audio_sync": "nearest_transient_candidate_proximity_not_semantic_sync",
+            "legacy_aliases": ["shots", "motion_summary.total_shots", "motion_summary.avg_shot_dur_sec"],
+        },
+        "detector_config": {"min_candidate_gap_sec": config.get("min_candidate_gap_sec", 0.1),
+                            "force_boundary_after_sec": forced_gap_sec},
         "slug": slug,
         "id": item["id"],
         "url": item["url"],
@@ -692,6 +713,7 @@ def analyze_video(item: dict[str, Any]) -> dict[str, Any]:
         "subtitles": subs,
         "global_palette": global_palette,
         "motion_summary": {
+            "candidate_segment_count": len(shots),
             "total_shots": len(shots),
             "avg_shot_dur_sec": round(float(np.mean([s["duration_sec"] for s in shots])), 2) if shots else 0.0,
             "total_anim_bursts": len(bursts),
@@ -704,6 +726,10 @@ def analyze_video(item: dict[str, Any]) -> dict[str, Any]:
         },
         "audio_summary": {k: v for k, v in audio_stats.items() if k != "frame_rms_db"},
         "audio_visual_sync_samples": sync_pairs[:30],
+        "audio_visual_sync_sampling": {"method": "nearest candidate within 0.25 seconds", "limit": 30,
+                                       "not_evidence_of": "cue identity or a universal pre-lap"},
+        "shot_candidates": shots,
+        "boundary_candidate_reasons": boundary_reasons,
         "shots": shots,
         "anim_bursts": bursts[:40],
         "frame_metrics": frame_metrics,
@@ -722,20 +748,34 @@ def analyze_video(item: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Export unreviewed shot/activity candidates; preserve historical scans by default.")
+    parser.add_argument("selection", nargs="?", help="Index slice start:end or slug substring")
+    parser.add_argument("--missing", action="store_true")
+    parser.add_argument("--min-candidate-gap-sec", type=float, default=0.1)
+    parser.add_argument("--force-boundary-after-sec", type=float, default=None,
+                        help="Optional artificial segmentation; disabled by default")
+    parser.add_argument("--output-root", type=Path, default=ROOT / "analysis" / "candidate-scans")
+    args = parser.parse_args()
+    if args.min_candidate_gap_sec < 0 or (args.force_boundary_after_sec is not None and args.force_boundary_after_sec <= 0):
+        parser.error("Candidate gap must be nonnegative; forced boundary duration must be positive")
     ensure_ffmpeg()
     items = json.loads(CHANNEL_INDEX.read_text(encoding="utf-8"))
-    if len(sys.argv) > 1 and sys.argv[1] == "--missing":
-        items = [it for it in items if not (ANALYSIS_DIR / it["slug"] / "telemetry.json").exists()]
-    elif len(sys.argv) > 1:
+    if args.missing:
+        items = [it for it in items if not (args.output_root / it["slug"] / "telemetry.json").exists()]
+    if args.selection:
         # Optional filter e.g. start:end or slug list
-        arg = sys.argv[1]
+        arg = args.selection
         if ":" in arg:
             s, e = arg.split(":", 1)
             items = items[int(s or 0) : int(e) if e else None]
         else:
             items = [it for it in items if arg in it["slug"]]
 
-    ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
+    args.output_root.mkdir(parents=True, exist_ok=True)
+    for item in items:
+        item["_analysis_config"] = {"output_root": str(args.output_root.resolve()),
+                                    "min_candidate_gap_sec": args.min_candidate_gap_sec,
+                                    "force_boundary_after_sec": args.force_boundary_after_sec}
     workers = int(os.environ.get("AN_WORKERS", "4"))
     print(f"Analyzing {len(items)} videos with {workers} processes...", flush=True)
     results = []
@@ -757,7 +797,7 @@ def main() -> None:
                     print(f"[{i}/{len(items)}] ERROR {slug}: {exc}", flush=True)
                     results.append({"slug": slug, "error": str(exc)})
 
-    summary_path = ANALYSIS_DIR.parent / "telemetry_summary.json"
+    summary_path = args.output_root / "telemetry_summary.json"
     summary_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     print(f"Saved summary -> {summary_path}")
 

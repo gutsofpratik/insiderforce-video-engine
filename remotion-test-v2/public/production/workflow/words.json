@@ -1,0 +1,674 @@
+{
+  "schema_version": 1,
+  "method": "provider_word_boundaries",
+  "source_audio_sha256": "08398964e1f6609aeba3878d7ea445b66bcd125a44e4b6e6bd9042b64019b689",
+  "source": {
+    "path": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\production\\workflow\\voiceover.wav",
+    "sha256": "08398964e1f6609aeba3878d7ea445b66bcd125a44e4b6e6bd9042b64019b689",
+    "duration_sec": 24.739
+  },
+  "provenance": {
+    "method": "provider_word_boundaries",
+    "provider": "edge-tts",
+    "trim_offset_ms": 101.4,
+    "limitations": "Provider word boundaries are estimates, not manually verified acoustic onsets. Confidence is unavailable."
+  },
+  "human_reviewed": false,
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+20%",
+  "fps": 30,
+  "duration_sec": 24.739,
+  "total_frames": 742,
+  "word_count": 72,
+  "actual_wpm": 174.6,
+  "words": [
+    {
+      "text": "Here",
+      "start_ms": 2.8,
+      "end_ms": 211.1,
+      "startFrame": 0,
+      "endFrame": 6,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "is",
+      "start_ms": 388.2,
+      "end_ms": 461.1,
+      "startFrame": 12,
+      "endFrame": 14,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "a",
+      "start_ms": 461.1,
+      "end_ms": 523.6,
+      "startFrame": 14,
+      "endFrame": 16,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "layout",
+      "start_ms": 523.6,
+      "end_ms": 940.3,
+      "startFrame": 16,
+      "endFrame": 28,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "change",
+      "start_ms": 940.3,
+      "end_ms": 1263.2,
+      "startFrame": 28,
+      "endFrame": 38,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "you",
+      "start_ms": 1263.2,
+      "end_ms": 1325.7,
+      "startFrame": 38,
+      "endFrame": 40,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "can",
+      "start_ms": 1336.1,
+      "end_ms": 1419.4,
+      "startFrame": 40,
+      "endFrame": 43,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "actually",
+      "start_ms": 1419.4,
+      "end_ms": 1721.5,
+      "startFrame": 43,
+      "endFrame": 52,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "see",
+      "start_ms": 1721.5,
+      "end_ms": 2086.1,
+      "startFrame": 52,
+      "endFrame": 63,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "The",
+      "start_ms": 2409.0,
+      "end_ms": 2450.7,
+      "startFrame": 72,
+      "endFrame": 74,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "headline",
+      "start_ms": 2450.7,
+      "end_ms": 2846.5,
+      "startFrame": 74,
+      "endFrame": 85,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "now",
+      "start_ms": 3013.2,
+      "end_ms": 3346.5,
+      "startFrame": 90,
+      "endFrame": 100,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "leads",
+      "start_ms": 3544.4,
+      "end_ms": 3752.8,
+      "startFrame": 106,
+      "endFrame": 113,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 3752.8,
+      "end_ms": 3825.7,
+      "startFrame": 113,
+      "endFrame": 115,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "page",
+      "start_ms": 3825.7,
+      "end_ms": 4263.2,
+      "startFrame": 115,
+      "endFrame": 128,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "Before",
+      "start_ms": 4596.5,
+      "end_ms": 4856.9,
+      "startFrame": 138,
+      "endFrame": 146,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 4856.9,
+      "end_ms": 4909.0,
+      "startFrame": 146,
+      "endFrame": 147,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "change",
+      "start_ms": 4909.0,
+      "end_ms": 5377.8,
+      "startFrame": 147,
+      "endFrame": 161,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "its",
+      "start_ms": 5679.8,
+      "end_ms": 5773.6,
+      "startFrame": 170,
+      "endFrame": 173,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "headline",
+      "start_ms": 5784.0,
+      "end_ms": 6117.3,
+      "startFrame": 174,
+      "endFrame": 184,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "was",
+      "start_ms": 6127.8,
+      "end_ms": 6294.4,
+      "startFrame": 184,
+      "endFrame": 189,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "barely",
+      "start_ms": 6388.2,
+      "end_ms": 6690.3,
+      "startFrame": 192,
+      "endFrame": 201,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "larger",
+      "start_ms": 6700.7,
+      "end_ms": 7138.2,
+      "startFrame": 201,
+      "endFrame": 214,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "than",
+      "start_ms": 7148.6,
+      "end_ms": 7221.5,
+      "startFrame": 214,
+      "endFrame": 217,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 7221.5,
+      "end_ms": 7284.0,
+      "startFrame": 217,
+      "endFrame": 219,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "body",
+      "start_ms": 7294.4,
+      "end_ms": 7534.0,
+      "startFrame": 219,
+      "endFrame": 226,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "copy",
+      "start_ms": 7534.0,
+      "end_ms": 7940.3,
+      "startFrame": 226,
+      "endFrame": 238,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "Click",
+      "start_ms": 8273.6,
+      "end_ms": 8398.6,
+      "startFrame": 248,
+      "endFrame": 252,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "improve",
+      "start_ms": 8398.6,
+      "end_ms": 9013.2,
+      "startFrame": 252,
+      "endFrame": 270,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "hierarchy",
+      "start_ms": 9023.6,
+      "end_ms": 9638.2,
+      "startFrame": 271,
+      "endFrame": 289,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "This",
+      "start_ms": 9981.9,
+      "end_ms": 10148.6,
+      "startFrame": 299,
+      "endFrame": 304,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "recording",
+      "start_ms": 10148.6,
+      "end_ms": 10534.0,
+      "startFrame": 304,
+      "endFrame": 316,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "shows",
+      "start_ms": 10534.0,
+      "end_ms": 10856.9,
+      "startFrame": 316,
+      "endFrame": 326,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 10856.9,
+      "end_ms": 10961.1,
+      "startFrame": 326,
+      "endFrame": 329,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "real",
+      "start_ms": 10971.5,
+      "end_ms": 11481.9,
+      "startFrame": 329,
+      "endFrame": 344,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "browser",
+      "start_ms": 11575.7,
+      "end_ms": 11950.7,
+      "startFrame": 347,
+      "endFrame": 359,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "state",
+      "start_ms": 11961.1,
+      "end_ms": 12200.7,
+      "startFrame": 359,
+      "endFrame": 366,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "change",
+      "start_ms": 12200.7,
+      "end_ms": 12638.2,
+      "startFrame": 366,
+      "endFrame": 379,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "and",
+      "start_ms": 12961.1,
+      "end_ms": 13023.6,
+      "startFrame": 389,
+      "endFrame": 391,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 13023.6,
+      "end_ms": 13075.7,
+      "startFrame": 391,
+      "endFrame": 392,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "measured",
+      "start_ms": 13086.1,
+      "end_ms": 13450.7,
+      "startFrame": 393,
+      "endFrame": 404,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "ratio",
+      "start_ms": 13461.1,
+      "end_ms": 13825.7,
+      "startFrame": 404,
+      "endFrame": 415,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "updates",
+      "start_ms": 13825.7,
+      "end_ms": 14148.6,
+      "startFrame": 415,
+      "endFrame": 424,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "with",
+      "start_ms": 14148.6,
+      "end_ms": 14304.8,
+      "startFrame": 424,
+      "endFrame": 429,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "it",
+      "start_ms": 14304.8,
+      "end_ms": 14450.7,
+      "startFrame": 429,
+      "endFrame": 434,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "The",
+      "start_ms": 14794.4,
+      "end_ms": 14846.5,
+      "startFrame": 444,
+      "endFrame": 445,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "result",
+      "start_ms": 14846.5,
+      "end_ms": 15179.8,
+      "startFrame": 445,
+      "endFrame": 455,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "stays",
+      "start_ms": 15263.2,
+      "end_ms": 15700.7,
+      "startFrame": 458,
+      "endFrame": 471,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "visible",
+      "start_ms": 15700.7,
+      "end_ms": 16211.1,
+      "startFrame": 471,
+      "endFrame": 486,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "while",
+      "start_ms": 16336.1,
+      "end_ms": 16523.6,
+      "startFrame": 490,
+      "endFrame": 496,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "we",
+      "start_ms": 16523.6,
+      "end_ms": 16606.9,
+      "startFrame": 496,
+      "endFrame": 498,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "explain",
+      "start_ms": 16617.4,
+      "end_ms": 17075.7,
+      "startFrame": 499,
+      "endFrame": 512,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 17086.1,
+      "end_ms": 17148.6,
+      "startFrame": 513,
+      "endFrame": 514,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "difference",
+      "start_ms": 17159.0,
+      "end_ms": 17679.8,
+      "startFrame": 515,
+      "endFrame": 530,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "No",
+      "start_ms": 18002.8,
+      "end_ms": 18190.3,
+      "startFrame": 540,
+      "endFrame": 546,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "reconstructed",
+      "start_ms": 18190.3,
+      "end_ms": 18877.8,
+      "startFrame": 546,
+      "endFrame": 566,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "terminal",
+      "start_ms": 18877.8,
+      "end_ms": 19304.8,
+      "startFrame": 566,
+      "endFrame": 579,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "or",
+      "start_ms": 19596.5,
+      "end_ms": 19742.3,
+      "startFrame": 588,
+      "endFrame": 592,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "unrelated",
+      "start_ms": 19794.4,
+      "end_ms": 20252.8,
+      "startFrame": 594,
+      "endFrame": 608,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "documentation",
+      "start_ms": 20252.8,
+      "end_ms": 20929.8,
+      "startFrame": 608,
+      "endFrame": 628,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "is",
+      "start_ms": 20929.8,
+      "end_ms": 21023.6,
+      "startFrame": 628,
+      "endFrame": 631,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "needed",
+      "start_ms": 21023.6,
+      "end_ms": 21367.4,
+      "startFrame": 631,
+      "endFrame": 641,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "Show",
+      "start_ms": 21690.3,
+      "end_ms": 21856.9,
+      "startFrame": 651,
+      "endFrame": 656,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 21856.9,
+      "end_ms": 21919.4,
+      "startFrame": 656,
+      "endFrame": 658,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "result",
+      "start_ms": 21929.8,
+      "end_ms": 22336.1,
+      "startFrame": 658,
+      "endFrame": 670,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 22409.0,
+      "end_ms": 22534.0,
+      "startFrame": 672,
+      "endFrame": 676,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "action",
+      "start_ms": 22627.8,
+      "end_ms": 23117.3,
+      "startFrame": 679,
+      "endFrame": 694,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "and",
+      "start_ms": 23367.4,
+      "end_ms": 23419.4,
+      "startFrame": 701,
+      "endFrame": 703,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 23419.4,
+      "end_ms": 23502.8,
+      "startFrame": 703,
+      "endFrame": 705,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "evidence",
+      "start_ms": 23513.2,
+      "end_ms": 23867.3,
+      "startFrame": 705,
+      "endFrame": 716,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "connecting",
+      "start_ms": 23877.8,
+      "end_ms": 24263.2,
+      "startFrame": 716,
+      "endFrame": 728,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "them",
+      "start_ms": 24263.2,
+      "end_ms": 24419.4,
+      "startFrame": 728,
+      "endFrame": 733,
+      "confidence": null,
+      "review_required": false
+    }
+  ]
+}

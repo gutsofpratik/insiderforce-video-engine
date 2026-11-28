@@ -1,71 +1,33 @@
-# InsiderForce Color, Typography & Safe-Zone Grid Reference
+# Palette, typography, and framing
 
-Derived from empirical palette measurements across all 87 analyzed videos (`AGGREGATE_REPORT.json`, `FULL_TIMELINE_STATS.json`, and `DEEP_AUDIT_87_SUMMARY.json`).
+## Evidence and presets
 
-## 1. Canvas & Surface Colors
+The reference archive supports broad observations: neutral backgrounds, large mixed-weight type, authentic artifacts, soft dimensional shadows, and optional localized grids. Earlier exact color/font/geometry tables were implementation guesses combined with threshold-derived telemetry. Treat all values below as editable presets, not exact original design tokens or compulsory shares.
 
-### Primary Background Frequency (87 Videos)
-- `81.2%` average light canvas coverage across all `233,600` frames (`FULL_TIMELINE_STATS.json`).
-- `#F2F2F2` — **30 videos** (standard studio off-white)
-- `#F4F4F4` — **18 videos**
-- `#FFFFFF` — **16 videos**
-- `#F6F6F6` — **9 videos**
-- `#E6E6E6` / `#ECECEC` — **8 videos** (frequently used on closing CTA / 3D book lockups)
+Native-frame observations from this audit: reference 046 f30 has dark glyph heights about 191px for “Claude” and 249px for “Code”; reference 062 f60 has about 167px for “Skills”. These are measured ink bounding heights, not identified font sizes. They demonstrate why a universal 64–76px hero prescription was inadequate. Confirm font identity visually; Inter is the project's available implementation family, not a verified identification of every source font.
 
-### Background Grid / Texture Recipes (CSS / SVG)
-1. **Architectural Dashed-Square + Intersection Dot Matrix** (signature modern look observed in `046`, `062`, `031`):
-   ```tsx
-   const archGridSvg = `url("data:image/svg+xml,%3Csvg width='64' height='64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M64 0H0v64' fill='none' stroke='%23E3E3E7' stroke-width='1' stroke-dasharray='3 4'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23CCCCD2'/%3E%3C/svg%3E")`;
-   // Pair with radial maskImage so texture breathes gently out toward corners:
-   // radial-gradient(ellipse 78% 72% at 50% 48%, rgba(0,0,0,0.95) 45%, rgba(0,0,0,0.12) 100%)
-   ```
-2. **`+` Crosshair Grid**: Repeat `56x56` `+` SVG path (`stroke="#D6D6DC" stroke-width="1.2"`).
-3. **Gaussian Vignette Breath**: Radial dark gradient `rgba(0,0,0,0.0)` center -> `rgba(0,0,0,0.16)` edges sweeping smoothly during `8–10f` blur transitions.
+## Type roles at 1080×1920
 
-### Dark UI Contrast Surfaces
-- Deep Obsidian: `#0D1017`, `#0D1019`, `#0F1115`
-- Charcoal Terminal / Card: `#131419`, `#19191B`, `#1C1D21`
-- Highlight Pill Black: `#070B16`, `#181818` (paired with `#FFFFFF` crisp bold copy)
+| Role | Starting font-size range | Decision |
+|---|---:|---|
+| Oversized one/two-word title | 140–280px | Fill the visual stage; check measured width and silhouette |
+| Principal thought | 80–140px | Main explanation on an open canvas |
+| Supporting narration | 54–80px | Accompanies a meaningful artifact |
+| Benefit list | 44–64px | Limited concise points with clear stagger |
+| Small UI/context label | 26–40px | Secondary context; avoid treating as the main message |
 
-### Brand & Semantic Accents
-- Claude Terracotta Coral: `#D97757` / `#CF6E57` (official logo accents & starbursts)
-- Electric Cobalt Blue: `#2563EB` / `#3B82F6` (CTA ripples, active borders, link pills)
-- Emerald / Success Green: `#10B981` / `#3ECF8E` (`[connected]` terminal output, live dots)
-- Alert Red: `#EF4444` / `#DC2626` (`×` / `⊗` negations, old-way pain points)
+Explicitly load the weights/styles used. Current components measure loaded Inter normal/italic 400–800. Per-word sizes and both emphasis-pill types are included in width calculation. Prefer writing a shorter thought or another shot to shrinking a dense paragraph. Use regular/italic/bold hierarchy selectively; every important word does not need a black pill.
 
----
+## Palette and surfaces
 
-## 2. Typography Scale (for `1080x1920`)
+Useful starting colors: canvas `#F2F2F2` or `#F6F6F6`, ink `#141416`, supporting gray `#66666E`, white frames, dark UI from its genuine capture. Use actual brand accents sparingly; preserve colors that carry information in the result.
 
-Load **`Inter` (`400, 500, 600, 700, 800`) + `Inter Italic` (`500, 600, 700`)** explicitly via `@remotion/google-fonts/Inter`. Never let Chromium fall back to system `Segoe UI` or Arial.
+A white bezel, moderate radius and directional soft shadow can unify artifacts. Frame thickness and radius depend on content scale. Do not double-wrap a capture with a baked bezel/shadow. Compare the final object silhouette with the reference, not only hex values.
 
-| Role | Font & Weight | Size (`1080w`) | Line Height | Tracking | Color |
-|---|---|---:|---:|---:|---|
-| Heavy Stack / Hero Statement | `Inter` Bold/Extrabold (`700–800`) | `64px – 76px` | `1.12` | `-0.042em` | `#141416` |
-| Editorial Italic Emphasis | `Inter Italic` (`700`) | `64px – 74px` | `1.12` | `-0.042em` | `#141416` |
-| Kinetic Caption Word (Unspoken / Incoming) | `Inter` Medium (`400–500`) | `48px – 58px` | `1.14` | `-0.030em` | `#AEAEB4` (dries over `6f`) |
-| Kinetic Caption Word (Spoken / Lead-in Muted) | `Inter` Regular (`400`) | `42px – 54px` | `1.14` | `-0.030em` | `#5C5C64` |
-| Kinetic Caption Word (Active Emphasis) | `Inter` Bold/Heavy (`700–800`) | `54px – 64px` | `1.14` | `-0.036em` | `#141416` |
-| Word Flex `columnGap` | — | `0.32em` | — | — | Prevents glyph collision at `-0.04em` tracking |
-| `✦` / Icon Bullet Row | `Inter` Medium (`500`) | `44px` | `1.2` | `-0.036em` | `#18181B` |
-| Persistent Footer Handle | `Inter` Medium (`500`) | `27px` | `1.0` | `-0.02em` | `#ACACB4` (`insiderforce.io`, `top: 1585px`) |
+## Composition and texture
 
----
+Do not reserve a permanent first 480px as empty space or force every caption into a lower strip. Reference openings often use oversize centered titles and edge props; proof shots use asymmetric lists, devices, diagrams, and larger media regions.
 
-## 3. Spatial Grid & Safe Zones (`1080x1920`)
+The project's `StudioCanvas` is clean by default. Optional `gridType`, `gridSpacing`, `gridOpacity`, `gridCenter`, and `gridDrift` allow a localized texture; start around 120px spacing and adjust to the chosen reference shot. Drift is optional, not a substitute for content change.
 
-```
-y = 0 ──────────────────────────────────────────────
-  Top Breathing Margin (0–255px)
-y = 255 ────────────────────────────────────────────
-  Medallion Hubs / Context Pills (y: 255–440px)
-y = 448 ────────────────────────────────────────────
-  PRIMARY VISUAL STAGE (BeveledMediaFrame <OffthreadVideo> / real screenshot, y: 448–1060px)
-  Always leave >= 40px below drop shadow before captions start!
-y = 1135 ───────────────────────────────────────────
-  KINETIC CAPTION STAGE (KineticWordFlow, y: 1135–1450px, max-width 860px)
-y = 1585 ───────────────────────────────────────────
-  Muted Watermark: "insiderforce.io" (y: 1585px)
-y = 1660 ───────────────────────────────────────────
-  Bottom Shorts Safe Exclusion (y: 1660–1920px)
-```
+Inspect with the intended platform overlay. A working starting inset for critical content is approximately 80–100px horizontally, with conservative top/bottom exclusions based on the actual destination. Decorative shapes can crop beyond it. Include shadows and motion overshoot in overlap checks.

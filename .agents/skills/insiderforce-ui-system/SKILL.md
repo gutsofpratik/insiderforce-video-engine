@@ -1,89 +1,41 @@
 ---
 name: insiderforce-ui-system
-description: Design minimalist 1080x1920 vertical UI screens, color palettes, typography hierarchies, safe-zone alignments, clean assets, and real web/app screenshot captures matching InsiderForce's signature studio look across 87 Shorts. Use whenever building visual frames, React/HTML UI components, diagram cards, browser/terminal mockups, or capturing and framing app/website screenshots.
+description: Acquire actual product logos, app screenshots and footage, then art-direct vertical explainer frames and supporting graphics around those resources. Use for visual frames and asset preparation for AI or tech Shorts.
 ---
 
 # InsiderForce UI System
 
-Reproduce the crisp, high-whitespace studio aesthetic observed across all **87 InsiderForce Shorts** (`1080x1920`, `233,600` frames audited start-to-end in `DEEP_AUDIT_87_SUMMARY.json`). Every frame looks like an authentic editorial slide deck or real software artifact floating cleanly on a matte off-white studio desk.
+Use the channel as a visual reference while preserving the user's own topic, branding, and claims. The 87-video local archive contains varied layouts; its aggregate percentages are context, not scene budgets to reproduce. Pixel thresholds do not establish whether a frame is a genuine recording, mockup, or screenshot.
 
-## Non-Negotiable Visual Rules (Start-to-End 87-Video Audit)
+## Before building frames
 
-1. **Matte Studio Light Canvas (`81.2%` mean light canvas share)**:
-   - Primary canvas: `#F2F2F2` (most common) or `#F4F4F4` / `#FFFFFF`.
-   - **Signature Architectural Texture**: Subtle `64px` dashed square lines (`#E3E3E7`) with tiny `1.8px` intersection dots (`#CCCCD2`) masked radially at the outer edges so the grid breathes softly toward the corners, or subtle `+` crosshairs (`56px` spacing).
-   - Reserve dark surfaces (`#0D1017`, `#13161D`, `#19191B`) **strictly for real dark UI screenshots, real terminal video captures, and inverted dark highlight pills**.
+For a named product, acquire its actual visual resources first. Use its official logo asset and a screenshot of the real app, captured directly or sourced from an existing published image/video. Do not draw a substitute Claude logo, rebuild Claude Desktop as a React chat panel, or replace the requested tool with an original test interface. A screenshot is sufficient when the shot is showing the interface; a live interaction is only needed when the shot depends on changing state.
 
-2. **Real Assets vs. UI Budget (`DEEP_AUDIT_87_SUMMARY.json`)**:
-   - **Never hand-code fake GUIs, Emoji placeholders, or mocked terminals.** Across all 87 videos start-to-end:
-     - **Pure Kinetic Typography Breathers (`36.86%` mean / `38.0%` median; `47.4%` raw frame share)**: Open studio canvas with high-contrast multi-weight typography giving viewers visual breathing room between proof cards.
-     - **Framed Real Screenshots (`28.99%` mean / `32.0%` median; `76/87` videos)**: Tightly cropped real web apps, GitHub repos, documentation, and pricing/code cards (`capture_web_screenshot.py`).
-     - **Real Official Brand Icons & 3D Pucks (`24.55%` mean; `87/87` videos)**: Authentic SVG/PNG brand logos (`Claude`, `GitHub`, `Supabase`, `Vercel`, `Notion`, `Cursor`, `OpenAI`) set inside clean 3D beveled circular medallions or mini icon tiles (`fetch_brand_icon.py`).
-     - **Real Screen Recordings & Terminal Video Footage (`9.60%` mean; `43/87` videos — up to `35%–66%` in demo-heavy hits like `031`, `037`, `040`, `058`)**: Real 30fps `<OffthreadVideo>` browser scroll recordings and live CLI executions (`record_footage_clip.py`) inside a thick white beveled frame (`BeveledMediaFrame`).
+Search official brand/product/help pages, published demos, press assets and useful existing screenshots. Save the source page/direct URL and inspect the downloaded image. Use a relevant crop rather than defaulting to a webpage screenshot or recreating the UI. `scripts/acquire_media.py` at the repository root accepts a resource plan; `production/claude-resources.json` is a concrete sourced-product example.
 
-3. **9:16 Safe-Zone Alignment Discipline**:
-   - **Top `0–25%` (`y: 0–480px`)**: Open margin; only floating context pills (`y: 260–395px`) stay clear of YouTube/Reels top chrome.
-   - **Upper-Mid Visual Stage (`y: 380–1060px`)**: Medallion hubs, real `<OffthreadVideo>` footage, tightly cropped real screenshots, 3D playbook mockups. Keep content inside `x: 90–990px`.
-   - **Lower-Mid Editorial Caption Stage (`y: 1090–1450px`)**: Centered mixed-weight `Inter` kinetic captions (`KineticWordFlow`). Always maintain **40–60px clear gap** below any beveled media frame shadow!
-   - **Bottom Footer Margin (`y: 1460–1920px`)**: Empty except muted centered `insiderforce.io` watermark (`y: 1585px`), staying clear of Shorts UI chrome (`y > 1650px`).
+Create the framing, camera moves, highlights, connectors, typography and transitions around the acquired resources. Original motion graphics remain useful for explanation, but cannot silently replace the identifiable product. Only invent or redesign the app itself when the user explicitly asks for that.
 
----
+1. Identify what the viewer should understand or believe after each shot. Choose the artifact that proves it: a finished result, actual execution, focused UI action, before/after, diagram, or typographic thought.
+2. Acquire the key proof before styling. Product pages show availability; they do not demonstrate output quality. Use official logos for identification, authentic screenshots for evidence, and clearly explanatory graphics for abstract mechanisms.
+3. Make the claim readable at phone size. Large headline and result stages can occupy much of the canvas; supporting text and labels have different roles. Do not apply a fixed upper-card/lower-caption grid to every scene.
 
-## Color, Surface & Typography Tokens
+## Visual direction
 
-See exact extracted distributions in [palette-typography-grid.md](references/palette-typography-grid.md). Quick defaults:
+- Light neutral studio surfaces, restrained accents, crisp type and selective dimensional shadows are useful defaults. Dark scenes, device UI, or colorful results can be appropriate when the evidence needs them.
+- Texture is optional and localized. The current canvas supports clean, dashed-grid and crosshair modes with adjustable spacing, opacity, center and drift. Grid spacing and corner decoration are composition choices, not universal channel constants.
+- Vary visual structures intentionally: oversized typography, outcome montage, device presentation, offset proof plus list, focused crop, comparison, and state diagram. Make a new structure serve the next idea.
+- Distinguish title, principal thought, supporting narration and UI label. See [palette and typography](references/palette-typography-grid.md) for calibrated starting roles and evidence limits.
+- Observe platform overlays and the final publishing crop. Keep critical results and text inside a checked safe area; decorative props may extend beyond it. Verify spacing including shadows, not just element boxes.
+- Provide the user's brand explicitly. No reference watermark, crest, false follower condition, or promised ebook should appear by default.
 
-| Token | Value | Usage |
-|---|---|---|
-| `--bg-canvas` | `#F2F2F2` / `#ECECEC` | Studio matte backdrop |
-| `--grid-line` / `--grid-dot` | `#E3E3E7` dashed + `#CCCCD2` dots | `64px` architectural engineering matrix |
-| `--surface-card` | `#FFFFFF` (`border: #D9DBE2`) | Thick `8–11px` white media bezels & medallion pucks |
-| `--surface-dark` | `#0D1017` / `#19191B` | Real terminal recordings & dark mode screenshots |
-| `--ink-dry` | `#AEAEB4` -> `#141416` | Word-by-word ink-drying transition target |
-| `--ink-muted` | `#5C5C64` / `#71717A` | Secondary lead-in words (`Now instead of...`) |
-| `--font-sans` | `'Inter'` (`normal` + `italic` loaded via `@remotion/google-fonts/Inter`) | **Mandatory** webfont load so Chrome never falls back to system `Segoe UI` |
+## Assets and tools
 
----
+Read [component catalog](references/ui-component-catalog.md) when choosing visual grammar. The motion skill provides portable measured typography and semantic components.
 
-## Real Asset & Footage Production Pipeline (`scripts/`)
+Available helpers in `scripts/`: `fetch_brand_icon.py` produces logo tiles/pucks; `capture_web_screenshot.py` captures and optionally crops/framing real pages; `record_footage_clip.py` prepares web/terminal footage. Inspect helper inputs and output provenance. A terminal rendering is not necessarily a literal OS screen recording; verify the executed command and result. Never present a fabricated success or prompt as proof of a different operation.
 
-Always generate authentic media before writing Remotion JSX:
+For captures, crop around the relevant result or action. Avoid tiny full-page documentation where the audience needs to see the finished UI. For animation products, acquire actual preview clips; synthetic motion over a still catalog must not imply genuine product playback. Match assets to the spoken claim and retain source/timestamp/licensing metadata appropriate to the project.
 
-### 1. Official Vector Logos & 3D Beveled Medallions (`fetch_brand_icon.py`)
-Fetches genuine Simple Icons vector SVGs in official brand colors and renders `icon_<slug>.png` (for crisp inline bullet rows) + `puck_<slug>.png` (`256px` 3D beveled circular studio medallions with directional shadow):
-```powershell
-.\.venv\Scripts\python.exe .\.agents\skills\insiderforce-ui-system\scripts\fetch_brand_icon.py `
-  --slugs claude github supabase vercel notion anthropic `
-  --out-dir "public/assets" --size 256
-```
+## Quality gate
 
-### 2. Tightly Cropped Real Web Screenshots (`capture_web_screenshot.py`)
-Never capture blurry full-desktop pages with noisy sidebars. Use `--crop x,y,w,h` and `--frame-style thick-white`:
-```powershell
-.\.venv\Scripts\python.exe .\.agents\skills\insiderforce-ui-system\scripts\capture_web_screenshot.py `
-  --url "https://github.com/modelcontextprotocol/servers" `
-  --out "public/assets/real_github_mcp.png" `
-  --viewport "1320x900" --crop "20,105,1040,660" `
-  --frame-style "thick-white" --url-pill "github.com/modelcontextprotocol"
-```
-*Tip*: You can also craft bespoke minimal HTML pages (e.g., 3D perspective CSS Playbook covers) and capture them cleanly via Edge + transparent floodfill cutout so they sit natively on `StudioCanvas`.
-
-### 3. Real 30fps Web Scroll & CLI Terminal MP4 Footage (`record_footage_clip.py`)
-Record authentic scrolling documentation pages or actual subprocess terminal executions directly as crisp 30fps H.264 MP4s for `<OffthreadVideo>` inside `BeveledMediaFrame`:
-```powershell
-# Live browser documentation scroll clip (with smooth ease-in-out scroll + cursor glide):
-.\.venv\Scripts\python.exe .\.agents\skills\insiderforce-ui-system\scripts\record_footage_clip.py web-scroll `
-  --url "https://modelcontextprotocol.io/docs/getting-started/intro" `
-  --out "public/footage/real_mcp_scroll.mp4" `
-  --duration 4.2 --viewport "1340x740" --crop-x 285 --crop-y-start 110 --scroll-px 580
-
-# Live terminal execution recording (real subprocess output + macOS chrome):
-.\.venv\Scripts\python.exe .\.agents\skills\insiderforce-ui-system\scripts\record_footage_clip.py terminal-run `
-  --cmd "echo Syncing MCP..." --prompt "claude mcp add github supabase vercel" `
-  --out "public/footage/real_cli_session.mp4" --duration 4.8 --title "claude-code — ~/app (zsh)"
-```
-
-## Companion Reference Files
-- Complete color tokens, typography scale, and grid specs: [palette-typography-grid.md](references/palette-typography-grid.md)
-- All 14 observed InsiderForce UI archetypes & geometry specs: [ui-component-catalog.md](references/ui-component-catalog.md)
-- Motion & easing curves: use `insiderforce-motion-engine`
+Check native frames and a phone-sized full-speed render. Confirm meaningful evidence, one clear visual focus, deliberate type hierarchy, readable crops, clean edges, no unintended clipping or double bezels, varied layouts, and truthful branding/CTA. A technically valid render can still fail this gate.

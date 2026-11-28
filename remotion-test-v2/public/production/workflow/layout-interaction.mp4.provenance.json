@@ -1,0 +1,23 @@
+{
+  "asset_kind": "live_capture",
+  "capture_method": "browser_state_frame_capture",
+  "source": "file:///D:/WORK%20FILES/CODING%20PROOJECT/editing%20skills/production/examples/layout-check.html",
+  "source_sha256": "af537cb946ae16ab3c5e2c4417ebc1a4e46f25014e74412540002684786eb8a3",
+  "output_sha256": "5d1f004dd1db6f58ddf9e37054889ef18997ee1f02a231b0801a72e82ee0e5b1",
+  "fps": 30,
+  "duration_frames": 150,
+  "events": [
+    {
+      "frame": 50,
+      "action": "click",
+      "selector": "#improve",
+      "elapsed_ms": 2054
+    }
+  ],
+  "observed_state": {
+    "before": "1.6×",
+    "after": "3.5×"
+  },
+  "timing_note": "Deterministic 30fps browser screenshots of actual DOM state; no claim of real-time performance.",
+  "captured_at": "2026-11-21T06:53:21.450Z"
+}

@@ -1,0 +1,452 @@
+{
+  "source_voice_sha256": "3de80dc031525c3f8362d7661d7954cf8482c8e6e385809403e3bda60b603254",
+  "output_sha256": "7800faee6706c502a263e65a6b4d16712c77f34c6805a8d85779fe48002eebf1",
+  "alignment_sha256": "eef2c8f8beaeb0bac1c93c02fb2b944dd620a14e29dcdd6cf328366dd21f3f65",
+  "duration_sec": 11.0,
+  "target_lufs": -14,
+  "target_true_peak_dbtp": -1.5,
+  "final_loudness": {
+    "input_i": "-14.00",
+    "input_tp": "-2.03",
+    "input_lra": "3.00",
+    "input_thresh": "-24.92"
+  },
+  "alignment_validation": {
+    "errors": [],
+    "warnings": [],
+    "word_count": 30,
+    "structurally_valid": true,
+    "review_clear": false
+  },
+  "cue_placements": [
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_01.wav",
+      "event_frame": 0.0,
+      "anchor_ms": 0.0,
+      "start_sample": 0,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_02.wav",
+      "event_frame": 6.0,
+      "anchor_ms": 0.0,
+      "start_sample": 8820,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\card_land_01.wav",
+      "event_frame": 8.0,
+      "anchor_ms": 5.0,
+      "start_sample": 11540,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 8379
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\phrase_lock_01.wav",
+      "event_frame": 9.0,
+      "anchor_ms": 0.0,
+      "start_sample": 13230,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 5072
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_01.wav",
+      "event_frame": 12.0,
+      "anchor_ms": 0.0,
+      "start_sample": 17640,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_02.wav",
+      "event_frame": 15.0,
+      "anchor_ms": 0.0,
+      "start_sample": 22050,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_03.wav",
+      "event_frame": 17.0,
+      "anchor_ms": 0.0,
+      "start_sample": 24990,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\pill_swipe_01.wav",
+      "event_frame": 21.0,
+      "anchor_ms": 55.0,
+      "start_sample": 28444,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 6174
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_03.wav",
+      "event_frame": 30.0,
+      "anchor_ms": 0.0,
+      "start_sample": 44100,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_01.wav",
+      "event_frame": 62.0,
+      "anchor_ms": 0.0,
+      "start_sample": 91140,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\pill_swipe_02.wav",
+      "event_frame": 66.0,
+      "anchor_ms": 60.0,
+      "start_sample": 94374,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 6174
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\camera_sweep_01.wav",
+      "event_frame": 67.0,
+      "anchor_ms": 145.0,
+      "start_sample": 92096,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 14112
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_04.wav",
+      "event_frame": 74.0,
+      "anchor_ms": 0.0,
+      "start_sample": 108780,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_01.wav",
+      "event_frame": 76.0,
+      "anchor_ms": 0.0,
+      "start_sample": 111720,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\underline_write_01.wav",
+      "event_frame": 76.0,
+      "anchor_ms": 85.0,
+      "start_sample": 107972,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 7938
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_02.wav",
+      "event_frame": 78.0,
+      "anchor_ms": 0.0,
+      "start_sample": 114660,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\focus_tick_01.wav",
+      "event_frame": 78.0,
+      "anchor_ms": 0.0,
+      "start_sample": 114660,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2866
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_03.wav",
+      "event_frame": 99.0,
+      "anchor_ms": 0.0,
+      "start_sample": 145530,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_02.wav",
+      "event_frame": 101.0,
+      "anchor_ms": 0.0,
+      "start_sample": 148470,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\focus_tick_02.wav",
+      "event_frame": 101.0,
+      "anchor_ms": 0.0,
+      "start_sample": 148470,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2866
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\camera_sweep_02.wav",
+      "event_frame": 104.0,
+      "anchor_ms": 135.0,
+      "start_sample": 146927,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 14112
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\underline_write_01.wav",
+      "event_frame": 107.0,
+      "anchor_ms": 85.0,
+      "start_sample": 153542,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 7938
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\focus_tick_01.wav",
+      "event_frame": 109.0,
+      "anchor_ms": 0.0,
+      "start_sample": 160230,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2866
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\focus_tick_02.wav",
+      "event_frame": 117.0,
+      "anchor_ms": 0.0,
+      "start_sample": 171990,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2866
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\focus_tick_01.wav",
+      "event_frame": 121.0,
+      "anchor_ms": 0.0,
+      "start_sample": 177870,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2866
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_03.wav",
+      "event_frame": 127.0,
+      "anchor_ms": 0.0,
+      "start_sample": 186690,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_01.wav",
+      "event_frame": 133.0,
+      "anchor_ms": 0.0,
+      "start_sample": 195510,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_04.wav",
+      "event_frame": 159.0,
+      "anchor_ms": 0.0,
+      "start_sample": 233730,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_01.wav",
+      "event_frame": 171.0,
+      "anchor_ms": 0.0,
+      "start_sample": 251370,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_02.wav",
+      "event_frame": 173.0,
+      "anchor_ms": 0.0,
+      "start_sample": 254310,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\pill_swipe_01.wav",
+      "event_frame": 177.0,
+      "anchor_ms": 55.0,
+      "start_sample": 257765,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 6174
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_02.wav",
+      "event_frame": 184.0,
+      "anchor_ms": 0.0,
+      "start_sample": 270480,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_03.wav",
+      "event_frame": 195.0,
+      "anchor_ms": 0.0,
+      "start_sample": 286650,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_04.wav",
+      "event_frame": 196.0,
+      "anchor_ms": 0.0,
+      "start_sample": 288120,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_01.wav",
+      "event_frame": 226.0,
+      "anchor_ms": 0.0,
+      "start_sample": 332220,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_02.wav",
+      "event_frame": 230.0,
+      "anchor_ms": 0.0,
+      "start_sample": 338100,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\camera_sweep_01.wav",
+      "event_frame": 231.0,
+      "anchor_ms": 145.0,
+      "start_sample": 333176,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 14112
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_03.wav",
+      "event_frame": 233.0,
+      "anchor_ms": 0.0,
+      "start_sample": 342510,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\phrase_lock_02.wav",
+      "event_frame": 243.0,
+      "anchor_ms": 0.0,
+      "start_sample": 357210,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 5072
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_04.wav",
+      "event_frame": 248.0,
+      "anchor_ms": 0.0,
+      "start_sample": 364560,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_03.wav",
+      "event_frame": 250.0,
+      "anchor_ms": 0.0,
+      "start_sample": 367500,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\underline_write_02.wav",
+      "event_frame": 256.0,
+      "anchor_ms": 95.0,
+      "start_sample": 372130,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 7938
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_01.wav",
+      "event_frame": 260.0,
+      "anchor_ms": 0.0,
+      "start_sample": 382200,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_01.wav",
+      "event_frame": 262.0,
+      "anchor_ms": 0.0,
+      "start_sample": 385140,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_02.wav",
+      "event_frame": 274.0,
+      "anchor_ms": 0.0,
+      "start_sample": 402780,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_pop_02.wav",
+      "event_frame": 276.0,
+      "anchor_ms": 0.0,
+      "start_sample": 405720,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 3969
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\motion-sfx\\word_tick_03.wav",
+      "event_frame": 281.0,
+      "anchor_ms": 0.0,
+      "start_sample": 413070,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 1676
+    }
+  ],
+  "music_envelope": {
+    "method": "acoustic_phrase_smoothstep",
+    "speech_gain": 0.15,
+    "idle_gain": 0.22
+  },
+  "listening_review_complete": false
+}

@@ -1,0 +1,65 @@
+{
+  "source_voice_sha256": "91c85e1c56e40a2ecc2e65f878ddf12dabe52adb74c4f44195ecd9284c616446",
+  "output_sha256": "b22ea57ca8b1fc950d3f4cb57ac3d34620e78a285f1b18b1c957cc2e7c12f607",
+  "alignment_sha256": "d812d27c70f4e9642c1cb56a58f37be50b1a6357c150ed21d5a5a55e22cf029f",
+  "duration_sec": 31.233333333333334,
+  "target_lufs": -14,
+  "target_true_peak_dbtp": -1.5,
+  "final_loudness": {
+    "input_i": "-14.01",
+    "input_tp": "-2.59",
+    "input_lra": "2.00",
+    "input_thresh": "-24.49"
+  },
+  "alignment_validation": {
+    "errors": [],
+    "warnings": [],
+    "word_count": 92,
+    "structurally_valid": true,
+    "review_clear": false
+  },
+  "cue_placements": [
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\production\\audio\\pop_woody.wav",
+      "event_frame": 105.0,
+      "anchor_ms": 0.0,
+      "start_sample": 154350,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2998
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\production\\audio\\whoosh_air.wav",
+      "event_frame": 299.0,
+      "anchor_ms": 110.0,
+      "start_sample": 434679,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 14112
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\production\\audio\\pop_woody.wav",
+      "event_frame": 512.0,
+      "anchor_ms": 0.0,
+      "start_sample": 752640,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 2998
+    },
+    {
+      "asset": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\production\\audio\\sub_impact.wav",
+      "event_frame": 705.0,
+      "anchor_ms": 0.0,
+      "start_sample": 1036350,
+      "trimmed_start_samples": 0,
+      "trimmed_tail_samples": 0,
+      "audible_samples": 13230
+    }
+  ],
+  "music_envelope": {
+    "method": "acoustic_phrase_smoothstep",
+    "speech_gain": 0.15,
+    "idle_gain": 0.22
+  },
+  "listening_review_complete": false
+}

@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""
-Full Start-to-End (frame 0 -> end) per-frame scanner across all 87 InsiderForce Shorts.
-For every video:
-  1. Scans 100% of frames at 30fps for pixel delta curves, real-footage vs UI-card vs typography
-     heuristics, blur breath dips, and static vs active segments from 0% to 100%.
-  2. Saves 2-3 dense chronological contact sheets covering the ENTIRE runtime (~every 0.5s, 0%->100%)
-     plus a consecutive 30fps mid-video kinetic-text burst strip and late-video strip.
-  3. Outputs per-video `full_scan.json` and global `analysis/FULL_TIMELINE_STATS.json`.
+"""Scan decoded frames at native cadence for pixel activity, with 0.5s color samples.
+
+Outputs unreviewed pixel proxies and contact sheets under analysis/pixel-scans.
+No content recognition, object tracking, transition identification, or audio review
+is performed. Historical FULL_TIMELINE_STATS.json is preserved for traceability.
 """
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -18,7 +16,7 @@ import numpy as np
 
 
 VIDEOS_DIR = Path("data/videos")
-ANALYSIS_DIR = Path("analysis/videos")
+ANALYSIS_DIR = Path("analysis/pixel-scans")
 
 
 def annotate(frame: np.ndarray, label: str, w: int = 216, h: int = 384) -> np.ndarray:
@@ -50,7 +48,7 @@ def classify_frame(frame_bgr: np.ndarray) -> dict:
     }
 
 
-def process_video(slug_dir: Path) -> dict | None:
+def process_video(slug_dir: Path, output_root: Path = ANALYSIS_DIR) -> dict | None:
     slug = slug_dir.name
     mp4s = list((VIDEOS_DIR / slug).glob("*.mp4"))
     if not mp4s:
@@ -105,7 +103,7 @@ def process_video(slug_dir: Path) -> dict | None:
     if n_frames == 0:
         return None
 
-    out_dir = ANALYSIS_DIR / slug / "full_scan"
+    out_dir = output_root / slug / "full_scan"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # Save 2 or 3 chronological sheets covering 0% -> 100% at ~0.5s intervals (6 columns x N rows)
@@ -125,12 +123,12 @@ def process_video(slug_dir: Path) -> dict | None:
         cv2.imwrite(str(sp), sheet_img, [cv2.IMWRITE_JPEG_QUALITY, 86])
         sheet_paths.append(sp.name)
 
-    # Extract 2 consecutive-frame (1f @ 30fps) strips: 1 mid-video kinetic strip + 1 late/outro strip
+    # Extract two consecutive native-frame strips at heuristic activity anchors.
     mid_anchor = mid_text_candidates[len(mid_text_candidates) // 2] if mid_text_candidates else int(n_frames * 0.45)
     late_anchor = late_text_candidates[len(late_text_candidates) // 2] if late_text_candidates else int(n_frames * 0.82)
 
     cap = cv2.VideoCapture(str(mp4))
-    for label_name, start_f in [("mid_30fps_strip.jpg", max(0, mid_anchor - 2)), ("late_30fps_strip.jpg", max(0, late_anchor - 2))]:
+    for label_name, start_f in [("mid_native_frame_strip.jpg", max(0, mid_anchor - 2)), ("late_native_frame_strip.jpg", max(0, late_anchor - 2))]:
         cap.set(cv2.CAP_PROP_POS_FRAMES, start_f)
         seq = []
         for k in range(16):
@@ -150,52 +148,68 @@ def process_video(slug_dir: Path) -> dict | None:
     mean_light = float(np.mean([s["light_bg"] for s in frame_stats])) if frame_stats else 0.0
     vivid_frames = sum(1 for s in frame_stats if s["vivid"] > 0.25)
     dark_card_frames = sum(1 for s in frame_stats if s["dark"] > 0.18)
-    pure_typo_frames = sum(1 for s in frame_stats if s["light_bg"] > 0.85 and s["vivid"] < 0.08 and s["dark"] < 0.08)
+    sparse_bright_frames = sum(1 for s in frame_stats if s["light_bg"] > 0.85 and s["vivid"] < 0.08 and s["dark"] < 0.08)
 
     # Blur breath / full-canvas wipe peaks (high motion spikes > 0.16)
     heavy_transitions = [i for i, d in enumerate(deltas) if d > 0.16]
 
     summary = {
+        "schema_version": "2.0-pixel-proxies",
+        "evidence_status": "pixel_threshold_proxies_not_semantic_content_labels",
+        "limitations": ["Sparse bright frames may contain text, logos, blank holds, or transitions",
+                        "Dark pixels do not establish a terminal or UI",
+                        "Saturated pixels do not establish footage or a live recording",
+                        "Pixel delta peaks do not establish lens blur or a transition type"],
+        "sampling_interval_sec": step_05s / fps,
         "slug": slug,
         "total_frames": n_frames,
         "fps": round(fps, 3),
         "duration_sec": round(n_frames / fps, 3),
         "sampled_05s_count": len(sampled_05s),
         "timeline_sheets": sheet_paths,
-        "composition_share": {
-            "pure_kinetic_typo_pct": round(100.0 * pure_typo_frames / max(1, len(frame_stats)), 1),
-            "embedded_dark_ui_or_terminal_pct": round(100.0 * dark_card_frames / max(1, len(frame_stats)), 1),
-            "rich_footage_or_colorful_ui_pct": round(100.0 * vivid_frames / max(1, len(frame_stats)), 1),
+        "pixel_proxies": {
+            "sparse_bright_low_saturation_sample_pct": round(100.0 * sparse_bright_frames / max(1, len(frame_stats)), 1),
+            "high_dark_pixel_sample_pct": round(100.0 * dark_card_frames / max(1, len(frame_stats)), 1),
+            "high_saturation_sample_pct": round(100.0 * vivid_frames / max(1, len(frame_stats)), 1),
             "mean_light_canvas_pct": round(100.0 * mean_light, 1),
         },
-        "mid_30fps_anchor_frame": mid_anchor,
-        "late_30fps_anchor_frame": late_anchor,
-        "heavy_transition_frame_count": len(heavy_transitions),
+        "mid_activity_anchor_frame": mid_anchor,
+        "late_activity_anchor_frame": late_anchor,
+        "high_pixel_delta_frame_count": len(heavy_transitions),
     }
     (out_dir / "full_scan.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Scan frame activity and sampled pixel proxies, not semantic composition.")
+    parser.add_argument("--selection", help="Slug substring")
+    parser.add_argument("--output-root", type=Path, default=ANALYSIS_DIR)
+    args = parser.parse_args()
     slug_dirs = sorted([p for p in VIDEOS_DIR.iterdir() if p.is_dir()])
+    if args.selection:
+        slug_dirs = [p for p in slug_dirs if args.selection in p.name]
     results = []
     for idx, sd in enumerate(slug_dirs, 1):
-        res = process_video(sd)
+        res = process_video(sd, args.output_root)
         if res:
             results.append(res)
         if idx % 10 == 0 or idx == len(slug_dirs):
             print(f"Processed {idx}/{len(slug_dirs)} full timelines...", flush=True)
 
+    if not results:
+        parser.error("No matching decodable media")
     agg = {
+        "schema_version": "2.0-pixel-proxies",
+        "evidence_status": "pixel_threshold_proxies_not_semantic_content_labels",
         "videos_scanned": len(results),
         "total_frames_scanned": sum(r["total_frames"] for r in results),
-        "avg_pure_kinetic_typo_pct": round(float(np.mean([r["composition_share"]["pure_kinetic_typo_pct"] for r in results])), 1),
-        "avg_embedded_dark_ui_pct": round(float(np.mean([r["composition_share"]["embedded_dark_ui_or_terminal_pct"] for r in results])), 1),
-        "avg_rich_footage_or_colorful_ui_pct": round(float(np.mean([r["composition_share"]["rich_footage_or_colorful_ui_pct"] for r in results])), 1),
-        "avg_light_canvas_pct": round(float(np.mean([r["composition_share"]["mean_light_canvas_pct"] for r in results])), 1),
+        "mean_pixel_proxies": {key: round(float(np.mean([r["pixel_proxies"][key] for r in results])), 1)
+                              for key in results[0]["pixel_proxies"]},
         "per_video": results,
     }
-    Path("analysis/FULL_TIMELINE_STATS.json").write_text(json.dumps(agg, indent=2), encoding="utf-8")
+    args.output_root.mkdir(parents=True, exist_ok=True)
+    (args.output_root / "PIXEL_ACTIVITY_SUMMARY.json").write_text(json.dumps(agg, indent=2), encoding="utf-8")
     print(f"COMPLETE: Scanned {agg['videos_scanned']} videos ({agg['total_frames_scanned']} total frames).")
     return 0
 

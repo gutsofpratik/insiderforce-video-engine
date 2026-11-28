@@ -1,3 +1,5 @@
+> Historical experiment. This script/asset table is not the current production contract. Its documentation footage does not demonstrate the claimed product outcomes, and its caption timing needs acoustic review. Use production manifests and the current director skill for new work.
+
 # Top 3 AI Skills to Connect with Claude Code — Production Script & Shot Plan
 
 - **Format:** 1080×1920 vertical YouTube Short (`30 fps`, ~`60–65s`)

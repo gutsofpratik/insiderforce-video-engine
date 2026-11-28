@@ -1,0 +1,806 @@
+{
+  "$schema": "../production.schema.json",
+  "schema_version": 1,
+  "id": "proof-first-comparison",
+  "format": "comparison",
+  "title": "Same words. Clearer hierarchy.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "duration_frames": 645
+  },
+  "promise": {
+    "audience": "Creators reviewing explainer typography",
+    "outcome": "Compare a small uniform caption treatment with a deliberate hierarchy using identical wording.",
+    "first_payoff_by_frame": 30
+  },
+  "script": "Same words. Different hierarchy. Watch what changes when the important idea gets more space. The main claim becomes the visual. Supporting words stay smaller, and the emphasis follows the meaning. Then hold the result long enough to understand it. A bigger headline cannot rescue an irrelevant example. Make the idea clear first. Add motion where it helps the viewer follow.",
+  "narration": {
+    "path": "remotion-test-v2/public/production/comparison/voiceover.wav",
+    "sha256": "78d9f4259fae74cf014e3c2302973386cec8166a4bbe9aa3cc554763496af9f5",
+    "timing_path": "remotion-test-v2/public/production/comparison/words.json",
+    "timing_method": "provider_word_boundaries"
+  },
+  "assets": [
+    {
+      "id": "original-motion",
+      "kind": "original_animation",
+      "path": "remotion-test-v2/src/ProofFirstShort.tsx",
+      "origin": "Original frame-addressable animation authored for this calibration; no third-party product outcome claimed.",
+      "evidence_scope": [
+        "illustrates",
+        "demonstrates_result"
+      ]
+    },
+    {
+      "id": "cue-pop",
+      "kind": "audio",
+      "path": "remotion-test-v2/public/production/audio/pop_woody.wav",
+      "sha256": "f630d337de91817985e9d09d1c9f060f961be2233fa2c850bcfda7dd02f07722",
+      "origin": "Local procedural SFX generator; authored approximation, not extracted reference audio.",
+      "evidence_scope": [
+        "illustrates"
+      ]
+    },
+    {
+      "id": "cue-click",
+      "kind": "audio",
+      "path": "remotion-test-v2/public/production/audio/click_tactile.wav",
+      "sha256": "5cf91b8138f18af7b7f548713a0657a28fd31a07e8c616e3291ccef2419025a7",
+      "origin": "Local procedural SFX generator; authored approximation, not extracted reference audio.",
+      "evidence_scope": [
+        "illustrates"
+      ]
+    },
+    {
+      "id": "cue-air",
+      "kind": "audio",
+      "path": "remotion-test-v2/public/production/audio/whoosh_air.wav",
+      "sha256": "185e6ba26a84ca250bb534b427c0afa51f7808f2874ce78d893739dd6ff6cca9",
+      "origin": "Local procedural SFX generator; authored approximation, not extracted reference audio.",
+      "evidence_scope": [
+        "illustrates"
+      ]
+    },
+    {
+      "id": "cue-sub",
+      "kind": "audio",
+      "path": "remotion-test-v2/public/production/audio/sub_impact.wav",
+      "sha256": "f5a01738a1c2ca08cde9943aa07ec385711694f8af82dbed1fe51e0e78c2fe6f",
+      "origin": "Local procedural SFX generator; authored approximation, not extracted reference audio.",
+      "evidence_scope": [
+        "illustrates"
+      ]
+    },
+    {
+      "id": "music",
+      "kind": "audio",
+      "path": "remotion-test-v2/public/production/audio/music_bed_modern.wav",
+      "sha256": "bf44cbfafcdbe0ad28b090d9c150413765635e0a665d5a2b3796926744cda051",
+      "origin": "Local procedural SFX generator; authored approximation, not extracted reference audio.",
+      "evidence_scope": [
+        "illustrates"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "compare",
+      "text": "Identical wording is displayed in two original layouts.",
+      "mode": "illustration",
+      "asset_ids": [
+        "original-motion"
+      ],
+      "scope": "own_visual_example"
+    },
+    {
+      "id": "focus",
+      "text": "Original text hierarchy separates the claim from supporting detail.",
+      "mode": "illustration",
+      "asset_ids": [
+        "original-motion"
+      ],
+      "scope": "own_visual_example"
+    },
+    {
+      "id": "hold",
+      "text": "A readable original result remains visible.",
+      "mode": "illustration",
+      "asset_ids": [
+        "original-motion"
+      ],
+      "scope": "own_visual_example"
+    },
+    {
+      "id": "finish",
+      "text": "The summary gives priority to meaning and selected motion.",
+      "mode": "illustration",
+      "asset_ids": [
+        "original-motion"
+      ],
+      "scope": "own_visual_example"
+    }
+  ],
+  "beats": [
+    {
+      "id": "compare",
+      "from": 0,
+      "to": 160,
+      "purpose": "result",
+      "view": "comparison",
+      "spoken_text": "Same words. Different hierarchy. Watch what changes when the important idea gets more space.",
+      "visual_action": "Identical wording is displayed in two original layouts.",
+      "asset_ids": [
+        "original-motion"
+      ],
+      "claim_ids": [
+        "compare"
+      ],
+      "words": [
+        {
+          "text": "Same",
+          "start_ms": 0.0,
+          "end_ms": 223.4,
+          "startFrame": 0,
+          "endFrame": 7,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "words.",
+          "start_ms": 223.4,
+          "end_ms": 629.7,
+          "startFrame": 7,
+          "endFrame": 19,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "Different",
+          "start_ms": 973.4,
+          "end_ms": 1181.7,
+          "startFrame": 29,
+          "endFrame": 35,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "hierarchy.",
+          "start_ms": 1181.7,
+          "end_ms": 1796.3,
+          "startFrame": 35,
+          "endFrame": 54,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "Watch",
+          "start_ms": 2129.7,
+          "end_ms": 2348.4,
+          "startFrame": 64,
+          "endFrame": 70,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "what",
+          "start_ms": 2348.4,
+          "end_ms": 2452.6,
+          "startFrame": 70,
+          "endFrame": 74,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "changes",
+          "start_ms": 2452.6,
+          "end_ms": 3004.7,
+          "startFrame": 74,
+          "endFrame": 90,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "when",
+          "start_ms": 3015.1,
+          "end_ms": 3119.2,
+          "startFrame": 90,
+          "endFrame": 94,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "the",
+          "start_ms": 3119.3,
+          "end_ms": 3171.3,
+          "startFrame": 94,
+          "endFrame": 95,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "important",
+          "start_ms": 3181.7,
+          "end_ms": 3535.9,
+          "startFrame": 95,
+          "endFrame": 106,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "idea",
+          "start_ms": 3535.9,
+          "end_ms": 4004.7,
+          "startFrame": 106,
+          "endFrame": 120,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "gets",
+          "start_ms": 4088.0,
+          "end_ms": 4244.3,
+          "startFrame": 123,
+          "endFrame": 127,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "more",
+          "start_ms": 4244.3,
+          "end_ms": 4390.1,
+          "startFrame": 127,
+          "endFrame": 132,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "space.",
+          "start_ms": 4390.1,
+          "end_ms": 4994.2,
+          "startFrame": 132,
+          "endFrame": 150,
+          "confidence": null,
+          "review_required": false
+        }
+      ],
+      "transition": "cut or shared object, selected by meaning"
+    },
+    {
+      "id": "focus",
+      "from": 160,
+      "to": 337,
+      "purpose": "proof",
+      "view": "type",
+      "spoken_text": "The main claim becomes the visual. Supporting words stay smaller, and the emphasis follows the meaning.",
+      "visual_action": "Original text hierarchy separates the claim from supporting detail.",
+      "asset_ids": [
+        "original-motion"
+      ],
+      "claim_ids": [
+        "focus"
+      ],
+      "words": [
+        {
+          "text": "The",
+          "start_ms": 5338.0,
+          "end_ms": 5379.7,
+          "startFrame": 0,
+          "endFrame": 1,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "main",
+          "start_ms": 5390.1,
+          "end_ms": 5608.8,
+          "startFrame": 2,
+          "endFrame": 8,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "claim",
+          "start_ms": 5619.3,
+          "end_ms": 6046.3,
+          "startFrame": 9,
+          "endFrame": 21,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "becomes",
+          "start_ms": 6140.1,
+          "end_ms": 6473.4,
+          "startFrame": 24,
+          "endFrame": 34,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "the",
+          "start_ms": 6473.4,
+          "end_ms": 6546.3,
+          "startFrame": 34,
+          "endFrame": 36,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "visual.",
+          "start_ms": 6556.7,
+          "end_ms": 6994.3,
+          "startFrame": 37,
+          "endFrame": 50,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "Supporting",
+          "start_ms": 7338.0,
+          "end_ms": 7723.4,
+          "startFrame": 60,
+          "endFrame": 72,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "words",
+          "start_ms": 7733.8,
+          "end_ms": 8129.7,
+          "startFrame": 72,
+          "endFrame": 84,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "stay",
+          "start_ms": 8233.8,
+          "end_ms": 8556.7,
+          "startFrame": 87,
+          "endFrame": 97,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "smaller,",
+          "start_ms": 8567.2,
+          "end_ms": 9067.2,
+          "startFrame": 97,
+          "endFrame": 112,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "and",
+          "start_ms": 9421.3,
+          "end_ms": 9463.0,
+          "startFrame": 123,
+          "endFrame": 124,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "the",
+          "start_ms": 9463.0,
+          "end_ms": 9546.3,
+          "startFrame": 124,
+          "endFrame": 126,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "emphasis",
+          "start_ms": 9556.7,
+          "end_ms": 10056.7,
+          "startFrame": 127,
+          "endFrame": 142,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "follows",
+          "start_ms": 10067.2,
+          "end_ms": 10463.0,
+          "startFrame": 142,
+          "endFrame": 154,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "the",
+          "start_ms": 10473.4,
+          "end_ms": 10535.9,
+          "startFrame": 154,
+          "endFrame": 156,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "meaning.",
+          "start_ms": 10535.9,
+          "end_ms": 10900.5,
+          "startFrame": 156,
+          "endFrame": 167,
+          "confidence": null,
+          "review_required": false
+        }
+      ],
+      "transition": "cut or shared object, selected by meaning"
+    },
+    {
+      "id": "hold",
+      "from": 337,
+      "to": 509,
+      "purpose": "explanation",
+      "view": "result",
+      "spoken_text": "Then hold the result long enough to understand it. A bigger headline cannot rescue an irrelevant example.",
+      "visual_action": "A readable original result remains visible.",
+      "asset_ids": [
+        "original-motion"
+      ],
+      "claim_ids": [
+        "hold"
+      ],
+      "words": [
+        {
+          "text": "Then",
+          "start_ms": 11233.8,
+          "end_ms": 11327.6,
+          "startFrame": 0,
+          "endFrame": 3,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "hold",
+          "start_ms": 11327.6,
+          "end_ms": 11556.7,
+          "startFrame": 3,
+          "endFrame": 10,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "the",
+          "start_ms": 11556.7,
+          "end_ms": 11608.8,
+          "startFrame": 10,
+          "endFrame": 11,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "result",
+          "start_ms": 11608.8,
+          "end_ms": 11973.4,
+          "startFrame": 11,
+          "endFrame": 22,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "long",
+          "start_ms": 12025.5,
+          "end_ms": 12338.0,
+          "startFrame": 24,
+          "endFrame": 33,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "enough",
+          "start_ms": 12338.0,
+          "end_ms": 12588.0,
+          "startFrame": 33,
+          "endFrame": 41,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "to",
+          "start_ms": 12588.0,
+          "end_ms": 12650.5,
+          "startFrame": 41,
+          "endFrame": 43,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "understand",
+          "start_ms": 12650.5,
+          "end_ms": 13088.0,
+          "startFrame": 43,
+          "endFrame": 56,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "it.",
+          "start_ms": 13088.0,
+          "end_ms": 13223.4,
+          "startFrame": 56,
+          "endFrame": 60,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "A",
+          "start_ms": 13567.2,
+          "end_ms": 13619.2,
+          "startFrame": 70,
+          "endFrame": 72,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "bigger",
+          "start_ms": 13629.7,
+          "end_ms": 13931.7,
+          "startFrame": 72,
+          "endFrame": 81,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "headline",
+          "start_ms": 13942.2,
+          "end_ms": 14442.2,
+          "startFrame": 81,
+          "endFrame": 96,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "cannot",
+          "start_ms": 14546.3,
+          "end_ms": 14983.8,
+          "startFrame": 99,
+          "endFrame": 113,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "rescue",
+          "start_ms": 14983.8,
+          "end_ms": 15452.6,
+          "startFrame": 113,
+          "endFrame": 127,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "an",
+          "start_ms": 15660.9,
+          "end_ms": 15713.0,
+          "startFrame": 133,
+          "endFrame": 134,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "irrelevant",
+          "start_ms": 15713.0,
+          "end_ms": 16160.9,
+          "startFrame": 134,
+          "endFrame": 148,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "example.",
+          "start_ms": 16160.9,
+          "end_ms": 16640.1,
+          "startFrame": 148,
+          "endFrame": 162,
+          "confidence": null,
+          "review_required": false
+        }
+      ],
+      "transition": "cut or shared object, selected by meaning"
+    },
+    {
+      "id": "finish",
+      "from": 509,
+      "to": 645,
+      "purpose": "result",
+      "view": "resolve",
+      "spoken_text": "Make the idea clear first. Add motion where it helps the viewer follow.",
+      "visual_action": "The summary gives priority to meaning and selected motion.",
+      "asset_ids": [
+        "original-motion"
+      ],
+      "claim_ids": [
+        "finish"
+      ],
+      "words": [
+        {
+          "text": "Make",
+          "start_ms": 16973.4,
+          "end_ms": 17088.0,
+          "startFrame": 0,
+          "endFrame": 4,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "the",
+          "start_ms": 17088.0,
+          "end_ms": 17150.5,
+          "startFrame": 4,
+          "endFrame": 6,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "idea",
+          "start_ms": 17150.5,
+          "end_ms": 17692.2,
+          "startFrame": 6,
+          "endFrame": 22,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "clear",
+          "start_ms": 17796.3,
+          "end_ms": 18077.6,
+          "startFrame": 25,
+          "endFrame": 33,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "first.",
+          "start_ms": 18077.6,
+          "end_ms": 18619.2,
+          "startFrame": 33,
+          "endFrame": 50,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "Add",
+          "start_ms": 18942.2,
+          "end_ms": 19088.0,
+          "startFrame": 59,
+          "endFrame": 64,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "motion",
+          "start_ms": 19088.0,
+          "end_ms": 19442.2,
+          "startFrame": 64,
+          "endFrame": 74,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "where",
+          "start_ms": 19452.6,
+          "end_ms": 19556.7,
+          "startFrame": 75,
+          "endFrame": 78,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "it",
+          "start_ms": 19556.7,
+          "end_ms": 19588.0,
+          "startFrame": 78,
+          "endFrame": 79,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "helps",
+          "start_ms": 19588.0,
+          "end_ms": 19879.7,
+          "startFrame": 79,
+          "endFrame": 87,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "the",
+          "start_ms": 19879.7,
+          "end_ms": 19963.0,
+          "startFrame": 87,
+          "endFrame": 90,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "viewer",
+          "start_ms": 19963.0,
+          "end_ms": 20233.8,
+          "startFrame": 90,
+          "endFrame": 98,
+          "confidence": null,
+          "review_required": false
+        },
+        {
+          "text": "follow.",
+          "start_ms": 20233.8,
+          "end_ms": 20660.9,
+          "startFrame": 98,
+          "endFrame": 111,
+          "confidence": null,
+          "review_required": false
+        }
+      ],
+      "transition": "cut or shared object, selected by meaning"
+    }
+  ],
+  "sound_cues": [
+    {
+      "asset_id": "cue-air",
+      "event_frame": 52,
+      "anchor": "peak",
+      "anchor_offset_frames": 3.3,
+      "purpose": "Identical wording is displayed in two original layouts.",
+      "gain": 0.2
+    },
+    {
+      "asset_id": "cue-pop",
+      "event_frame": 355,
+      "anchor": "peak",
+      "anchor_offset_frames": 0.0,
+      "purpose": "A readable original result remains visible.",
+      "gain": 0.2
+    }
+  ],
+  "reviews": {
+    "script": {
+      "status": "pending",
+      "notes": "Review the actual rendered revision; not automatically approved."
+    },
+    "storyboard": {
+      "status": "pending",
+      "notes": "Review the actual rendered revision; not automatically approved."
+    },
+    "motion": {
+      "status": "pending",
+      "notes": "Review the actual rendered revision; not automatically approved."
+    },
+    "silent": {
+      "status": "pending",
+      "notes": "Review the actual rendered revision; not automatically approved."
+    },
+    "listening": {
+      "status": "pending",
+      "notes": "Review the actual rendered revision; not automatically approved."
+    },
+    "phone": {
+      "status": "pending",
+      "notes": "Review the actual rendered revision; not automatically approved."
+    }
+  },
+  "source_dependencies": [
+    "remotion-test-v2/src/ProofFirstShort.tsx",
+    "remotion-test-v2/src/Primitives.tsx",
+    "remotion-test-v2/src/MotionToolkit.tsx",
+    "remotion-test-v2/src/TextLayout.ts",
+    "remotion-test-v2/src/Root.tsx",
+    "production/episodes.json",
+    ".agents/skills/insiderforce-audio-design/scripts/mix_audio.py",
+    ".agents/skills/insiderforce-audio-design/scripts/audio_utils.py"
+  ],
+  "renderer_manifest_path": "remotion-test-v2/src/production/comparison.json",
+  "audio_master": {
+    "path": "remotion-test-v2/public/production/comparison/master.wav",
+    "sha256": "e4856e8c4b527ca147148e4542337f6cdc6250a9e5cfe307363826d55837b7e7",
+    "mix_receipt_path": "remotion-test-v2/public/production/comparison/master.mix.json",
+    "mix_receipt_sha256": "7a3897de25fd6ad1feced8ba131c19f504fe3275bf67efe6a3445e1ee876fe76"
+  },
+  "render": {
+    "path": "remotion-test-v2/out/proof_first_comparison.mp4",
+    "sha256": "70da950cfc5a29d46c7ea5aa14734c0a4bf47f87c3df2ed8b8fa2725a5099305",
+    "qa_path": "remotion-test-v2/out/proof_first_comparison.qa.json",
+    "production_revision_sha256": "c6f6dae97af4d2ef31496f7f4ac7aa2b38a7e689af7fdb4dbeb434bdb457195b"
+  }
+}

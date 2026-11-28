@@ -1,36 +1,39 @@
-# InsiderForce SFX & Music Mix Engineering Spec
+# Timing, cue sheets and mix validation
 
-Measured start-to-end across all **87 WAV tracks** in `FULL_AUDIO_FORENSICS.json` and `DEEP_AUDIT_87_SUMMARY.json`.
+Keep final narration and its alignment JSON together. Store its SHA256, model, method, duration and FPS. The local acoustic helper outputs recognized words with milliseconds and frame conversions, confidence and review flags. Script reconciliation reports discrepancies; it does not invent missing word boundaries. Caption edits that change speech require a new performance and alignment.
 
-## 1. Acoustic Frequency & Level Budgets (`87/87` Channel Medians)
+ASR boundaries, provider boundaries and manually reviewed onsets are different evidence levels. Record review separately. Low confidence, mismatched technical terms, zero/implausible durations, and unexpected gaps require inspection. Do not describe unreviewed automatic methods as sample-exact.
 
-- **Overall Master Loudness**: **`-15.4 dB`** median RMS (leave at least `1.0 dB` true-peak headroom, e.g., `max_volume <= -1.0 dB`).
-- **Voiceover Lead**:
-  - Median peak RMS: **`-12.6 dB`** (`-13.71 dB` mean across 87 tracks).
-  - Processing (`generate_voiceover.py`): `highpass=f=85`, warm body shelf `185 Hz (+2.4 dB)`, vocal presence `3.6 kHz (+3.2 dB)`, `3:1` gentle glue compression (`threshold=-18 dB`), normalized via `loudnorm=I=-14.5:TP=-1.2:LRA=7`.
-- **Music Bed Floor & 4-Band Balance**:
-  - Median music floor: **`-25.0 dB`** (**`11.6 dB`** voice-to-music separation median; `12.22 dB` mean).
-  - **CRITICAL — Avoid Muffled Low-Pass Cuts**: Across all 87 real tracks, the music bed maintains **virtually flat spectral balance** across every frequency band:
-    - Sub (`20–90 Hz`): **`-30.9 dB`**
-    - Warm Low-Mid (`90–280 Hz`): **`-31.5 dB`**
-    - Pad Mid (`280–1200 Hz`): **`-31.6 dB`**
-    - Hi Air / Texture (`2k–10 kHz`): **`-31.5 dB`**
-  - Keep soft stereo hats/shakers and upper chord harmonics intact (`music_bed_modern.wav` @ `93 BPM`) while keeping vocal range (`1.5–4 kHz`) lightly recessed (~`0.34–0.38` volume during speech, blooming slightly during pauses).
+For existing caption components, `remotion-test-v2/src/CaptionTiming.ts` exports `resolveCaptionTiming(captions, transcript, {sceneStartFrame, fps, searchEndFrame, sourceMethod})`. It matches actual source tokens, returns local scene frames and reports unmatched or ambiguous captions. A unique whole-phrase match provides context for repeated words. It never fills missing matches by distributing phrase duration. Its `complete` status means mapping is complete, not that automatic acoustic boundaries have been manually verified.
 
-## 2. V2 SFX Cue Sheet Per Beat
+## Cue sheet
 
-| Visual Event | V2 Stereo WAV Asset | Offset (`30fps`) | Remotion `volume` |
-|---|---|---|---|
-| Hook Arrival / Major Reveal | `sub_impact.wav` + `whoosh_air.wav` | `0f` / `+10f` | `0.40` / `0.32` |
-| `7–10f` Blur-Vignette Scene Switch | `whoosh_wipe.wav` | `cutFrame - 2` | `0.34 – 0.36` |
-| Real Footage / Beveled Card Entry | `whoosh_wipe.wav` + `sub_impact.wav` | `enter - 2` / `enter + 2` | `0.36` / `0.40` |
-| Official 3D Medallion / Icon Bullet Pop | `pop_woody.wav` | `itemFrame - 2` | `0.32 – 0.34` |
-| Stressed Keyword Arrival | `text_tick.wav` | `wordFrame - 2` | `0.22 – 0.24` |
-| Cursor Click on Live Footage | `click_tactile.wav` | `clickFrame - 2` | `0.44` |
-| 3D Book CTA / InsiderForce End Lockup | `chime_warm.wav` | `ctaFrame - 2` | `0.28 – 0.30` |
+`mix_audio.py` accepts a JSON object with `fps` and `cues`:
 
-## 3. Loop Continuity Strategy
+```json
+{
+  "fps": 30,
+  "cues": [
+    {"asset": "whoosh_wipe.wav", "event_frame": 72, "anchor": "peak", "gain": 0.24},
+    {"asset": "click_tactile.wav", "event_frame": 104, "anchor": "onset", "gain": 0.18},
+    {"asset": "pop_woody.wav", "event_frame": 126, "anchor_ms": 8, "gain": 0.2}
+  ]
+}
+```
 
-Observed across `74/87` videos in `DEEP_AUDIT_87_SUMMARY.json`:
-1. **Clean Voice-to-Loop Handoff**: Fade music smoothly over the final `15–20` frames (`0.46 -> 0.22 -> 0.0`) after the closing follower line finishes so loop restart back into `f000` is crisp without click/pop artifacts.
-2. **Pre-Lap Safety Clamp**: Always wrap `<Sequence from={Math.max(0, frame - 2)} ...>` so frame-0 openers never generate negative frame indices in Remotion.
+Asset paths resolve relative to the cue sheet. `peak` measures the strongest 10 ms RMS window. `anchor_ms` overrides the named anchor. Placement is `event_time - anchor_time`; cues extending before frame zero are trimmed rather than shifted, preserving impact timing. Review tails near the composition end. Add variations where repeated identical effects are perceptually obvious; don't randomize narrative impact times.
+
+## Speech-aware music
+
+TypeScript and Python helpers merge adjacent acoustic word intervals into phrases. Music moves smoothly from idle gain to speech gain with short anticipation and longer recovery, then fades at composition edges. Defaults are starting multipliers, not measured channel values. Source music must cover the video, or an intentional loop must be prepared. The mixer rejects a shorter bed rather than silently repeat it.
+
+```powershell
+.\.venv\Scripts\python.exe .agents/skills/insiderforce-audio-design/scripts/mix_audio.py --voice public/audio/voiceover.wav --music public/audio/music.wav --alignment public/audio/voice.acoustic.json --cues public/audio/cues.json --out public/audio/master.wav --lufs -14 --true-peak -1.5
+.\.venv\Scripts\python.exe .agents/skills/insiderforce-audio-design/scripts/audio_qa.py --media out/final.mp4 --alignment public/audio/voice.acoustic.json --out out/audio-qa.json
+```
+
+The offline mixer creates an unmastered temporary WAV, measures the full sum, and uses two-pass FFmpeg loudnorm. QA checks the exported file. Normalizing individual stems does not protect the sum from peaks.
+
+## Reference analytics
+
+Mixed-track quiet windows can contain breaths, consonants, effects and music. Frequency bands do not isolate instruments. Band energies with unequal bandwidths do not establish a flat spectrum. Onset autocorrelation estimates pulse; speech, cuts and half/double-tempo ambiguity can bias it. Nearest-transient-to-cut matches can pair unrelated events. Annotate representative cues by listening and viewing before converting a detector result into a production rule.

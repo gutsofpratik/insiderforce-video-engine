@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "method": "provider_word_boundaries",
+  "source_audio_sha256": "051a4b3a2f6ea01d2e8efa4ed9c5c3200652714875f8a247498665d586910c99",
+  "source": {
+    "path": "D:\\WORK FILES\\CODING PROOJECT\\editing skills\\remotion-test-v2\\public\\muse_jobs\\muse-claude\\voice.wav",
+    "sha256": "051a4b3a2f6ea01d2e8efa4ed9c5c3200652714875f8a247498665d586910c99",
+    "duration_sec": 12.939
+  },
+  "provenance": {
+    "method": "provider_word_boundaries",
+    "provider": "edge-tts",
+    "trim_offset_ms": 93.5,
+    "limitations": "Provider word boundaries are estimates, not manually verified acoustic onsets. Confidence is unavailable."
+  },
+  "human_reviewed": false,
+  "voice": "en-US-AndrewMultilingualNeural",
+  "rate": "+10%",
+  "fps": 30,
+  "duration_sec": 12.939,
+  "total_frames": 388,
+  "word_count": 33,
+  "actual_wpm": 153.0,
+  "words": [
+    {
+      "text": "Claude",
+      "start_ms": 0.0,
+      "end_ms": 270.1,
+      "startFrame": 0,
+      "endFrame": 8,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "Code",
+      "start_ms": 281.5,
+      "end_ms": 679.2,
+      "startFrame": 8,
+      "endFrame": 20,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "keeps",
+      "start_ms": 849.7,
+      "end_ms": 1088.3,
+      "startFrame": 25,
+      "endFrame": 33,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 1088.3,
+      "end_ms": 1167.9,
+      "startFrame": 33,
+      "endFrame": 35,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "conversation",
+      "start_ms": 1167.9,
+      "end_ms": 1917.9,
+      "startFrame": 35,
+      "endFrame": 58,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "and",
+      "start_ms": 2008.8,
+      "end_ms": 2088.3,
+      "startFrame": 60,
+      "endFrame": 63,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 2088.3,
+      "end_ms": 2167.9,
+      "startFrame": 63,
+      "endFrame": 65,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "work",
+      "start_ms": 2167.9,
+      "end_ms": 2497.4,
+      "startFrame": 65,
+      "endFrame": 75,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "in",
+      "start_ms": 2622.4,
+      "end_ms": 2792.9,
+      "startFrame": 79,
+      "endFrame": 84,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "one",
+      "start_ms": 2804.2,
+      "end_ms": 3122.4,
+      "startFrame": 84,
+      "endFrame": 94,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "desktop",
+      "start_ms": 3122.4,
+      "end_ms": 3667.9,
+      "startFrame": 94,
+      "endFrame": 110,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "workspace",
+      "start_ms": 3667.9,
+      "end_ms": 4406.5,
+      "startFrame": 110,
+      "endFrame": 132,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "Sessions",
+      "start_ms": 4770.1,
+      "end_ms": 5190.6,
+      "startFrame": 143,
+      "endFrame": 156,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "sit",
+      "start_ms": 5202.0,
+      "end_ms": 5497.4,
+      "startFrame": 156,
+      "endFrame": 165,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "on",
+      "start_ms": 5508.8,
+      "end_ms": 5611.1,
+      "startFrame": 165,
+      "endFrame": 168,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 5622.4,
+      "end_ms": 5667.9,
+      "startFrame": 169,
+      "endFrame": 170,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "left",
+      "start_ms": 5679.2,
+      "end_ms": 6111.0,
+      "startFrame": 170,
+      "endFrame": 183,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "The",
+      "start_ms": 6486.0,
+      "end_ms": 6565.6,
+      "startFrame": 195,
+      "endFrame": 197,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "preview",
+      "start_ms": 6565.6,
+      "end_ms": 7088.3,
+      "startFrame": 197,
+      "endFrame": 213,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "code",
+      "start_ms": 7315.6,
+      "end_ms": 7565.6,
+      "startFrame": 219,
+      "endFrame": 227,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "changes",
+      "start_ms": 7565.6,
+      "end_ms": 8122.4,
+      "startFrame": 227,
+      "endFrame": 244,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "and",
+      "start_ms": 8338.3,
+      "end_ms": 8520.2,
+      "startFrame": 250,
+      "endFrame": 256,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "terminal",
+      "start_ms": 8622.4,
+      "end_ms": 8986.0,
+      "startFrame": 259,
+      "endFrame": 270,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "stay",
+      "start_ms": 8997.4,
+      "end_ms": 9406.5,
+      "startFrame": 270,
+      "endFrame": 282,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "beside",
+      "start_ms": 9417.9,
+      "end_ms": 9849.7,
+      "startFrame": 283,
+      "endFrame": 295,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 9849.7,
+      "end_ms": 9895.1,
+      "startFrame": 295,
+      "endFrame": 297,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "conversation",
+      "start_ms": 9906.5,
+      "end_ms": 10577.0,
+      "startFrame": 297,
+      "endFrame": 317,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "Review",
+      "start_ms": 10952.0,
+      "end_ms": 11224.7,
+      "startFrame": 329,
+      "endFrame": 337,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "the",
+      "start_ms": 11224.7,
+      "end_ms": 11292.8,
+      "startFrame": 337,
+      "endFrame": 339,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "changes",
+      "start_ms": 11292.9,
+      "end_ms": 11758.8,
+      "startFrame": 339,
+      "endFrame": 353,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "in",
+      "start_ms": 11758.8,
+      "end_ms": 11849.7,
+      "startFrame": 353,
+      "endFrame": 355,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "one",
+      "start_ms": 11861.0,
+      "end_ms": 12031.5,
+      "startFrame": 356,
+      "endFrame": 361,
+      "confidence": null,
+      "review_required": false
+    },
+    {
+      "text": "place",
+      "start_ms": 12042.9,
+      "end_ms": 12588.3,
+      "startFrame": 361,
+      "endFrame": 378,
+      "confidence": null,
+      "review_required": false
+    }
+  ]
+}

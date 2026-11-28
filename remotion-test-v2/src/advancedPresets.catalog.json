@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "coordinate_space": {
+    "width": 960,
+    "height": 820
+  },
+  "presets": [
+    {
+      "id": "cinematic-resource",
+      "purpose": "Reveal a real product with a settling perspective camera",
+      "roles": [
+        "hook",
+        "payoff"
+      ],
+      "min_resources": 1,
+      "recommended_frames": 90,
+      "min_hold_frames": 18,
+      "sound_family": "air_rise",
+      "settle_family": "tactile_settle",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "air_rise",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "tactile_settle",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 317,
+        "to_frame": 338,
+        "url": "https://www.youtube.com/watch?v=AAtagrbBOto"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "ui-plane-explode",
+      "purpose": "Lift independently cropped regions of the same authentic UI",
+      "roles": [
+        "mechanism"
+      ],
+      "min_resources": 4,
+      "recommended_frames": 90,
+      "min_hold_frames": 22,
+      "sound_family": "soft_unfold",
+      "settle_family": "magnetic_dock",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "soft_unfold",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "magnetic_dock",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 1219,
+        "to_frame": 1241,
+        "url": "https://www.youtube.com/watch?v=0JZtdAtJiyk"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "detail-relay",
+      "purpose": "Move through visible details on spoken semantic anchors",
+      "roles": [
+        "mechanism",
+        "walkthrough"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 18,
+      "sound_family": "silk_sweep",
+      "settle_family": "ui_contact",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "silk_sweep",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "ui_contact",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 1317,
+        "to_frame": 1339,
+        "url": "https://www.youtube.com/watch?v=AAtagrbBOto"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "perspective-carousel",
+      "purpose": "Stage three acquired examples with a dominant central artifact",
+      "roles": [
+        "showcase",
+        "listicle"
+      ],
+      "min_resources": 3,
+      "recommended_frames": 90,
+      "min_hold_frames": 22,
+      "sound_family": "depth_pass",
+      "settle_family": "tactile_settle",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "depth_pass",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "tactile_settle",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 889,
+        "to_frame": 911,
+        "url": "https://www.youtube.com/watch?v=AAtagrbBOto"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "evidence-waterfall",
+      "purpose": "Cascade three genuine resource panels with readable holds",
+      "roles": [
+        "proof",
+        "listicle"
+      ],
+      "min_resources": 3,
+      "recommended_frames": 90,
+      "min_hold_frames": 18,
+      "sound_family": "page_turn",
+      "settle_family": "ui_contact",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "page_turn",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "ui_contact",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 889,
+        "to_frame": 911,
+        "url": "https://www.youtube.com/watch?v=AAtagrbBOto"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "masked-source-reveal",
+      "purpose": "Open a directional mask across original product pixels",
+      "roles": [
+        "hook",
+        "reveal"
+      ],
+      "min_resources": 1,
+      "recommended_frames": 90,
+      "min_hold_frames": 18,
+      "sound_family": "ribbon_release",
+      "settle_family": "glass_resolve",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "ribbon_release",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "glass_resolve",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 0,
+        "to_frame": 11,
+        "url": "https://www.youtube.com/watch?v=0JZtdAtJiyk"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "shared-stage-dock",
+      "purpose": "Carry a full artifact into a side dock and reveal its explanation",
+      "roles": [
+        "mechanism",
+        "bridge"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 20,
+      "sound_family": "magnetic_dock",
+      "settle_family": "tactile_settle",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "magnetic_dock",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "tactile_settle",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 317,
+        "to_frame": 338,
+        "url": "https://www.youtube.com/watch?v=AAtagrbBOto"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "type-resource-lockup",
+      "purpose": "Recompose a large idea above its genuine product resource",
+      "roles": [
+        "hook",
+        "payoff"
+      ],
+      "min_resources": 1,
+      "recommended_frames": 90,
+      "min_hold_frames": 20,
+      "sound_family": "air_rise",
+      "settle_family": "glass_resolve",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "air_rise",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "glass_resolve",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 0,
+        "to_frame": 11,
+        "url": "https://www.youtube.com/watch?v=0JZtdAtJiyk"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "split-focus-compare",
+      "purpose": "Compare two supplied crops or resources with a moving focal seam",
+      "roles": [
+        "contrast",
+        "comparison"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 18,
+      "sound_family": "depth_pass",
+      "settle_family": "ui_contact",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "depth_pass",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "ui_contact",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 399,
+        "to_frame": 410,
+        "url": "https://www.youtube.com/watch?v=0JZtdAtJiyk"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "document-to-detail",
+      "purpose": "Push into a genuine document or screenshot while retaining an overview",
+      "roles": [
+        "proof",
+        "mechanism"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 18,
+      "sound_family": "focus_breathe",
+      "settle_family": "glass_resolve",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "focus_breathe",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "glass_resolve",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "031_g3Mh8Hws-jo",
+        "from_frame": 547,
+        "to_frame": 569,
+        "url": "https://www.youtube.com/watch?v=g3Mh8Hws-jo"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "depth-stack-resolve",
+      "purpose": "Collapse a layered source stack into one resolved hero",
+      "roles": [
+        "payoff",
+        "bridge"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 22,
+      "sound_family": "soft_unfold",
+      "settle_family": "magnetic_dock",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "soft_unfold",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "magnetic_dock",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "046_AAtagrbBOto",
+        "from_frame": 1317,
+        "to_frame": 1339,
+        "url": "https://www.youtube.com/watch?v=AAtagrbBOto"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "caption-spotlight",
+      "purpose": "Dim the original overview and lift an enlarged authentic detail",
+      "roles": [
+        "proof",
+        "mechanism"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 18,
+      "sound_family": "focus_breathe",
+      "settle_family": "glass_resolve",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "focus_breathe",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "glass_resolve",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 1219,
+        "to_frame": 1241,
+        "url": "https://www.youtube.com/watch?v=0JZtdAtJiyk"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "workflow-relay",
+      "purpose": "Connect actual source crops as a narrated sequence",
+      "roles": [
+        "walkthrough",
+        "mechanism"
+      ],
+      "min_resources": 3,
+      "recommended_frames": 90,
+      "min_hold_frames": 18,
+      "sound_family": "spatial_relay",
+      "settle_family": "ui_contact",
+      "stages": [
+        {
+          "id": "arrival",
+          "offset": 10,
+          "sound_family": "spatial_relay",
+          "gain": 0.16
+        },
+        {
+          "id": "settle",
+          "offset": 18,
+          "sound_family": "ui_contact",
+          "gain": 0.12
+        }
+      ],
+      "reference": {
+        "slug": "062_0JZtdAtJiyk",
+        "from_frame": 399,
+        "to_frame": 410,
+        "url": "https://www.youtube.com/watch?v=0JZtdAtJiyk"
+      },
+      "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    }
+  ],
+  "gallery_anchors": [
+    18,
+    36,
+    54
+  ]
+}

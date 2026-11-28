@@ -1,3 +1,5 @@
+import {legacyMusicEnvelope} from './LegacyAudio';
+import legacySchedule from '../public/audio/krafto_word_timings.json';
 import React from 'react';
 import {
   AbsoluteFill,
@@ -1057,17 +1059,9 @@ export const KraftoMcpShort: React.FC<KraftoMcpShortProps> = (rawProps) => {
   const props = { ...KRAFTO_MCP_DEFAULT_PROPS, ...rawProps };
   const frame = useCurrentFrame();
 
-  // BGM Ducking curve: 0.16 during speech, swells to 0.22 at transitions, fades at outro
-  const bgmVolume = (f: number) => {
-    if (f < 10) return interpolate(f, [0, 10], [0, 0.16]);
-    if (f >= 1920) return interpolate(f, [1920, 1980], [0.16, 0], { extrapolateRight: 'clamp' });
-    // Transition swells around scene cuts
-    const cuts = [183, 520, 842, 1133, 1455, 1749];
-    for (const cut of cuts) {
-      if (Math.abs(f - cut) <= 8) return 0.22;
-    }
-    return 0.16;
-  };
+  // Archived narration schedule: smooth phrase gain, pending acoustic verification.
+  // Smooth automation from the archived estimate; requires acoustic review for delivery.
+  const bgmVolume = legacyMusicEnvelope(legacySchedule, 1980, 0.16, 0.22);
 
   return (
     <StudioCanvas

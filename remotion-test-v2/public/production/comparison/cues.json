@@ -1,0 +1,19 @@
+{
+  "fps": 30,
+  "cues": [
+    {
+      "asset": "..\\audio\\whoosh_air.wav",
+      "event_frame": 52,
+      "anchor": "onset",
+      "anchor_ms": 110.0,
+      "gain": 0.2
+    },
+    {
+      "asset": "..\\audio\\pop_woody.wav",
+      "event_frame": 355,
+      "anchor": "onset",
+      "anchor_ms": 0.0,
+      "gain": 0.2
+    }
+  ]
+}

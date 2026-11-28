@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0",
+  "source_url": "https://www.youtube.com/shorts/0JZtdAtJiyk",
+  "source_path": "data/videos/062_0JZtdAtJiyk/062_0JZtdAtJiyk.mp4",
+  "source_sha256": "eb6d7296fdb4fcb5bb7a54393d54da7c6c42e6ea2c37bd29966ab066221ff771",
+  "source_fps": 30.0003,
+  "review_method": "Direct visual inspection of the existing labeled shots_grid.png; frame/time labels checked against media metadata.",
+  "inspected_artifact": "analysis/videos/062_0JZtdAtJiyk/shots_grid.png",
+  "coverage": "Selected still moments only; this ledger is not a claim of full-speed playback, audio review, exact cut annotation, or frame-by-frame motion measurement.",
+  "guidance": "Reusable editorial roles are interpretations; timestamps and visible layouts are observed. Use own branding and CTA.",
+  "observations": [
+    {
+      "frame": 89,
+      "time_sec": 2.967,
+      "visible_observation": "Hook layout: large Claude symbol and palette/key cutouts surround mixed-scale promise typography. Dark emphasis pill anchors designer overnight.",
+      "editorial_role_interpretation": "outcome_first_promise",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 175,
+      "time_sec": 5.833,
+      "visible_observation": "ChatGPT onboarding phone at right; left text states generic AI-interface problem. OpenAI and Claude pucks frame the composition.",
+      "editorial_role_interpretation": "recognizable_problem",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 309,
+      "time_sec": 10.3,
+      "visible_observation": "Same phone context; star-marked list develops same tell, fonts, gradients, and machine-made energy.",
+      "editorial_role_interpretation": "progressive_problem_detail",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 383,
+      "time_sec": 12.767,
+      "visible_observation": "Taste Skill fixes the root cause text appears under the developed list while the phone context persists.",
+      "editorial_role_interpretation": "specific_solution",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 466,
+      "time_sec": 15.533,
+      "visible_observation": "The phone/list are cleared; OpenAI and Claude pucks remain while a short statement emphasizes aesthetic opinion.",
+      "editorial_role_interpretation": "typographic_resolution",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 574,
+      "time_sec": 19.133,
+      "visible_observation": "Second item heading: Emil Kowalski motion skill. Social profile card sits below the title.",
+      "editorial_role_interpretation": "identity_and_authority",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 607,
+      "time_sec": 20.233,
+      "visible_observation": "Same profile and second-item title held sharply at this moment.",
+      "editorial_role_interpretation": "reading_hold",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 784,
+      "time_sec": 26.133,
+      "visible_observation": "Dental website shown in a phone; text lists nothing moves and nothing responds before introducing real motion.",
+      "editorial_role_interpretation": "concrete_interface_example",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 820,
+      "time_sec": 27.333,
+      "visible_observation": "Phone and text are visibly defocused during a transition. This still alone does not establish an exact blur curve.",
+      "editorial_role_interpretation": "transition_observation",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 907,
+      "time_sec": 30.233,
+      "visible_observation": "Expressive movie website specimen above intentional easing and animations that make sense bullets.",
+      "editorial_role_interpretation": "result_specimen",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 950,
+      "time_sec": 31.666,
+      "visible_observation": "Website specimen changes while the benefit list gains interfaces that feel alive.",
+      "editorial_role_interpretation": "result_variation",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1055,
+      "time_sec": 35.166,
+      "visible_observation": "Sparse typography: TWENTY COMMANDS COVERING.",
+      "editorial_role_interpretation": "new_section_reset",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1109,
+      "time_sec": 36.966,
+      "visible_observation": "Typography/color/spacing bullets accompany a narrow layered design-system specimen.",
+      "editorial_role_interpretation": "design_system_dimensions",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1199,
+      "time_sec": 39.966,
+      "visible_observation": "A financial mobile interface replaces the specimen; typography/color/spacing/layout list and secondary explanation remain.",
+      "editorial_role_interpretation": "specimen_variation",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1266,
+      "time_sec": 42.2,
+      "visible_observation": "Pure typography centered on run /polish before you ship.",
+      "editorial_role_interpretation": "actionable_command",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1330,
+      "time_sec": 44.333,
+      "visible_observation": "The /polish text develops into Claude sweeps your entire UI; mixed sizes and weights carry emphasis.",
+      "editorial_role_interpretation": "action_consequence",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1448,
+      "time_sec": 48.266,
+      "visible_observation": "Comment HUMAN above a perspective ebook; next sentence begins beneath it.",
+      "editorial_role_interpretation": "conditional_cta",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1516,
+      "time_sec": 50.533,
+      "visible_observation": "Same ebook with fuller explanatory caption and stronger title emphasis.",
+      "editorial_role_interpretation": "cta_deliverable",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1535,
+      "time_sec": 51.166,
+      "visible_observation": "Open book spread fills the central stage; chapter layout visible.",
+      "editorial_role_interpretation": "deliverable_interior",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1584,
+      "time_sec": 52.799,
+      "visible_observation": "Open book has moved left; beginning of a new phrase visible at lower right.",
+      "editorial_role_interpretation": "object_continuity",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1638,
+      "time_sec": 54.599,
+      "visible_observation": "Book partly offstage at left; text resolves to make AI copy sound 100% HUMAN.",
+      "editorial_role_interpretation": "cta_benefit",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1734,
+      "time_sec": 57.799,
+      "visible_observation": "Make sure you Follow InsiderForce above a large crowned emblem; follower sentence begins below.",
+      "editorial_role_interpretation": "source_brand_closure",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1795,
+      "time_sec": 59.833,
+      "visible_observation": "Same emblem; bottom sentence emphasizes FOLLOWERS.",
+      "editorial_role_interpretation": "follow_gate",
+      "evidence_status": "visually_observed_still"
+    },
+    {
+      "frame": 1812,
+      "time_sec": 60.399,
+      "visible_observation": "Emblem and bottom sentence cleared; top follow/brand text remains.",
+      "editorial_role_interpretation": "ending_state",
+      "evidence_status": "visually_observed_still"
+    }
+  ]
+}

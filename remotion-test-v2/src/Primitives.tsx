@@ -1,6 +1,9 @@
-import React from 'react';
+import React, {useEffect, useId, useState} from 'react';
 import {
   AbsoluteFill,
+  cancelRender,
+  continueRender,
+  delayRender,
   Easing,
   Img,
   interpolate,
@@ -9,13 +12,15 @@ import {
   useVideoConfig,
 } from 'remotion';
 import { loadFont } from '@remotion/google-fonts/Inter';
+import {layoutWords, TEXT_WEIGHTS, wordTracking, openProgress, TextLayoutMode} from './TextLayout';
+import {samplePreset} from './PresetMath';
 
 const interRegular = loadFont('normal', {
   weights: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
 });
 const interItalic = loadFont('italic', {
-  weights: ['500', '600', '700'],
+  weights: ['400', '500', '600', '700', '800'],
   subsets: ['latin'],
 });
 
@@ -25,7 +30,7 @@ export const INTER_ITALIC_FONT = interItalic.fontFamily;
 const textWidthCache = new Map<string, number>();
 let measureCtx: CanvasRenderingContext2D | null = null;
 
-function measureWordPx(
+export function measureWordPx(
   text: string,
   fontWeight: number,
   italic: boolean,
@@ -55,32 +60,36 @@ function measureWordPx(
   return width;
 }
 
-/**
- * GPU-accelerated directional (X, Y) velocity-coupled motion blur.
- * Avoids CPU-bound SVG <feGaussianBlur> filter readbacks so Chromium maintains persistent 30fps playback.
- */
-export const DirectionalMotionBlur: React.FC<{
-  blurX?: number;
-  blurY?: number;
-  children: React.ReactNode;
-}> = ({ blurX = 0, blurY = 0, children }) => {
-  const bx = Math.max(0, Math.min(14, blurX));
-  const by = Math.max(0, Math.min(14, blurY));
-  const active = bx > 0.25 || by > 0.25;
-  const radius = Math.min(12, Math.max(bx, by) * 0.72);
-  const scaleX = bx > by && active ? 1 + Math.min(0.028, bx * 0.0022) : 1;
-  const scaleY = by >= bx && active ? 1 + Math.min(0.028, by * 0.0022) : 1;
+/** Wait for the exact measured fonts; fallback metrics are never cached as final geometry. */
+export function useMeasuredFonts() {
+  const [ready, setReady] = useState(false);
+  const [handle] = useState(() => delayRender('Loading typography measurement fonts'));
+  useEffect(() => {
+    let mounted = true;
+    Promise.all([interRegular.waitUntilDone(), interItalic.waitUntilDone()])
+      .then(() => {if (mounted) {textWidthCache.clear(); setReady(true); continueRender(handle);}})
+      .catch(cancelRender);
+    return () => {mounted = false; continueRender(handle);};
+  }, [handle]);
+  return ready;
+}
 
-  return (
-    <div
-      style={{
-        filter: active ? `blur(${radius.toFixed(1)}px)` : undefined,
-        transform: active ? `translate3d(0,0,0) scale(${scaleX.toFixed(4)}, ${scaleY.toFixed(4)})` : undefined,
-      }}
-    >
-      {children}
-    </div>
-  );
+/** True axis-specific Gaussian blur. Presets are implementation choices, not recovered physics. */
+export const DirectionalMotionBlur: React.FC<{
+  blurX?: number; blurY?: number; children: React.ReactNode;
+}> = ({blurX = 0, blurY = 0, children}) => {
+  const filterId = `motion-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const bx = Math.max(0, Math.min(24, blurX));
+  const by = Math.max(0, Math.min(24, blurY));
+  const active = bx > 0.05 || by > 0.05;
+  return <div style={{filter: active ? `url(#${filterId})` : undefined}}>
+    <svg width="0" height="0" aria-hidden style={{position: 'absolute', pointerEvents: 'none'}}>
+      <defs><filter id={filterId} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
+        <feGaussianBlur stdDeviation={`${bx} ${by}`} />
+      </filter></defs>
+    </svg>
+    {children}
+  </div>;
 };
 
 /** Studio canvas (#F2F2F2/#ECECEC) + subtle dashed-square/dot architectural grid + watermark. */
@@ -88,13 +97,22 @@ export const StudioCanvas: React.FC<{
   backgroundColor?: string;
   gridType?: 'arch-dots' | 'plus' | 'none';
   watermark?: string;
+  gridSpacing?: number;
+  gridOpacity?: number;
+  gridCenter?: [number, number];
+  gridDrift?: number;
   children: React.ReactNode;
 }> = ({
   backgroundColor = '#F2F2F2',
-  gridType = 'arch-dots',
-  watermark = 'insiderforce.io',
+  gridType = 'none',
+  watermark = '',
+  gridSpacing = 120,
+  gridOpacity = 0.65,
+  gridCenter = [50, 48],
+  gridDrift = 0,
   children,
 }) => {
+  const frame = useCurrentFrame();
   const archGridSvg = `url("data:image/svg+xml,%3Csvg width='64' height='64' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M64 0H0v64' fill='none' stroke='%23E3E3E7' stroke-width='1' stroke-dasharray='3 4'/%3E%3Ccircle cx='0' cy='0' r='1.8' fill='%23CCCCD2'/%3E%3C/svg%3E")`;
   const plusGridSvg = `url("data:image/svg+xml,%3Csvg width='56' height='56' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M28 23v10M23 28h10' fill='none' stroke='%23D6D6DC' stroke-width='1.2'/%3E%3C/svg%3E")`;
 
@@ -111,7 +129,10 @@ export const StudioCanvas: React.FC<{
           <AbsoluteFill
             style={{
               backgroundImage: gridType === 'plus' ? plusGridSvg : archGridSvg,
-              backgroundSize: gridType === 'plus' ? '56px 56px' : '64px 64px',
+              backgroundSize: `${gridSpacing}px ${gridSpacing}px`,
+              backgroundPosition: `0 ${frame * gridDrift}px`,
+              opacity: gridOpacity,
+              maskImage: `radial-gradient(ellipse 62% 44% at ${gridCenter[0]}% ${gridCenter[1]}%, black 20%, transparent 100%)`,
             }}
           />
           <AbsoluteFill
@@ -148,9 +169,9 @@ export const StudioCanvas: React.FC<{
 };
 
 /**
- * Authentic InsiderForce transition wrapper supporting both:
- * - `'lens-blur'`: 12f visible creamy defocus + radial vignette breath + subtle depth pull/push (046 f678..f687)
- * - `'slide-up'`: energetic whip-pan vertical slide with real velocity-coupled directional motion blur (046 f1321..f1335)
+ * Configurable defocus / vertical transport transition presets:
+ * - lens-blur: defocus, opacity, depth; timing is chosen per edit.
+ * - slide-up: vertical transport with velocity-coupled axis blur.
  */
 export const BlurVignetteScene: React.FC<{
   durationInFrames: number;
@@ -228,21 +249,21 @@ export const BlurVignetteScene: React.FC<{
     (exitMode === 'slide-up' && frame > durationInFrames - fadeOutFrames)
       ? Math.min(12, Math.abs(cur.ty - prev.ty) * 0.12)
       : 0;
-  const totalBlur = Math.min(16, Math.max(cur.blur, whipBlurY));
-  const stretchY = whipBlurY > 0.25 ? 1 + Math.min(0.028, whipBlurY * 0.0022) : 1;
 
   return (
     <AbsoluteFill>
       <AbsoluteFill
         style={{
           opacity: cur.op,
-          filter: totalBlur > 0.25 ? `blur(${totalBlur.toFixed(1)}px)` : undefined,
-          transform: `translate3d(0, ${cur.ty.toFixed(2)}px, 0) scale(${cur.sc.toFixed(4)}, ${(cur.sc * stretchY).toFixed(4)})`,
+          filter: cur.blur > 0.25 ? `blur(${cur.blur.toFixed(1)}px)` : undefined,
+          transform: `translate3d(0, ${cur.ty.toFixed(2)}px, 0) scale(${cur.sc.toFixed(4)})`,
           willChange: 'transform, opacity',
           backfaceVisibility: 'hidden',
         }}
       >
-        <div style={{ width: 1080, height: 1920, position: 'relative' }}>{children}</div>
+        <DirectionalMotionBlur blurY={whipBlurY}>
+          <div style={{ width: 1080, height: 1920, position: 'relative' }}>{children}</div>
+        </DirectionalMotionBlur>
       </AbsoluteFill>
       {cur.vig > 0.005 ? (
         <AbsoluteFill
@@ -339,254 +360,67 @@ export interface KineticWord {
   highlightSweepColor?: string;
   highlightSweepTextColor?: string;
   lineBreakAfter?: boolean;
+  motionPreset?: 'word-lift' | 'word-punch';
 }
 
 export type KineticWordProps = KineticWord;
 
-/**
- * Authentic InsiderForce smooth optical-reflow kinetic typography (matched frame-by-frame to 001 & 046):
- * 1. Measured Canvas word widths interpolate `0 -> exactPx` over 4 frames so sibling words GLIDE cleanly
- *    leftward rather than teleporting in a 1-frame flex snap.
- * 2. Group smoothly recenter-lifts upward (`-lineShift`) as each new line unlocks.
- * 3. Sharp ink-drying curve (`#A6A6AE -> #141416`) with directional micro vertical motion blur only on
- *    frames 0..2 of upward impulse (`stdDeviation="0, 2.2 -> 0"`), zero blurry active words.
- */
+/** Measured word layout: reserved editorial positions or frame-deterministic phrase reflow. */
 export const KineticWordFlow: React.FC<{
   words: KineticWord[] | KineticWord[][];
-  top?: number;
-  baseSize?: number;
-  maxWidth?: number;
-}> = ({ words, top = 1075, baseSize = 54, maxWidth = 880 }) => {
+  top?: number; baseSize?: number; maxWidth?: number;
+  layout?: TextLayoutMode; verticalAnchor?: 'top' | 'center';
+  align?: 'left' | 'center' | 'right'; lineGap?: number; gapEm?: number;
+}> = ({words, top = 1075, baseSize = 64, maxWidth = 880, layout = 'reflow',
+  verticalAnchor = 'top', align = 'center', lineGap = 12, gapEm = 0.26}) => {
   const frame = useCurrentFrame();
-
-  const lines: KineticWord[][] = [];
-  if (Array.isArray(words) && words.length > 0 && Array.isArray(words[0])) {
-    (words as KineticWord[][]).forEach((line) => {
-      lines.push([...line]);
-    });
-  } else if (Array.isArray(words)) {
-    lines.push([]);
-    (words as KineticWord[]).forEach((w) => {
-      lines[lines.length - 1].push(w);
-      if (w && w.lineBreakAfter) lines.push([]);
-    });
-  }
-  const nonEmptyLines = lines.filter((l) => l && l.length > 0);
-
-  const weightMap: Record<string, number> = {
-    regular: 400,
-    medium: 500,
-    semibold: 600,
-    bold: 700,
-    heavy: 800,
-  };
-
-  return (
-    <div
-      style={{
-        position: 'absolute',
-        top,
-        left: (1080 - maxWidth) / 2,
-        width: maxWidth,
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: 12,
-      }}
-    >
-      {nonEmptyLines.map((line, li) => {
-        // Robust line scale protection to guarantee zero screen overflow
-        const totalEstimatedChars = line.reduce((acc, w) => acc + w.text.length, 0);
-        const approxLineWidth = totalEstimatedChars * (baseSize * 0.52) + line.length * 20;
-        const lineScale = approxLineWidth > maxWidth ? Math.max(0.76, (maxWidth - 16) / approxLineWidth) : 1.0;
-
-        return (
-          <div
-            key={li}
-            style={{
-              display: 'flex',
-              flexWrap: 'nowrap',
-              justifyContent: 'center',
-              alignItems: 'baseline',
-              transform: lineScale < 1 ? `scale(${lineScale.toFixed(3)})` : undefined,
-              transformOrigin: 'center center',
-            }}
-          >
-            {line.map((w, wi) => {
-              const local = frame - w.startFrame;
-              const hasArrived = local >= -0.5;
-
-              const sz = w.size ?? baseSize;
-              const fw = weightMap[w.weight ?? 'medium'] ?? 500;
-              const letterEm = sz >= 64 ? -0.042 : -0.030;
-              const isPill = Boolean(w.highlightPill || w.highlightSweep);
-              const marginR = wi < line.length - 1 ? (isPill ? 14 : Math.round(sz * 0.26)) : 0;
-
-              const enterEase = hasArrived
-                ? interpolate(local, [0, 5], [0, 1], {
-                    extrapolateLeft: 'clamp',
-                    extrapolateRight: 'clamp',
-                    easing: Easing.out(Easing.cubic),
-                  })
-                : 0;
-              const enterPrev = hasArrived
-                ? interpolate(local - 1, [0, 5], [0, 1], {
-                    extrapolateLeft: 'clamp',
-                    extrapolateRight: 'clamp',
-                    easing: Easing.out(Easing.cubic),
-                  })
-                : 0;
-
-              const dy = hasArrived ? interpolate(enterEase, [0, 1], [14, 0]) : 14;
-              const dyPrev = hasArrived ? interpolate(enterPrev, [0, 1], [14, 0]) : 14;
-              const blurY = hasArrived && local >= 0 && local <= 3 ? Math.min(3.0, Math.abs(dy - dyPrev) * 0.45) : 0;
-
-              const opacity = hasArrived
-                ? interpolate(local, [0, 2.5], [0, 1], {
-                    extrapolateLeft: 'clamp',
-                    extrapolateRight: 'clamp',
-                  })
-                : 0;
-              const sc = hasArrived ? interpolate(enterEase, [0, 1], [0.94, 1]) : 0.94;
-
-              // Ink dries cleanly from crisp cool-slate (#A2A2AA) to rich ink (#141416)
-              const dryRatio = hasArrived
-                ? interpolate(local, [1, 7], [0, 1], {
-                    extrapolateLeft: 'clamp',
-                    extrapolateRight: 'clamp',
-                    easing: Easing.out(Easing.quad),
-                  })
-                : 0;
-              const targetRgb = w.highlightPill
-                ? [255, 255, 255]
-                : w.muted
-                  ? [102, 102, 110]
-                  : [20, 20, 24];
-              const startRgb = w.highlightPill ? [230, 230, 236] : [162, 162, 170];
-              const r = Math.round(interpolate(dryRatio, [0, 1], [startRgb[0], targetRgb[0]]));
-              const g = Math.round(interpolate(dryRatio, [0, 1], [startRgb[1], targetRgb[1]]));
-              const b = Math.round(interpolate(dryRatio, [0, 1], [startRgb[2], targetRgb[2]]));
-
-              const drawUnderline = hasArrived && w.underline
-                ? interpolate(local, [3, 10], [0, 1], {
-                    extrapolateLeft: 'clamp',
-                    extrapolateRight: 'clamp',
-                    easing: Easing.out(Easing.quad),
-                  })
-                : 0;
-
-              const sweepProgress = hasArrived && w.highlightSweep
-                ? interpolate(local, [0, 8], [0, 1], {
-                    extrapolateLeft: 'clamp',
-                    extrapolateRight: 'clamp',
-                    easing: Easing.out(Easing.cubic),
-                  })
-                : 0;
-
-              return (
-                <span
-                  key={wi}
-                  style={{
-                    display: 'inline-flex',
-                    justifyContent: 'flex-start',
-                    alignItems: 'baseline',
-                    marginRight: marginR,
-                    whiteSpace: 'nowrap',
-                    opacity: hasArrived ? 1 : 0,
-                    pointerEvents: 'none',
-                  }}
-                >
-                <span
-                  style={{
-                    position: 'relative',
-                    display: 'inline-block',
-                    fontFamily: w.italic ? INTER_ITALIC_FONT : INTER_FONT,
-                    fontStyle: w.italic ? 'italic' : 'normal',
-                    fontWeight: fw,
-                    fontSize: sz,
-                    letterSpacing: `${letterEm}em`,
-                    lineHeight: 1.12,
-                    color: `rgb(${r}, ${g}, ${b})`,
-                    backgroundColor: w.highlightPill ? '#141416' : undefined,
-                    padding: w.highlightPill || w.highlightSweep ? '4px 14px 6px 14px' : undefined,
-                    borderRadius: w.highlightPill || w.highlightSweep ? 14 : undefined,
-                    boxShadow: w.highlightPill ? '0 8px 20px rgba(16,18,28,0.16)' : undefined,
-                    opacity,
-                    filter: blurY > 0.25 ? `blur(${blurY.toFixed(2)}px)` : undefined,
-                    transform: `translate3d(0, ${dy.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`,
-                  }}
-                >
-                  {w.text}
-                  {w.highlightSweep ? (
-                    <span
-                      style={{
-                        position: 'absolute',
-                        left: 0,
-                        right: 0,
-                        top: 0,
-                        bottom: 0,
-                        borderRadius: 14,
-                        backgroundColor: w.highlightSweepColor ?? '#141416',
-                        clipPath: `inset(0 ${(1 - sweepProgress) * 100}% 0 0 round 14px)`,
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        pointerEvents: 'none',
-                        zIndex: 3,
-                        boxShadow: '0 8px 24px rgba(16,18,28,0.20)',
-                      }}
-                    >
-                      <span
-                        style={{
-                          fontFamily: w.italic ? INTER_ITALIC_FONT : INTER_FONT,
-                          fontStyle: w.italic ? 'italic' : 'normal',
-                          fontWeight: fw,
-                          fontSize: sz,
-                          letterSpacing: `${letterEm}em`,
-                          lineHeight: 1.12,
-                          color: w.highlightSweepTextColor ?? '#FFFFFF',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {w.text}
-                      </span>
-                    </span>
-                  ) : null}
-                  {w.underline ? (
-                    <svg
-                      viewBox="0 0 200 18"
-                      preserveAspectRatio="none"
-                      style={{
-                        position: 'absolute',
-                        left: -2,
-                        right: -2,
-                        bottom: -7,
-                        width: 'calc(100% + 4px)',
-                        height: 13,
-                        overflow: 'visible',
-                      }}
-                    >
-                      <path
-                        d="M 2 12 Q 95 2 198 10"
-                        fill="none"
-                        stroke="#141416"
-                        strokeWidth={4.5}
-                        strokeLinecap="round"
-                        pathLength={1}
-                        strokeDasharray={1}
-                        strokeDashoffset={1 - drawUnderline}
-                      />
-                    </svg>
-                  ) : null}
-                </span>
-              </span>
-            );
-          })}
-        </div>
-        );
-      })}
-    </div>
-  );
+  const ready = useMeasuredFonts();
+  if (!ready) return null;
+  const geometry = layoutWords(words, {frame, maxWidth, baseSize, mode: layout, lineGap, gapEm,
+    measure: (word, size) => measureWordPx(word.text, TEXT_WEIGHTS[word.weight ?? 'medium'], Boolean(word.italic), size, wordTracking(size))});
+  let cursorY = verticalAnchor === 'center' ? -geometry.totalHeight / 2 : 0;
+  return <div style={{position: 'absolute', top, left: (1080 - maxWidth) / 2, width: maxWidth, height: geometry.totalHeight}}>
+    {geometry.rows.map((row, li) => {
+      if (li) cursorY += lineGap * row.progress;
+      const rowY = cursorY;
+      cursorY += row.height * row.progress;
+      const rowX = align === 'left' ? 0 : align === 'right' ? maxWidth - row.width : (maxWidth - row.width) / 2;
+      return <div key={li} style={{position: 'absolute', left: rowX, top: rowY,
+        display: 'flex', alignItems: 'baseline', transform: `scale(${row.scale})`, transformOrigin: 'left top',
+        height: row.height / row.scale * row.progress, overflow: row.progress < 1 ? 'hidden' : 'visible',
+        opacity: row.progress > 0 ? 1 : 0}}>
+        {row.slots.map(({word: w, size, rawWidth, width, gap}, wi) => {
+          const local = frame - w.startFrame;
+          const motion = samplePreset(w.motionPreset ?? 'word-lift', frame, w.startFrame);
+          const enter = openProgress(frame, w.startFrame);
+          const dry = openProgress(frame, w.startFrame + 1, 6);
+          const pill = Boolean(w.highlightPill || w.highlightSweep);
+          const ink = w.highlightPill ? [255,255,255] : w.muted ? [102,102,110] : [20,20,24];
+          const startInk = w.highlightPill ? [230,230,236] : [162,162,170];
+          const color = `rgb(${ink.map((v, i) => Math.round(startInk[i] + (v - startInk[i]) * dry)).join(',')})`;
+          const textStyle: React.CSSProperties = {fontFamily: w.italic ? INTER_ITALIC_FONT : INTER_FONT,
+            fontStyle: w.italic ? 'italic' : 'normal', fontWeight: TEXT_WEIGHTS[w.weight ?? 'medium'],
+            fontSize: size, letterSpacing: `${wordTracking(size)}em`, lineHeight: 1.12, whiteSpace: 'nowrap'};
+          return <span key={wi} style={{display: 'inline-flex', flex: '0 0 auto', width, marginRight: gap,
+            opacity: local < 0 ? 0 : Math.min(1, local / 2.5), pointerEvents: 'none'}}>
+            <span style={{...textStyle, position: 'relative', flexShrink: 0, boxSizing: 'border-box', width: rawWidth,
+              display: 'inline-block', color, padding: pill ? '4px 14px 6px' : undefined,
+              background: w.highlightPill ? '#141416' : undefined, borderRadius: pill ? 14 : undefined,
+              transform: `translateY(${motion.y}px) scale(${motion.scale})`, transformOrigin: 'left bottom'}}>
+              {w.text}
+              {w.highlightSweep ? <span style={{position: 'absolute', inset: 0, borderRadius: 14,
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                clipPath: `inset(0 ${(1 - openProgress(frame, w.startFrame, 8)) * 100}% 0 0 round 14px)`,
+                background: w.highlightSweepColor ?? '#141416', color: w.highlightSweepTextColor ?? '#fff'}}>{w.text}</span> : null}
+              {w.underline ? <svg viewBox="0 0 200 18" preserveAspectRatio="none" style={{position: 'absolute', left: 0, bottom: -8, width: '100%', height: 13, overflow: 'visible'}}>
+                <path d="M2 12 Q95 2 198 10" fill="none" stroke="#141416" strokeWidth={4.5} strokeLinecap="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - openProgress(frame, w.startFrame + 3, 7)} />
+              </svg> : null}
+            </span>
+          </span>;
+        })}
+      </div>;
+    })}
+  </div>;
 };
 
 /** Authentic bullet row paired with REAL fetched official SVG/PNG brand icons + velocity blur. */

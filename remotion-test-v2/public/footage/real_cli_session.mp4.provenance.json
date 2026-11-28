@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "asset_kind": "unverified",
+  "asset_type": "legacy_unverified",
+  "output": "remotion-test-v2/public/footage/real_cli_session.mp4",
+  "output_sha256": "f56f5ebd67110f5488b8c553a88503115aefb2467162ff2f4f7317d2b25b1eef",
+  "reviewed_at_utc": "2026-11-21T06:56:54.483294+00:00",
+  "evidence_scope": "Illustration/context only until original capture and workflow are reviewed",
+  "reason": "Legacy asset has no capture-time provenance. A filename, real webpage, or MP4 container does not prove live interaction.",
+  "possible_generator": ".agents/skills/insiderforce-ui-system/scripts/record_footage_clip.py (historical version used screenshot pans and terminal reconstructions; linkage to this asset not established)",
+  "source_url": null
+}

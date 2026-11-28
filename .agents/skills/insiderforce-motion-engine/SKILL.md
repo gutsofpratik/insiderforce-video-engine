@@ -1,62 +1,41 @@
 ---
 name: insiderforce-motion-engine
-description: Animate vertical Shorts frame-by-frame (30fps) with InsiderForce's measured spring physics, 8-10f Gaussian blur-vignette dissolves, hook compression, kinetic mixed-weight captions, hand-drawn SVG underlines, node-wire draws, cursor clicks, and anti-static micro-motion. Use whenever implementing Remotion components, keyframes, CSS/Spring easing, transitions, or animated explainers.
+description: Direct and implement frame-based motion for vertical AI and tech explainers in Remotion, using reference-led object choreography, editorial typography, focused proof footage, and selective transitions. Use for animated explainers and video implementation.
 ---
 
 # InsiderForce Motion Engine
 
-Reproduce the signature silky-snappy responsiveness measured across **all 87 InsiderForce Shorts** (`233,600` frames, `3,195` motion bursts, `3,301` shots).
+Build from a directed shot plan, not a repeated card template. The local archive contains 87 reference Shorts; previous frame-change telemetry measures image activity, not original object velocity, easing curves, or spring parameters. Treat the recipes here as editable implementation presets. Do not claim exact recovered physics or that all references share one style.
 
-## Empirical Motion Physics (`@ 30 fps`)
+## Motion decisions
 
-Every scene change and card entrance follows one sharp velocity curve (`avg_normalized_motion_curve_12f`):
+- Begin with the acquired real product resources. Animate the genuine logo and actual app screenshots/footage with reveal, crop, zoom, reposition, mask, connected labels and selective transitions. Keep the UI's pixels intact; build the motion around it.
+- Do not substitute an invented app, original orbit showcase, abstract test fixture, or redrawn logo for the product the user requested. A supplied or published screenshot is a valid motion asset and does not need to be rebuilt in JSX or replaced with a live demo.
 
-```text
-Frame offset:  +0     +1     +2     +3     +4     +5     +6     +7     +8     +9     +10    +11
-Motion norm:  0.608  0.689  0.738  0.737  0.716  0.671  0.638  0.624  0.571  0.502  0.478  0.463
-                              ▲ PEAK VELOCITY (67–100ms) -> exponential settle over 8–13f
-```
+- Give each shot a purpose: establish the outcome, expose the problem, reveal the mechanism, demonstrate proof, or resolve the result. Match motion to that purpose.
+- Establish attractive results early when the claim is visual. A still catalog or documentation scroll does not prove animation or product quality.
+- Choose typography as the main visual when a sentence changes the viewer's understanding. Separate large hero type from supporting narration. Do not put a small caption above the same card throughout the film.
+- Preserve an artifact between shots when it carries the idea forward. Reposition, crop, or scale it; keep context rails outside a changing content layer when useful.
+- Use defocus, hard cuts, slides, object replacement, and hold frames selectively. Some observed defocus transitions briefly expose empty canvas; judge the spoken beat, not a blanket ban on blank frames. Micro-drift does not count as new proof or a new shot.
+- Time actions against actual narration and verified word/clause timings. Word timing gives an anchor; it does not dictate every graphic entrance.
 
-- **CSS Cubic Bezier Equivalent**: `cubic-bezier(0.16, 1, 0.3, 1)` (`duration: 280ms – 430ms` / `8f – 13f`).
-- **Remotion `spring()` Presets**:
-  - **Beveled Media Card / Pill Snap**: `spring({ fps, frame, config: { damping: 18, stiffness: 205, mass: 0.78 } })`
-  - **Medallion Node / Icon Bullet Pop**: `spring({ fps, frame, config: { damping: 16, stiffness: 215, mass: 0.72 } })`
-  - **Kinetic Word Smooth Optical Reflow & Ink-Dry (`KineticWordFlow`)**: Avoid `return null` flex jumps that snap preceding words horizontally! Measure each `Inter` token width via Canvas (`measureWordPx`) and ease slot width `0 -> exactPx` over `4f` (`Easing.out(Easing.cubic)`) while smoothing multi-line vertical recentering as new lines appear. Keep active text razor sharp (`blurY: 3.5px -> 0` only during frames `0..3` of upward lift, then dry cleanly `#A2A2AA -> #141416` over `6f`). Optionally wrap trigger words in `highlightPill` (`#141416` inverted dark pill).
-  - **Velocity Directional Motion Blur (`DirectionalMotionBlur`)**: Apply inline SVG `<feGaussianBlur stdDeviation="bx by" />` coupled to actual per-frame velocity (`|y(f) - y(f-1)|`) on springs, medallions, screenshots, video bezels, and `CursorClickOverlay` sweeps — smearing cleanly along the motion axis (`0..9px`) and landing razor crisp (`0px`) at rest.
+## Implementation
 
----
+All 32 motion recipes can be reused with new resources, timings, crops and intensity. Motion does not automatically require sound. Muse uses an independent sparse `sound_events` map; the animation galleries are silent. Do not turn each preset stage or caption word into a cue.
 
-## Signature Motion Mechanics (Verified Across 87/87 Audits)
+For more advanced coordinated scenes, use the 13 [compound shot recipes](references/advanced-shots.md): camera/source choreography, lifted actual UI regions, masked reveals, detail trajectories, depth stacks, continuity docks and synchronized typography. These complement the 19 small presets below. The native [Muse producer](../muse-video-producer/SKILL.md) selects them through an authored script map and renders without rewriting JSX for each subject.
 
-1. **Hook Entry & Floating Medallion Compression (`f000 – f014`)**:
-   - Start immediately on `f000` with clean studio canvas (`StudioCanvas`) + official 3D brand medallions springing into frame with velocity-coupled `DirectionalMotionBlur`, gentle sinusoidal hover drift (`Math.sin(frame * 0.08) * 6`), and word-by-word hook reveal.
+Use the [reusable preset library](references/preset-library.md) for recurring text, annotation, object and transition effects. It contains 19 named recipes with reference ranges, configurable timing/intensity and paired sound families. Apply a selected subset to the real resources and reuse it with variation; avoid inventing a new one-off animation for every word or repeating one effect everywhere.
 
-2. **Visible `12f` Creamy Lens-Blur & Whip-Pan Transitions (`BlurVignetteScene`, `6f` cross overlap)**:
-   - **`lens-blur` mode**: Ramp blur early (`Easing.out(quad)`, `0 -> 32px` out, `28 -> 0px` in) while holding opacity (`1.0 -> 0.82` across first 4f out), `scale 1.0 -> 0.915` out / `1.065 -> 1.0` in, and vignette `0 -> 0.38` so viewers feel a creamy camera defocus across the full `400ms` whoosh.
-   - **`slide-up` whip-pan mode**: Accelerate out `-620px` / decelerate in `+580px` with velocity-coupled `DirectionalMotionBlur` (`blurY <= 16px`), alternating against `lens-blur` across tool/demo cuts.
+The maintained project implementations are `remotion-test-v2/src/Primitives.tsx`, `TextLayout.ts`, and `MotionToolkit.tsx`. Portable copies live in [examples](examples/Primitives.tsx). Run `python .agents/skills/insiderforce-motion-engine/scripts/sync_examples.py --check` before relying on those copies; after changing canonical code, run the script without `--check`. It copies all required local modules and checks byte identity, so the skill cannot quietly describe a different text engine. The legacy `InsiderForcePrimitives.tsx` is an export facade.
 
-3. **Authentic Optical Typography (`KineticWordFlow` with `Inter` + `Inter Italic`)**:
-   - **Zero boxy subtitle bars.** Load `@remotion/google-fonts/Inter` (`INTER_FONT`, `INTER_ITALIC_FONT`) so Windows/headless Chromium never renders generic system fallback fonts.
-   - Combine **multi-scale weight hierarchy** inside one flowing block (`42px Regular muted` lead-ins -> `68–74px Heavy/Italic` hero lines with `-0.030em` to `-0.042em` tracking and smooth `0.30em` flex spacing).
-   - Sync every word's `startFrame` verbatim to `word_timings.json` generated from the voiceover track!
+- `KineticWordFlow`: font-loaded Canvas measurements, measured word wrap, per-word sizes, emphasis padding, explicit breaks; choose `layout="reflow"` for growing spoken phrases or `layout="reserved"` for stable editorial placement. Use `verticalAnchor="center"` when the growing block should recenter around its anchor.
+- `DirectionalMotionBlur`: actual axis-specific SVG Gaussian blur. Use zero at rest; derive strength from the object's displacement only where blur helps convey movement.
+- `StudioCanvas`: clean by default; optional localized texture with configurable spacing, opacity, center, and drift. Branding is supplied by the user/project.
+- Toolkit: `HeroStatement`, `SharedObject`, `FocusMedia`, `ShowcaseMosaic`, `DeviceFrame`, `ComparisonReveal`, and `StateDiagram`. Read [motion recipes](references/frame-by-frame-easings.md) for APIs and selection criteria.
 
-4. **Beveled Real Footage & Screenshot Framing (`BeveledMediaFrame`)**:
-   - Frame genuine 30fps `<OffthreadVideo>` MP4 clips (`startFrom` trimmed past dead lead frames, `muted`) inside `8–11px` crisp white beveled borders with `DirectionalMotionBlur` on spring entry, gentle `+0.00028/frame` slow push-in drift, and `+18/26px` studio drop shadow.
-   - If a PNG already has a baked shadow/bezel from `capture_web_screenshot.py`, render `<Img>` cleanly directly without double-wrapping it in a second border.
+## Verification
 
-5. **Calligraphic SVG Underline (`41/87` videos)**:
-   - Draw `strokeWidth: 4.5` asymmetric quadratic SVG curve (`M 2 12 Q 95 2 198 10`) beneath hero phrases via animated `strokeDashoffset` over `7 frames` (`3f–10f` after word arrival).
+Run `node .agents/skills/insiderforce-motion-engine/scripts/check_text_layout.mjs` for geometry regressions (mixed sizes/pills, wrapping, oversized words, deterministic seeking, phrase growth). This checks layout with injected metrics; it does not replace font-loaded visual inspection.
 
-6. **Orthogonal Circuit Node-Wire Draw & Cursor Click (`CursorClickOverlay`)**:
-   - Animate clean orthogonal `<path>` elbows (`stroke="#9EA2AE"`, `strokeWidth: 2.6`) via `strokeDashoffset` in exact sync with spoken tool names, lighting destination medallions on impact.
-   - Glide the crisp white-outlined `#111216` vector cursor along a slight vertical arc (`-Math.sin(t * Math.PI) * 26`) with velocity-driven `DirectionalMotionBlur` into a `4f` scale depress + `#2563EB` expanding click ring.
-
-7. **Pure Kinetic Typography Breathers (`36.56%` mean / `47.4%` raw frame share)**:
-   - Never pack fake boxes on every shot. Alternate real footage / screenshot beats with pure open-canvas kinetic typography breathers (`Now instead of switching twenty tabs by hand`).
-
----
-
-## Reusable Code & Reference Material
-
-- Frame-by-frame burst timing tables & blur-deconvolve code: [frame-by-frame-easings.md](references/frame-by-frame-easings.md)
-- Production Remotion TSX primitives (`INTER_FONT`, `INTER_ITALIC_FONT`, `DirectionalMotionBlur`, `StudioCanvas`, `BlurVignetteScene`, `BeveledMediaFrame`, `KineticWord`, `KineticWordFlow`, `RealIconBulletRow`, `CursorClickOverlay`): [InsiderForcePrimitives.tsx](examples/InsiderForcePrimitives.tsx)
+Compare a short excerpt against matched reference shots at native size and phone size, full-speed and silent. Inspect consecutive frames for wrapping, collisions, persistent context, crop exposure, and transition readability. Render the final encoded clip; a Studio still or typecheck does not establish playback quality. Follow the user's chosen brand and CTA; studying a reference does not authorize impersonating it.

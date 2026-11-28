@@ -1,4 +1,4 @@
-"""Deep acoustic & SFX/music-ducking analyzer on InsiderForce Shorts audio tracks."""
+"""Exploratory mixed-track band/onset proxies; no stem isolation or verified cue taxonomy."""
 
 from __future__ import annotations
 
@@ -19,9 +19,15 @@ OUT_PATH = ROOT / "analysis" / "AUDIO_DEEP_PROFILE.json"
 def load_wav(p: Path) -> tuple[int, np.ndarray]:
     with wave.open(str(p), "rb") as wf:
         sr = wf.getframerate()
+        channels = wf.getnchannels()
+        if wf.getsampwidth() != 2:
+            raise ValueError("Reference analyzer expects PCM16 WAV; convert explicitly before analysis.")
         n = wf.getnframes()
         raw = wf.readframes(n)
-    return sr, np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    audio = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    if channels > 1:
+        audio = audio.reshape(-1, channels).mean(axis=1)
+    return sr, audio
 
 
 def db(x: np.ndarray | float) -> np.ndarray | float:
@@ -38,7 +44,7 @@ def analyze_one_audio(slug: str) -> dict[str, Any]:
     sos_sub = signal.butter(4, [30, 120], btype="bandpass", fs=sr, output="sos")
     sos_music_low = signal.butter(4, [120, 320], btype="bandpass", fs=sr, output="sos")
     sos_voice = signal.butter(4, [350, 3200], btype="bandpass", fs=sr, output="sos")
-    sos_air = signal.butter(4, [4500, 14000], btype="bandpass", fs=sr, output="sos")
+    sos_air = signal.butter(4, [min(4500, sr * .2), min(14000, sr * .45)], btype="bandpass", fs=sr, output="sos")
 
     y_sub = signal.sosfilt(sos_sub, y)
     y_mlow = signal.sosfilt(sos_music_low, y)
@@ -58,7 +64,7 @@ def analyze_one_audio(slug: str) -> dict[str, Any]:
     e_voice = env_db(y_voice)
     e_air = env_db(y_air)
 
-    # Voice activity vs pause segments
+    # Band-threshold activity estimate, not isolated voice activity or BGM ducking.
     voice_on = e_voice > (np.percentile(e_voice, 75) - 10.0)
     pause_on = ~voice_on & (e_full > -55.0)
 
@@ -91,6 +97,17 @@ def analyze_one_audio(slug: str) -> dict[str, Any]:
             cut_syncs.append(round((nearest - st) * 1000.0, 1))  # ms relative to cut
 
     return {
+        "schema_version": 2,
+        "measurement_scope": "mixed_soundtrack_proxy_estimates",
+        "limitations": ["Band activity does not isolate speech/music or measure true ducking.",
+                        "Detected onsets may be consonants or percussion, not effects.",
+                        "Nearest cut/onset pairing may associate unrelated events; offsets do not establish a universal pre-lap."],
+        "active_voice_band_median_dbfs_estimate": round(voice_level, 1),
+        "low_band_pause_minus_active_db_estimate": ducking_db,
+        "air_impulse_candidates_per_min": round(len(air_peaks) / (brief["video_meta"]["duration_sec"] / 60.0), 1),
+        "air_swell_candidates_per_min": round(len(whoosh_peaks) / (brief["video_meta"]["duration_sec"] / 60.0), 1),
+        "nearest_onset_to_cut_offsets_ms_estimate": cut_syncs,
+        "legacy_fields_deprecated": True,
         "slug": slug,
         "duration_sec": brief["video_meta"]["duration_sec"],
         "voice_band_median_db": round(voice_level, 1),
@@ -113,6 +130,10 @@ def main() -> None:
     # Analyze all 87 audio tracks!
     results = [analyze_one_audio(it["slug"]) for it in index]
     summary = {
+        "schema_version": 2,
+        "measurement_scope": "mixed_soundtrack_proxy_estimates",
+        "legacy_fields_deprecated": True,
+        "limitations": "Legacy ducking/voice/music/SFX labels are band/onset estimates, not recovered stems or verified cues.",
         "count": len(results),
         "median_ducking_depth_db": round(float(np.median([r["ducking_depth_db"] for r in results])), 2),
         "median_clicks_per_min": round(float(np.median([r["air_clicks_per_min"] for r in results])), 1),

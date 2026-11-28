@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "cues": [
+    {
+      "asset": "..\\audio\\pop_woody.wav",
+      "event_frame": 105,
+      "anchor": "onset",
+      "anchor_ms": 0.0,
+      "gain": 0.2
+    },
+    {
+      "asset": "..\\audio\\whoosh_air.wav",
+      "event_frame": 299,
+      "anchor": "onset",
+      "anchor_ms": 110.0,
+      "gain": 0.2
+    },
+    {
+      "asset": "..\\audio\\pop_woody.wav",
+      "event_frame": 512,
+      "anchor": "onset",
+      "anchor_ms": 0.0,
+      "gain": 0.2
+    },
+    {
+      "asset": "..\\audio\\sub_impact.wav",
+      "event_frame": 705,
+      "anchor": "onset",
+      "anchor_ms": 0.0,
+      "gain": 0.2
+    }
+  ]
+}

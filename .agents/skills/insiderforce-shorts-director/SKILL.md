@@ -1,67 +1,50 @@
 ---
 name: insiderforce-shorts-director
-description: Plan, script, hook, and pace vertical AI/tech explainer Shorts (1080x1920, ~60-95s) using InsiderForce's 87-video empirically reverse-engineered storytelling, hook taxonomy, simplified explanation structure, shot pacing, and comment-keyword funnel. Use whenever writing a script, designing a hook, breaking an explainer into visual beats, or directing a short-form AI tool / workflow video.
+description: Direct vertical AI and technology explainers by acquiring actual product logos and UI resources first, then staging clear stories and motion around them. Use when scripting, storyboarding, or directing an InsiderForce-inspired short.
 ---
 
 # InsiderForce Shorts Director
 
-Direct short-form vertical tech explainers built on empirical start-to-end telemetry across all **87 Shorts** from `@InsiderForce` (`233,600` total frames audited in `DEEP_AUDIT_87_SUMMARY.json` and `FULL_TIMELINE_STATS.json`, `3,301` shots, `3,195` bursts, `87` transcripts & audio mixes).
+Build a clear, useful short around the actual subject the user requested. For an identifiable app or product, acquire its real logo and relevant UI images before designing the motion. A custom animated sample UI, generic diagram, orbit, or test fixture does not replace the requested product. The local archive contains 87 historical Shorts; `analysis/reference_catalog.json` records the dated live inventory separately.
 
-> [!IMPORTANT]
-> **Remotion is the Editing Engine, Not the Video Topic:** Use Remotion (`@remotion/cli`, `@remotion/media`, `@remotion/google-fonts`) as the programmatic video editor to render genuine AI workflows, MCP integrations, CLI tools, or product teardowns — never hardcode Remotion itself as the video topic unless explicitly requested.
+## Choose the right reference
 
-## Core Numbers at a Glance (`87/87` Audited)
+Select two or three references matching the requested topic, visual family, and narrative format. The software/AI explainers and older business/psychology metaphor videos are different cohorts. Do not average their palettes, staging, pacing, or asset shares into quotas. Specify the source URLs and timestamp ranges you are actually using.
 
-| Metric | Channel Median / Mean | Distribution | Target Rule |
-|---|---|---|---|
-| Canvas & FPS | `1080x1920`, `30 fps` | `85/87` @ 30fps, `2` @ 60fps | Vertical 9:16, `30 fps` (or `60 fps` for dense UI scroll) |
-| Total Duration | `87.98s` median | IQR `76.66s – 99.09s` | Aim for `25s – 90s` tight paced explainers (`172–194 WPM`) |
-| Start-to-End Composition | `36.9%` Pure Kinetic Typo<br>`29.0%` Framed Real Screenshots<br>`24.6%` Official Logos & 3D Pucks<br>`9.6%` Real Recorded Footage | `87/87` use real logos/pucks<br>`76/87` use real screenshots<br>`43/87` use live video/screencasts | **Never fill every shot with fake UI boxes.** Alternate real recordings & cropped screenshots with breathing pure-typo scenes! |
-| Shot Duration | `1.90s` median (`2.33s` avg) | IQR `1.40s – 2.73s` | Transform/cut every `1.5s – 3.0s`; drive beats directly from `word_timings.json` |
-| Outro Funnel | `76/87` (`87%`) follower reminder<br>`75/87` InsiderForce crest lockup | `37/87` feature 3D Playbook/guide | `"Comment <KEYWORD>"` + `"Make sure you follow InsiderForce"` in final 4–6s |
+Use [formats and editorial decisions](references/hooks-and-scripts.md) to choose a listicle, workflow transformation, comparison, launch explanation, or visual showcase. Use [evidence status](references/channel-telemetry-87.md) when consulting historical numbers. For a concrete annotated example, read [reference-062-ledger.json](references/reference-062-ledger.json).
 
----
+For complete narrative arcs and script-to-resource mapping, read [script mapping](references/script-mapping.md). It distinguishes analysis of 87 full caption streams from six manually interpreted software arcs and maps each clause's meaning to actual resources, continuity, motion and sound. For native OpenMuse production, use the [Muse producer](../muse-video-producer/SKILL.md).
 
-## 5-Act Script & Beat-Sheet Blueprint
+## Acquire the subject before designing shots
 
-Every high-performing InsiderForce Short compresses real technical workflows into **5 tight acts**:
+Search the internet and the actual app resources first: official brand/download pages for the logo; official product/help pages, press kits, or the actual app for relevant screenshots. Existing web screenshots are sufficient for showing what the app looks like. For example, a Claude Desktop video should begin with the real Claude logo and an actual Claude Desktop screenshot, not a newly invented chat panel.
 
-### Act 1: Pattern-Interrupt Hook (`0.0s – 3.5s`)
-Open on `f000` with **zero greeting or filler** — pair a sharp hook claim with **official floating 3D brand medallions** (`fetch_brand_icon.py`) or a framed real clip. Choose from the 5 proven formulas in [hooks-and-scripts.md](references/hooks-and-scripts.md):
-1. **Paid-Competitor Price Contrast**: `"Cursor has a price tag. Codex has a price tag..."` *(973k views)*
-2. **Authority / Viral Social Proof Drop**: `"This Anthropic Hackathon winner just released his entire Claude Code setup for free."` *(2.2M views)*
-3. **David-vs-Goliath Free/Local Paradox**: `"The open-source model that just beat Claude runs locally on a 4GB laptop for free."` *(885k views)*
-4. **Numbered Overnight Outcome**: `"Three Claude Code skills that make you look like a designer overnight."` *(848k views)*
-5. **Universal Pain + Concrete Workflow Replace**: `"Most developers still copy and paste code into Claude Code. Now instead of switching twenty tabs by hand..."` *(745k views style)*
+Make a small source-asset list before the shot list: source page URL, direct asset URL if different, local path/hash, dimensions, depicted app/state/version when known, and the crop/detail each shot will use. Inspect the acquired images at phone scale. Prefer a tight readable crop, official vector or transparent logo, and meaningful app state over a tiny full desktop capture. If the best resource is already a screenshot, animate that screenshot; recording a live session is optional unless the shot needs an actual changing interaction.
 
-### Act 2: Pure Kinetic Typography Breather (`1.5s – 2.5s`)
-Across all 87 videos (`47.4%` raw pixel-level / `36.86%` scene-level share), InsiderForce deliberately strips away UI boxes for quick transitional phrases (`"Now instead of switching twenty tabs by hand"`), letting multi-scale `Inter` regular/heavy/italic typography breathe cleanly on `#F2F2F2`.
+Stage motion around these resources: reveal or crop the real app, move its screenshot into a device, track to a relevant detail, connect genuine brand assets, and add typography or an explanatory diagram. Original graphics support the real subject. Do not redraw a substitute logo or invent replacement app UI unless the user explicitly asks for a conceptual/redesigned interface. If a needed asset is unavailable, try another source/capture and identify the remaining gap instead of silently replacing the product with a generic animation.
 
-### Act 3: Official Workflow Hub + Real Cropped Screenshot (`3.0s – 5.0s`)
-Drop real tool medallions (`puck_claude.png`, `puck_github.png`, `puck_supabase.png`, `puck_vercel.png`) wired by clean orthogonal lines alongside a **tightly cropped real GitHub/app screenshot** (`capture_web_screenshot.py --crop`) proving the tool is real.
+## Direct the explanation before the animation
 
-### Act 4: Real Recorded Terminal / Web Video Proof + Icon Stack (`6.0s – 12.0s+`)
-Never fake a terminal or doc viewer in React when you can record the real thing:
-- **Real CLI Session (`record_footage_clip.py terminal-run`)**: Actual command output streaming inside macOS terminal chrome framed in `BeveledMediaFrame` (`<OffthreadVideo>`).
-- **Real Live Website Scroll (`record_footage_clip.py web-scroll`)**: Eased live browser scroll + pointer click (`CursorClickOverlay`) on genuine docs/dashboards.
-- **Official Icon Stack (`RealIconBulletRow`)**: Crisp official mini logo tiles (`icon_github.png`, `icon_supabase.png`, `icon_vercel.png`) summarizing `"Zero glue code / Zero manual setup"`.
+1. Define the viewer, one concrete promise, and the first useful payoff. Give the result, example, or surprising contrast early enough to justify continued attention. A short hook followed by a long product introduction still delays value.
+2. Use the acquired logo/UI to show and illustrate the product. A screenshot is enough for a visual introduction or an explanation of visible controls; do not impose a live-demo requirement on those shots. Separately verify quantitative or performance claims from current primary sources or an actual workflow, and distinguish an illustrative walkthrough from a recorded result.
+3. Write spoken clauses around distinct ideas. Remove generic setup that repeats the hook. In a listicle, get to the first item promptly; explain technical terms when they become necessary. Choose the length and delivery from the material and voice performance, not a mandatory WPM range.
+4. Build a beat sheet from the acquired resources: spoken clause, actual source asset/crop, intended understanding, supporting graphic, state change, focal point, layout, duration, and transition purpose. A logo entrance is not automatically a new explanatory beat. Keep enough reading time for the important detail.
+5. Review a static storyboard at phone scale before building full motion. Mix useful typographic, object, comparison, document, diagram, and demo beats according to the content. Avoid repeating the same title-plus-card arrangement for every idea.
 
-### Act 5: 3D Playbook CTA & Follower Lockup (`Final 5.0s – 7.0s`)
-1. Float a genuine **3D perspective Playbook Ebook** (`real_mcp_book.png`) with keyword trigger `"Comment \"MCP\" and I'll send you the exact setup guide."`
-2. Resolve onto the clean **InsiderForce badge + `"Make sure you follow InsiderForce"`** lockup, holding cleanly through fade-out for seamless replay (`74/87` videos).
+Select reusable motion/sound recipes for the beat sheet: text arrival, stressed phrase, resource move, pointer contact, drawn annotation and transition. The motion skill's preset catalog and audio skill's variant palette share event identities. Use more detailed sound when it helps the edit feel connected, while keeping narration intelligible and allowing quiet holds.
 
----
+## Bind the production
 
-## Voiceover-First Production Workflow
+Use `production/production.schema.json`, `production/manifests/`, and `scripts/validate_production.py` from the repository root. Draft validation exposes warnings; delivery validation blocks incomplete evidence/review requirements. Keep approved script, final audio, word timing source, beat ranges, asset provenance, visual events, audio cues, and render revision together. Final voice timing informs the edit; it does not replace editorial timing. Correct alignment against actual audio before locking captions or cuts.
 
-1. **Finalize spoken script** (`~170–190 WPM`, zero filler).
-2. **Run `generate_voiceover.py`** (`insiderforce-audio-design`) first so `word_timings.json` dictates every cut, wire draw, and `KineticWord` `startFrame`.
-3. **Acquire REAL assets (`insiderforce-ui-system`)**: `fetch_brand_icon.py` for logos/pucks, `capture_web_screenshot.py` for tight screenshots + 3D Playbook cutout, `record_footage_clip.py` for live `<OffthreadVideo>` MP4 clips.
-4. **Animate & Mix (`insiderforce-motion-engine` + `insiderforce-audio-design`)**: Render in Remotion (`StudioCanvas`, `BlurVignetteScene`, `BeveledMediaFrame`, `KineticWordFlow`) with V2 stereo SFX pre-lapped `-2f`.
+Use `real_product_assets` for product videos, with source URLs on real logos, screenshots, and captures. Mark shots showing product UI/logo accordingly in the manifest. Preserve actual screenshots as the visual foundation; a diagram explains a mechanism alongside them. Label screenshot animation and terminal reconstruction truthfully. An `original_visual_study` is appropriate when the requested subject is original motion/design itself; do not silently substitute that study for a product video. Use the UI, motion, and audio companion skills after acquisition and storyboarding.
 
-## Companion Reference Files
-- Hook formulas, verbatim top-20 scripts, and rhetorical frequencies: [hooks-and-scripts.md](references/hooks-and-scripts.md)
-- Complete 87-video quantitative distributions: [channel-telemetry-87.md](references/channel-telemetry-87.md)
-- Real UI captures, logos & footage recording: use `insiderforce-ui-system`
-- Frame-by-frame blur-deconvolve curves & Remotion code: use `insiderforce-motion-engine`
-- Voiceover timing, V2 stereo SFX & 4-band music mix: use `insiderforce-audio-design`
+Render a representative 10-15 second pilot first. Compare it with selected reference passages at matching narrative moments, both as timed frames and uninterrupted playback. Correct hierarchy, staging, timing, and asset quality before scaling the composition.
+
+## Finish with review
+
+Review the complete render once for story and usefulness, once muted for visual clarity, and once for voice/music/SFX balance. Inspect phone-scale readability and platform overlays. Check the opening, each proof/result, transitions, caption alignment, and final frame. Fix material issues and repeat only affected checks.
+
+Use the user's own branding. A comment keyword, book, follow gate, hub diagram, cursor click, or terminal is conditional on the actual content and available deliverable. Never promise a guide that has not been created or imply an automated delivery flow that does not exist. A clean ending may be a completed result, a concise takeaway, a genuine loop, or an appropriate CTA.
+
+Read [production review](references/production-review.md) for concrete acceptance questions. A successful render or valid JSON is a technical check; it does not establish creative quality or reference fidelity.

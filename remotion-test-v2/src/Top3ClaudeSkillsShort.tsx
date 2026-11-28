@@ -1,3 +1,5 @@
+import {legacyMusicEnvelope} from './LegacyAudio';
+import legacySchedule from '../public/audio/skills_word_timings.json';
 import React from 'react';
 import {
   AbsoluteFill,
@@ -987,13 +989,8 @@ export const Top3ClaudeSkillsShort: React.FC<Partial<Top3ClaudeSkillsProps>> = (
   };
   const frame = useCurrentFrame();
 
-  // Dynamic voice-aware ducking on the real @InsiderForce YouTube background music (synced to ElevenLabs voiceover)
-  const musicVol = interpolate(
-    frame,
-    [0, 10, 152, 162, 360, 370, 444, 454, 906, 916, 1283, 1293, 1660, 1670, 1865, 1875, 2068, 2088, 2100],
-    [0.50, 0.40, 0.40, 0.52, 0.40, 0.52, 0.40, 0.52, 0.40, 0.52, 0.40, 0.52, 0.40, 0.52, 0.40, 0.54, 0.56, 0.18, 0.0],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }
-  );
+  // Smooth phrase automation from legacy estimates; not acoustic voice activity detection.
+  const musicVol = legacyMusicEnvelope(legacySchedule, 2100, .40, .52)(frame);
 
   // Authentic ~125-140 events/min pre-lapped (-2f) stereo SFX timeline (pre-mixed into audio/skills_sfx_stem.wav)
 
@@ -1006,7 +1003,7 @@ export const Top3ClaudeSkillsShort: React.FC<Partial<Top3ClaudeSkillsProps>> = (
       {/* Mastered ElevenLabs Narration (cut & broadcast-EQ'd to InsiderForce pacing) */}
       <Audio src={staticFile('audio/skills_voiceover.wav')} volume={0.94} />
 
-      {/* Original @InsiderForce Background Music (cut cleanly from YouTube source) */}
+      {/* Legacy reference music for study; new productions use original/provenanced music */}
       <Audio src={staticFile('audio/channel_music_bed.wav')} volume={musicVol} />
 
       {/* Pre-mixed 58-cue Pre-Lapped (-2f) Stereo SFX Stem (eliminates 58 dynamic mid-playback Audio mounts) */}

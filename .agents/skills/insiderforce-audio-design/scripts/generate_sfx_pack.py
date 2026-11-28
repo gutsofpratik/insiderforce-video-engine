@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-V2 Stereo Procedural Studio SFX & Balanced 93 BPM Modern Ambient Tech Bed Generator.
-Calibrated directly to 87-video InsiderForce audio forensics:
-  - Voice peak target: -12.6 dB (overall -15.4 dB RMS)
-  - Music bed pause floor: -25.0 dB (~11.6 dB below voice peak)
-  - Even 4-band music energy: sub(20-90Hz), warm(90-280Hz), pad(280-1.2kHz), hi(2k-10kHz)
-  - Crisp non-ringing organic dual-transient clicks & Haas stereo airy whooshes
+Original procedural stereo effects and an optional ambient electronic music bed.
+These waveforms, timbres, tempo and progression are authored approximations;
+they are not recovered channel stems or verified instrument settings.
 """
 
 import argparse
+import hashlib
+import json
+import math
 from pathlib import Path
 import wave
 
@@ -53,7 +53,7 @@ def poly_blep_saw(freq: float, t: np.ndarray, phase_offset: float = 0.0) -> np.n
 
 
 def make_whoosh_stereo(duration_s: float, heavy: bool = False, seed: int = 7) -> tuple[np.ndarray, np.ndarray]:
-    """Dynamic swept bandpass air whoosh + chest bloom peaking ~38% in for -2f cut pre-lap."""
+    """Designed swept air/noise bloom; align its measured peak to the chosen visual event."""
     rng_l = np.random.default_rng(seed)
     rng_r = np.random.default_rng(seed + 101)
     n = int(SR * duration_s)
@@ -163,16 +163,16 @@ def make_chime_warm() -> tuple[np.ndarray, np.ndarray]:
     return left * att, right * att
 
 
-def make_music_bed_modern(seconds: float = 31.0) -> tuple[np.ndarray, np.ndarray]:
+def make_music_bed_modern(seconds: float = 31.0, bpm: float = 93.0) -> tuple[np.ndarray, np.ndarray]:
     """
-    Full-spectrum 93 BPM modern electronic-ambient instrumental matched to InsiderForce's
-    real 5-band profile (flat within +/-3 dB across 20Hz..10kHz):
+    Designed electronic-ambient instrumental; optional palette, not a channel measurement:
       - Warm Juno filtered-sawtooth pad spanning 280Hz..2.8kHz
       - Sparkling dotted-8th Rhodes/bell arpeggio spanning 600Hz..4.8kHz
       - Tight muted sub-kick + subtle lo-fi rim snap on beats 2 & 4
       - Crisp brushed 16th shaker/hi-hat top layer giving air & motion at 3kHz..10kHz
     """
-    bpm = 93.0
+    if not math.isfinite(seconds) or not math.isfinite(bpm) or seconds <= 0 or bpm <= 0:
+        raise ValueError("Music duration and BPM must be finite and positive")
     beat_s = 60.0 / bpm
     n = int(SR * seconds)
     rng = np.random.default_rng(2026)
@@ -303,10 +303,13 @@ def make_music_bed_modern(seconds: float = 31.0) -> tuple[np.ndarray, np.ndarray
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Generate v2 stereo studio SFX pack + 93 BPM ambient music bed.")
+    parser = argparse.ArgumentParser(description="Generate original procedural stereo effects and optional ambient music.")
     parser.add_argument("--out-dir", default="public/audio", help="Output folder for WAV files")
     parser.add_argument("--bed-seconds", type=float, default=31.0, help="Duration of ambient loop WAV")
+    parser.add_argument("--bpm", type=float, default=93, help="Creative tempo choice, not a recovered channel setting")
     args = parser.parse_args()
+    if not math.isfinite(args.bed_seconds) or not math.isfinite(args.bpm) or args.bed_seconds <= 0 or args.bpm <= 0:
+        parser.error("Music duration and BPM must be finite and positive")
 
     out = Path(args.out_dir)
     write_stereo_wav(out / "whoosh_air.wav", *make_whoosh_stereo(0.32, heavy=False, seed=7), peak_db=-1.2)
@@ -316,7 +319,24 @@ def main() -> int:
     write_stereo_wav(out / "pop_woody.wav", *make_pop_woody(), peak_db=-1.5)
     write_stereo_wav(out / "sub_impact.wav", *make_sub_impact(), peak_db=-0.8)
     write_stereo_wav(out / "chime_warm.wav", *make_chime_warm(), peak_db=-2.0)
-    write_stereo_wav(out / "music_bed_modern.wav", *make_music_bed_modern(args.bed_seconds), peak_db=-3.0)
+    write_stereo_wav(out / "music_bed_modern.wav", *make_music_bed_modern(args.bed_seconds, args.bpm), peak_db=-3.0)
+
+    assets = []
+    for name in ("whoosh_air", "whoosh_wipe", "click_tactile", "text_tick", "pop_woody", "sub_impact", "chime_warm", "music_bed_modern"):
+        path = out / f"{name}.wav"
+        with wave.open(str(path), "rb") as stream:
+            audio = np.frombuffer(stream.readframes(stream.getnframes()), dtype=np.int16).astype(float) / 32768
+            audio = audio.reshape(-1, 2)
+        hop = round(SR * .01)
+        windows = len(audio) // hop
+        envelope = np.mean(audio[:windows * hop].reshape(windows, hop, 2) ** 2, axis=(1, 2))
+        assets.append({"path": path.name, "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                       "origin": "procedural_synthesis", "third_party_samples": False,
+                       "duration_sec": len(audio) / SR, "sample_rate": SR,
+                       "peak_anchor_ms": round(float(np.argmax(envelope) * hop * 1000 / SR), 2) if windows else 0})
+    (out / "audio-assets.json").write_text(json.dumps({"schema_version": 1, "bpm": args.bpm,
+        "generator": str(Path(__file__).name), "parameters_are_creative_choices": True,
+        "assets": assets}, indent=2), encoding="utf-8")
 
     print(f"Generated 8 v2 stereo WAV assets in {out.resolve()}")
     return 0

@@ -1,0 +1,18 @@
+{
+  "first_item_frame": 7,
+  "item_step_frames": 6,
+  "presets": [
+    { "id": "prompt-stack", "roles": ["mechanism", "walkthrough"], "min_items": 2, "max_items": 4, "entrance_sound": "foley", "finish_sound": "contact", "purpose": "Stack the components of a prompt or brief as separate layers." },
+    { "id": "reframe-cut", "roles": ["contrast", "reveal"], "min_items": 2, "max_items": 2, "entrance_sound": "wipe", "finish_sound": "contact", "purpose": "Strike a vague instruction and expose its concrete replacement." },
+    { "id": "workflow-rail", "roles": ["walkthrough", "mechanism"], "min_items": 2, "max_items": 4, "entrance_sound": "trace", "finish_sound": "digital", "purpose": "Connect a sequence of steps with a growing track and numbered stations." },
+    { "id": "comparison-fold", "roles": ["comparison", "contrast"], "min_items": 2, "max_items": 2, "entrance_sound": "foley", "finish_sound": "contact", "purpose": "Open two related options like facing panels for a fair comparison." },
+    { "id": "checklist-stamp", "roles": ["walkthrough", "payoff"], "min_items": 2, "max_items": 4, "entrance_sound": "pop", "finish_sound": "contact", "purpose": "Stamp completed criteria in a paced checklist." },
+    { "id": "input-output", "roles": ["mechanism", "proof"], "min_items": 2, "max_items": 2, "entrance_sound": "digital", "finish_sound": "data", "purpose": "Link a supplied input to an explanation of the resulting output." },
+    { "id": "signal-steps", "roles": ["listicle", "showcase"], "min_items": 2, "max_items": 4, "entrance_sound": "data", "finish_sound": "digital", "purpose": "Build a progression from independent steps or capabilities." },
+    { "id": "definition-lockup", "roles": ["hook", "mechanism"], "min_items": 2, "max_items": 2, "entrance_sound": "pop", "finish_sound": "trace", "purpose": "Pair a term with its short plain-language meaning." },
+    { "id": "decision-fork", "roles": ["mechanism", "walkthrough"], "min_items": 3, "max_items": 3, "entrance_sound": "contact", "finish_sound": "digital", "purpose": "Split a decision into two possible outcomes. Put the question first." },
+    { "id": "concept-orbit", "roles": ["mechanism", "showcase"], "min_items": 3, "max_items": 3, "entrance_sound": "pop", "finish_sound": "trace", "purpose": "Map a central concept to two connected ideas. Put the central concept first." },
+    { "id": "rule-spotlight", "roles": ["hook", "payoff"], "min_items": 2, "max_items": 2, "entrance_sound": "wipe", "finish_sound": "contact", "purpose": "Spotlight a concise rule and reveal the condition that makes it useful." },
+    { "id": "tradeoff-balance", "roles": ["comparison", "contrast"], "min_items": 2, "max_items": 2, "entrance_sound": "foley", "finish_sound": "contact", "purpose": "Show two competing priorities on a beam that settles level." }
+  ]
+}

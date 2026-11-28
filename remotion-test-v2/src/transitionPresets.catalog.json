@@ -1,0 +1,28 @@
+{
+  "variants": [
+    {"id": "left", "x": -1, "y": 0},
+    {"id": "right", "x": 1, "y": 0},
+    {"id": "up", "x": 0, "y": -1},
+    {"id": "down", "x": 0, "y": 1},
+    {"id": "northwest", "x": -1, "y": -1},
+    {"id": "northeast", "x": 1, "y": -1},
+    {"id": "southwest", "x": -1, "y": 1},
+    {"id": "southeast", "x": 1, "y": 1}
+  ],
+  "styles": [
+    {"id": "track-push", "frames": 13, "cue": 0.43, "sound_family": "movement", "gain": 0.27, "purpose": "Slide both shots on one track between steps in a sequence.", "sound_ids": ["whoosh-fast-medium", "whoosh-fast-soft", "swish-soft"]},
+    {"id": "edge-sweep", "frames": 12, "cue": 0.47, "sound_family": "wipe", "gain": 0.3, "purpose": "Sweep an accent edge across the frame when switching subjects.", "sound_ids": ["swipe-fast-soft", "swipe-fast-firm", "swipe-medium-soft"]},
+    {"id": "paper-peel", "frames": 14, "cue": 0.57, "sound_family": "foley", "gain": 0.3, "purpose": "Fold the outgoing plane away for a new document or prompt.", "sound_ids": ["foley-paper-slide", "props-page-turn", "foley-card-slide"]},
+    {"id": "lens-aperture", "frames": 16, "cue": 0.57, "sound_family": "reverse", "gain": 0.3, "purpose": "Expand a round window from the source detail to introduce proof.", "sound_ids": ["reverse-whoosh-short-soft", "reverse-whoosh-short-strong"]},
+    {"id": "focus-window", "frames": 15, "cue": 0.6, "sound_family": "contact", "gain": 0.28, "purpose": "Open a rectangular viewfinder when moving from context to an example.", "sound_ids": ["click-button-soft", "click-latch-soft", "click-snap-soft"]},
+    {"id": "split-shutter", "frames": 13, "cue": 0.53, "sound_family": "foley", "gain": 0.32, "purpose": "Open opposing shutters off-center to expose a result.", "sound_ids": ["mechanical-shutter-light", "mechanical-slider-light", "foley-card-slide"]},
+    {"id": "staggered-rails", "frames": 15, "cue": 0.52, "sound_family": "wipe", "gain": 0.28, "purpose": "Advance offset strips across both shots for a chapter or step change.", "sound_ids": ["swipe-fast-soft", "swipe-medium-soft", "swipe-fast-firm"]},
+    {"id": "tile-cascade", "frames": 17, "cue": 0.6, "sound_family": "data", "gain": 0.3, "purpose": "Replace a grid in waves for a collection, comparison or data reveal.", "sound_ids": ["data-progress-short", "data-chart-reveal", "data-tick"]},
+    {"id": "hinge-turn", "frames": 16, "cue": 0.55, "sound_family": "foley", "gain": 0.3, "purpose": "Rotate the new shot into view on a hinge between related states.", "sound_ids": ["foley-card-slide", "mechanical-slider-light", "foley-paper-touch"]},
+    {"id": "focus-pull", "frames": 13, "cue": 0.62, "sound_family": "movement", "gain": 0.24, "purpose": "Pull focus toward the next composition while changing context.", "sound_ids": ["whoosh-medium-soft", "whoosh-slow-soft", "swish-soft"]},
+    {"id": "ribbon-pass", "frames": 14, "cue": 0.5, "sound_family": "wipe", "gain": 0.28, "purpose": "Carry a colored ribbon across the frame to mark an editorial turning point.", "sound_ids": ["swipe-medium-soft", "swipe-medium-firm", "swipe-fast-soft"]},
+    {"id": "orbit-match", "frames": 17, "cue": 0.58, "sound_family": "digital", "gain": 0.27, "purpose": "Carry the eye around a rotating window when moving between related ideas.", "sound_ids": ["digital-power-up", "digital-blip-subtle", "digital-process-subtle"]},
+    {"id": "scan-gate", "frames": 15, "cue": 0.56, "sound_family": "digital", "gain": 0.29, "purpose": "Sweep a calibrated scan line from overview to verified detail.", "sound_ids": ["digital-scan-subtle", "digital-process-subtle"]},
+    {"id": "signal-bridge", "frames": 14, "cue": 0.5, "sound_family": "pop", "gain": 0.29, "purpose": "Hand off on an expanding graphic pulse at a verdict or reveal.", "sound_ids": ["pop-small-in", "pop-medium-in", "appear-materialise"]}
+  ]
+}

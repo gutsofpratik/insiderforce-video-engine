@@ -22,7 +22,7 @@ The [OpenMuse adapter patch](integrations/openmuse/video-studio.patch) is based 
 
 Write the script and resource map as JSON following [the executable plan contract](.agents/skills/muse-video-producer/references/plan-contract.md). The compiler binds contiguous script word ranges, semantic emphasis and motion anchors to actual final narration. Acquired asset hashes, source bounds, actual audio hashes and renderer dependencies are validated. Each job takes its script and assets from the user’s topic. Text-led topics can use `editorial-type` without visual assets. Script guidance is supported by [87 complete caption streams and six manually interpreted software arcs](analysis/SCRIPT_STRUCTURE_REPORT.json), with [whole-arc editorial decisions](.agents/skills/insiderforce-shorts-director/references/script-mapping.md).
 
-The library has **38 motion recipes**: 19 basic animations and 19 compound shots, including apertures, perspective folds, match wipes, scans, mosaics and impact reveals. Muse scores meaningful visual events using 37 bundled studio effects.
+The library has **50 shot and animation presets** and **112 between-shot transitions**. The transitions combine 14 motion designs with eight directions or reveal origins. Muse discovers these presets and **117 bundled studio sound effects** through `read_video_studio`.
 
 Provide your own plan for a full Muse render. The command below expects the plan you authored for your topic. Use `--prepare-only` to generate props, cues and audio before rendering.
 
@@ -42,9 +42,9 @@ Remotion Studio shows an empty Muse composition until a job supplies its timelin
 
 For a named product, acquire its actual logo, app screenshots or published footage before designing shots. For other topics, choose relevant sourced images, documents or footage, or use a text-led beat where words carry the idea. Give each visual a reason to appear in the current script.
 
-## Reusable motion and optional sound
+## Reusable motion and sound
 
-Reuse the **38 animation recipes** with your topic assets, crops and timing. The Studio galleries demonstrate the presets with abstract artwork.
+Reuse 19 basic animations, 19 compound source shots and 12 text-led graphics. Choose a transition at a change of claim, step or evidence. See the [plan contract](.agents/skills/muse-video-producer/references/plan-contract.md) for exact fields. In Remotion Studio, open `MuseLibraryReel` to see the new designs together, `TransitionAudition` to preview a specific direction, or `StudioSoundAudition` to play an individual WAV.
 
 Muse uses motion sound effects by default. Pass `music_path` for your background track and use the [sound library contract](.agents/skills/insiderforce-audio-design/references/preset-sound-palette.md) for extra cues and optional imported effects.
 

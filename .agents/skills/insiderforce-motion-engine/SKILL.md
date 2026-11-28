@@ -21,9 +21,11 @@ Build from a directed shot plan, not a repeated card template. The local archive
 
 ## Implementation
 
-All 38 motion recipes can be reused with new resources, timings, crops and intensity. The Muse motion profile scores visible changes with varied movement, contact and emphasis cues. Use `sound_events` for additional editorial direction.
+Reuse 50 shot and animation presets with new resources, timings, crops and intensity. Choose among 112 shot transitions across 14 styles and eight directions or reveal origins. The Muse motion profile scores visible changes with authored sync points. Use `sound_events` for additional editorial direction.
 
 For more advanced coordinated scenes, use the 19 [compound shot recipes](references/advanced-shots.md): camera/source choreography, lifted actual UI regions, masked reveals, detail trajectories, depth stacks, continuity docks and synchronized typography. These complement the 19 small presets below. The native [Muse producer](../muse-video-producer/SKILL.md) selects them through an authored script map and renders without rewriting JSX for each subject.
+
+The 12 editorial graphics and 14 transition designs are implemented in `EditorialMotion.tsx` and `ShotTransitions.tsx`. Use `ShotHandoff` at the beginning of the incoming sequence with that shot's local frame clock, its visuals and the previous shot's last visual frame. Place continuous UI, branding, or live narration captions above the handoff. See the [plan contract](../muse-video-producer/references/plan-contract.md) for format and duration limits.
 
 Use the [reusable preset library](references/preset-library.md) for recurring text, annotation, object and transition effects. It contains 19 named recipes with reference ranges, configurable timing/intensity and paired sound families. Apply a selected subset to the real resources and reuse it with variation; avoid inventing a new one-off animation for every word or repeating one effect everywhere.
 

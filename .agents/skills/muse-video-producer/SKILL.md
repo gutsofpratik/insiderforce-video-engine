@@ -19,7 +19,9 @@ Build the plan from the user’s requested topic, source material or script. Ask
 
 ## Stage the resources
 
-The motion library has 19 small presets and 19 [compound shots](../insiderforce-motion-engine/references/advanced-shots.md). Compound shots coordinate perspective, masks, source crops, typography, detail movement and settling. They are authored extensions of studied reference grammar, not recovered project files. Pick recipes by what the sentence needs. Use an attractive whole resource to establish context, enlarge the relevant detail, then give the viewer a readable hold. Several crops of the same real screenshot are valid resources. Keep cropped UI labels honest.
+The motion library has 19 small presets, 19 [compound source shots](../insiderforce-motion-engine/references/advanced-shots.md), and 12 editorial graphics. Use a whole resource to establish context, enlarge the relevant detail, then give the viewer a readable hold. Use `prompt-stack` to build instructions, `workflow-rail` to connect steps, or `comparison-fold` to distinguish options when the script supports those ideas. Several crops of the same real screenshot are valid resources. Keep cropped UI labels honest.
+
+Use the 112 between-shot variants when the viewer needs to register a new step, claim, or piece of evidence. A track push suits a sequence, an aperture or scan gate suits an evidence reveal, and a split shutter suits a comparison. Use a cut for nearby details and short beats. The studio guide lists 14 styles, eight directions and their sound pairings. Set the transition on the incoming beat. Captions stay tied to narration during the handoff.
 
 The renderer and catalog are in `remotion-test-v2/src/`. The compiler `scripts/muse_pipeline.py` checks actual asset/audio hashes, contiguous script ranges, source bounds, caption emphasis, semantic anchors and recipe requirements. It resolves timing from final provider/acoustic word boundaries, never from character counts. Focus trajectories must stay on the same image. Inspect small screens rather than assuming any perspective tilt improves a shot.
 

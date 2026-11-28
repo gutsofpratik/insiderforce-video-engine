@@ -16,7 +16,8 @@
       "sample_rate": 48000,
       "lufs": -20.5,
       "true_peak_dbtp": -8.1,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-fast-medium.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-fast-medium.wav",
+      "description": "A quick, clean swish of air with a defined middle."
     },
     {
       "id": "whoosh-fast-soft",
@@ -29,7 +30,8 @@
       "sample_rate": 48000,
       "lufs": -24,
       "true_peak_dbtp": -13.5,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-fast-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-fast-soft.wav",
+      "description": "A quick, gentle puff of air with a soft edge and no weight."
     },
     {
       "id": "whoosh-medium-medium",
@@ -42,7 +44,8 @@
       "sample_rate": 48000,
       "lufs": -20.5,
       "true_peak_dbtp": -10.5,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-medium.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-medium.wav",
+      "description": "A balanced swish of air: a clear rise, a defined peak and a smooth fade."
     },
     {
       "id": "whoosh-medium-soft",
@@ -55,7 +58,8 @@
       "sample_rate": 48000,
       "lufs": -24,
       "true_peak_dbtp": -15.2,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-medium-soft.wav",
+      "description": "A smooth, gentle sweep of air that rises and fades without an edge."
     },
     {
       "id": "swish-medium",
@@ -68,7 +72,8 @@
       "sample_rate": 48000,
       "lufs": -21,
       "true_peak_dbtp": -10.1,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-medium.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-medium.wav",
+      "description": "A quick, clean swish through the air, with a little whistle."
     },
     {
       "id": "zip-in-soft",
@@ -81,7 +86,8 @@
       "sample_rate": 48000,
       "lufs": -24,
       "true_peak_dbtp": -14,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/zip-in-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/zip-in-soft.wav",
+      "description": "Something small zipping gently into place."
     },
     {
       "id": "swipe-fast-firm",
@@ -94,7 +100,8 @@
       "sample_rate": 48000,
       "lufs": -24.5,
       "true_peak_dbtp": -12.5,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-fast-firm.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-fast-firm.wav",
+      "description": "A quick, definite swipe: a fingertip pressed and flicked across glass."
     },
     {
       "id": "swipe-fast-soft",
@@ -107,7 +114,8 @@
       "sample_rate": 48000,
       "lufs": -27,
       "true_peak_dbtp": -17.8,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-fast-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-fast-soft.wav",
+      "description": "A light, quick flick of a fingertip across a screen."
     },
     {
       "id": "swipe-medium-firm",
@@ -120,7 +128,8 @@
       "sample_rate": 48000,
       "lufs": -24.5,
       "true_peak_dbtp": -12.2,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-medium-firm.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-medium-firm.wav",
+      "description": "A clear swipe across glass, with a crisp touch."
     },
     {
       "id": "swipe-medium-soft",
@@ -133,7 +142,8 @@
       "sample_rate": 48000,
       "lufs": -27,
       "true_peak_dbtp": -18.9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-medium-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-medium-soft.wav",
+      "description": "A soft fingertip swipe across a screen."
     },
     {
       "id": "reverse-whoosh-short-soft",
@@ -146,7 +156,8 @@
       "sample_rate": 48000,
       "lufs": -24,
       "true_peak_dbtp": -14,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-short-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-short-soft.wav",
+      "description": "A short soft reverse whoosh: air drawn in, building to a sudden stop."
     },
     {
       "id": "reverse-whoosh-medium-soft",
@@ -159,7 +170,8 @@
       "sample_rate": 48000,
       "lufs": -24,
       "true_peak_dbtp": -15.9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-medium-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-medium-soft.wav",
+      "description": "A soft reverse whoosh: air drawn in, building to a sudden stop."
     },
     {
       "id": "reverse-whoosh-short-strong",
@@ -172,7 +184,8 @@
       "sample_rate": 48000,
       "lufs": -20,
       "true_peak_dbtp": -10.8,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-short-strong.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-short-strong.wav",
+      "description": "A short strong, bright reverse whoosh: air drawn in, building to a sudden stop."
     },
     {
       "id": "click-button-medium",
@@ -185,7 +198,8 @@
       "sample_rate": 48000,
       "lufs": -27,
       "true_peak_dbtp": -9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-button-medium.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-button-medium.wav",
+      "description": "A clean, crisp button click."
     },
     {
       "id": "click-clip-firm",
@@ -198,7 +212,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -7.4,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-clip-firm.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-clip-firm.wav",
+      "description": "A firm metal clip snapping shut with a ring."
     },
     {
       "id": "click-latch-medium",
@@ -211,7 +226,8 @@
       "sample_rate": 48000,
       "lufs": -27,
       "true_peak_dbtp": -10.2,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-latch-medium.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-latch-medium.wav",
+      "description": "A push button catching: the spring, then a crisp click home."
     },
     {
       "id": "click-snap-soft",
@@ -224,7 +240,8 @@
       "sample_rate": 48000,
       "lufs": -27,
       "true_peak_dbtp": -8.9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-snap-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-snap-soft.wav",
+      "description": "A soft finger snap."
     },
     {
       "id": "click-tap-firm",
@@ -237,7 +254,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -5,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-tap-firm.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-tap-firm.wav",
+      "description": "A firm, definite tap with a crisp tick."
     },
     {
       "id": "click-toggle-on-firm",
@@ -250,7 +268,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -6.9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-toggle-on-firm.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-toggle-on-firm.wav",
+      "description": "A firm switch on: a crisp tick and a bright, definite snap."
     },
     {
       "id": "impact-deep-soft",
@@ -263,7 +282,8 @@
       "sample_rate": 48000,
       "lufs": -19,
       "true_peak_dbtp": -10.3,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-deep-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-deep-soft.wav",
+      "description": "A deep, bass-heavy thud: something big landing on something soft."
     },
     {
       "id": "impact-medium-firm",
@@ -276,7 +296,8 @@
       "sample_rate": 48000,
       "lufs": -22,
       "true_peak_dbtp": -8.7,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-medium-firm.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-medium-firm.wav",
+      "description": "A solid knock: a medium-sized object landing on wood."
     },
     {
       "id": "impact-medium-soft",
@@ -289,7 +310,8 @@
       "sample_rate": 48000,
       "lufs": -22,
       "true_peak_dbtp": -8.2,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-medium-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-medium-soft.wav",
+      "description": "A soft, padded thud: something landing on fabric."
     },
     {
       "id": "impact-light-firm",
@@ -302,7 +324,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -11,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-light-firm.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-light-firm.wav",
+      "description": "A light wooden tap: a small object set down on a table."
     },
     {
       "id": "impact-light-soft",
@@ -315,7 +338,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -11.3,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-light-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-light-soft.wav",
+      "description": "A light, muffled landing: something small dropping onto a cushion."
     },
     {
       "id": "pop-small-in",
@@ -328,7 +352,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -7.6,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-small-in.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-small-in.wav",
+      "description": "A tiny, bright pop that lifts as it appears."
     },
     {
       "id": "pop-medium-in",
@@ -341,7 +366,8 @@
       "sample_rate": 48000,
       "lufs": -22.5,
       "true_peak_dbtp": -6.5,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-medium-in.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-medium-in.wav",
+      "description": "A round, friendly pop that lifts into place."
     },
     {
       "id": "pop-small-bubble",
@@ -354,7 +380,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -12.9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-small-bubble.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-small-bubble.wav",
+      "description": "A tiny water-bubble blip, light and quick."
     },
     {
       "id": "pop-medium-out",
@@ -367,7 +394,8 @@
       "sample_rate": 48000,
       "lufs": -22.5,
       "true_peak_dbtp": -5.7,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-medium-out.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-medium-out.wav",
+      "description": "A soft pop that falls away as something disappears."
     },
     {
       "id": "writing-highlighter",
@@ -380,7 +408,8 @@
       "sample_rate": 48000,
       "lufs": -27,
       "true_peak_dbtp": -20.3,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-highlighter.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-highlighter.wav",
+      "description": "A highlighter swept across a line of text."
     },
     {
       "id": "writing-marker-tick",
@@ -393,7 +422,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -16.6,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-marker-tick.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-marker-tick.wav",
+      "description": "A marker on a whiteboard, ticking a box."
     },
     {
       "id": "writing-pen-tick",
@@ -406,7 +436,8 @@
       "sample_rate": 48000,
       "lufs": -27,
       "true_peak_dbtp": -18.9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-pen-tick.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-pen-tick.wav",
+      "description": "A pen on paper, ticking a box."
     },
     {
       "id": "shimmer-short-soft",
@@ -419,7 +450,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -15.9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shimmers/shimmer-short-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shimmers/shimmer-short-soft.wav",
+      "description": "A short shimmer: a few soft, glassy glints that ring out gently."
     },
     {
       "id": "shimmer-short-bright",
@@ -432,7 +464,8 @@
       "sample_rate": 48000,
       "lufs": -23.5,
       "true_peak_dbtp": -14.7,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shimmers/shimmer-short-bright.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shimmers/shimmer-short-bright.wav",
+      "description": "A short shimmer: a bright cloud of glassy glints."
     },
     {
       "id": "shimmer-medium-soft",
@@ -445,7 +478,8 @@
       "sample_rate": 48000,
       "lufs": -25,
       "true_peak_dbtp": -18.4,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shimmers/shimmer-medium-soft.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shimmers/shimmer-medium-soft.wav",
+      "description": "A shimmer: a few soft, glassy glints that ring out gently."
     },
     {
       "id": "data-bar-grow",
@@ -458,7 +492,8 @@
       "sample_rate": 48000,
       "lufs": -23,
       "true_peak_dbtp": -9.8,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-bar-grow.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-bar-grow.wav",
+      "description": "A quick upward swish that lands on a tick: a bar growing to its value."
     },
     {
       "id": "data-number-land",
@@ -471,7 +506,8 @@
       "sample_rate": 48000,
       "lufs": -22,
       "true_peak_dbtp": -8.9,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-number-land.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-number-land.wav",
+      "description": "A woody knock with a small, bright ping: a number landing."
     },
     {
       "id": "data-tick",
@@ -484,7 +520,1128 @@
       "sample_rate": 48000,
       "lufs": -28,
       "true_peak_dbtp": -9.2,
-      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-tick.wav"
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-tick.wav",
+      "description": "A single soft, woody tick: one step of a number changing."
+    },
+    {
+      "id": "whoosh-slow-soft",
+      "family": "movement",
+      "file": "whoosh-slow-soft.wav",
+      "sha256": "9eadf61f7476f2ca0a6d6acd95a7be26a2ac57ed6c0ea7e76473051a926a2baa",
+      "sync_anchor_ms": 452.0,
+      "anchor_kind": "move-peak",
+      "duration_ms": 1048.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -15.7,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/whooshes/whoosh-slow-soft.wav",
+      "description": "A long, soft breath of air drifting past."
+    },
+    {
+      "id": "swish-soft",
+      "family": "movement",
+      "file": "swish-soft.wav",
+      "sha256": "c18c581c43ac848b10c946e2a3c402b79370d99b057c2399b832d39f9d9236ab",
+      "sync_anchor_ms": 85.0,
+      "anchor_kind": "move-peak",
+      "duration_ms": 223.0,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -13.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/swish-soft.wav",
+      "description": "A soft, thin swish: something light flicked past."
+    },
+    {
+      "id": "zip-in-medium",
+      "family": "movement",
+      "file": "zip-in-medium.wav",
+      "sha256": "9df62ced1c90dc50943829c8fdd8e804a7add2d6e92b4b219a586f066dedf559",
+      "sync_anchor_ms": 233.0,
+      "anchor_kind": "arrival",
+      "duration_ms": 349.0,
+      "sample_rate": 48000,
+      "lufs": -21,
+      "true_peak_dbtp": -10.1,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/zip-in-medium.wav",
+      "description": "A quick zip in: rising to a stop."
+    },
+    {
+      "id": "zip-out-soft",
+      "family": "movement",
+      "file": "zip-out-soft.wav",
+      "sha256": "74afbc5315e43b0e5cb50dc7b3153decf5eca2cf94eddaf0d8138dffde9c917e",
+      "sync_anchor_ms": 32.0,
+      "anchor_kind": "release",
+      "duration_ms": 307.0,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -13.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swishes-and-zips/zip-out-soft.wav",
+      "description": "Something zipping softly away."
+    },
+    {
+      "id": "move-spin",
+      "family": "movement",
+      "file": "move-spin.wav",
+      "sha256": "c90e45abcbd143b0742d03b45bce9f47f4e14a40928a108c69a3896d8ba1e2f2",
+      "sync_anchor_ms": 7.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1138.0,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -14.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/bounce-spin-zoom/move-spin.wav",
+      "description": "Something spinning fast, whirring up and winding down."
+    },
+    {
+      "id": "move-zoom-in",
+      "family": "movement",
+      "file": "move-zoom-in.wav",
+      "sha256": "3e32c4e2d4c3fe42e777693aebc96ec59d81015e9ef9a95487a6ac396bd52a8e",
+      "sync_anchor_ms": 489.0,
+      "anchor_kind": "arrival",
+      "duration_ms": 565.5,
+      "sample_rate": 48000,
+      "lufs": -22,
+      "true_peak_dbtp": -15,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/bounce-spin-zoom/move-zoom-in.wav",
+      "description": "Zooming in: air rushing nearer and rising to the moment it arrives."
+    },
+    {
+      "id": "move-zoom-out",
+      "family": "movement",
+      "file": "move-zoom-out.wav",
+      "sha256": "6a3174fce27282cf1a08abe1f77860f04a6e78cc574364b3d7c6b7004f2566ac",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 547.0,
+      "sample_rate": 48000,
+      "lufs": -22,
+      "true_peak_dbtp": -14.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/bounce-spin-zoom/move-zoom-out.wav",
+      "description": "Zooming out: air falling away as it recedes."
+    },
+    {
+      "id": "swipe-slow-firm",
+      "family": "wipe",
+      "file": "swipe-slow-firm.wav",
+      "sha256": "7a19e26b05011ec34825a917bcbd213fa2f7dba117350c44587cade2b060409c",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 414.0,
+      "sample_rate": 48000,
+      "lufs": -24.5,
+      "true_peak_dbtp": -11.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-slow-firm.wav",
+      "description": "A slow, pressed drag across glass."
+    },
+    {
+      "id": "swipe-slow-soft",
+      "family": "wipe",
+      "file": "swipe-slow-soft.wav",
+      "sha256": "037b1cde932e2c2d390143822b5d86cbeb0377924868ccec53a22aaad03f9894",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 430.5,
+      "sample_rate": 48000,
+      "lufs": -27,
+      "true_peak_dbtp": -19.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/swipes/swipe-slow-soft.wav",
+      "description": "A slow, light drag of a fingertip across a screen."
+    },
+    {
+      "id": "reverse-whoosh-long-soft",
+      "family": "reverse",
+      "file": "reverse-whoosh-long-soft.wav",
+      "sha256": "f619338ddc12bf552a14a443e47bff0b9a374bfef35c631df405c4665b5bc088",
+      "sync_anchor_ms": 1192.0,
+      "anchor_kind": "arrival",
+      "duration_ms": 1352.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -17.7,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/reverse-whooshes/reverse-whoosh-long-soft.wav",
+      "description": "A long soft reverse whoosh: air drawn in, building to a sudden stop."
+    },
+    {
+      "id": "riser-1s-soft",
+      "family": "build",
+      "file": "riser-1s-soft.wav",
+      "sha256": "fca1d503b69d4ac32cd7f307cf497fa36c2db8589b878b075c8d372ac3f4fe61",
+      "sync_anchor_ms": 982.0,
+      "anchor_kind": "arrival",
+      "duration_ms": 1190.0,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -18.1,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/riser-1s-soft.wav",
+      "description": "A 1-second soft, airy rise that builds to its peak at the end."
+    },
+    {
+      "id": "riser-2s-soft",
+      "family": "build",
+      "file": "riser-2s-soft.wav",
+      "sha256": "ffe1d0975ce052a9eb3247e2b0bb492413d6e04cbb81f749cf3b074e2a5f4467",
+      "sync_anchor_ms": 1994.0,
+      "anchor_kind": "arrival",
+      "duration_ms": 2188.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -17.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/riser-2s-soft.wav",
+      "description": "A 2-second soft, airy rise that builds to its peak at the end."
+    },
+    {
+      "id": "faller-1s-soft",
+      "family": "build",
+      "file": "faller-1s-soft.wav",
+      "sha256": "137045628ec4b9c5f06ab48c074328555edd09a7a4711e278d83fddfad1b17b8",
+      "sync_anchor_ms": 10.0,
+      "anchor_kind": "release",
+      "duration_ms": 861.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -15.1,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/faller-1s-soft.wav",
+      "description": "A 1-second soft, airy fall from its peak, descending and settling."
+    },
+    {
+      "id": "faller-2s-soft",
+      "family": "build",
+      "file": "faller-2s-soft.wav",
+      "sha256": "8481bca1d437647b2e48998195e23e4fdeb98e5d8de76096420d1b2a9882ecb3",
+      "sync_anchor_ms": 11.0,
+      "anchor_kind": "release",
+      "duration_ms": 1830.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -17.1,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/risers-and-fallers/faller-2s-soft.wav",
+      "description": "A 2-second soft, airy fall from its peak, descending and settling."
+    },
+    {
+      "id": "click-button-soft",
+      "family": "contact",
+      "file": "click-button-soft.wav",
+      "sha256": "67b805971d75ecc458891989debbf045b752518fa8b4b697f42691b012f5f56a",
+      "sync_anchor_ms": 9.0,
+      "anchor_kind": "instant",
+      "duration_ms": 16.0,
+      "sample_rate": 48000,
+      "lufs": -29,
+      "true_peak_dbtp": -9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-button-soft.wav",
+      "description": "A gentle, soft press of a small button."
+    },
+    {
+      "id": "click-hover-soft",
+      "family": "contact",
+      "file": "click-hover-soft.wav",
+      "sha256": "6f58da1b9d8e958f24b5b8f653b9f159c2f0c7497c3c0cd54d317234b6108b54",
+      "sync_anchor_ms": 7.0,
+      "anchor_kind": "instant",
+      "duration_ms": 13.5,
+      "sample_rate": 48000,
+      "lufs": -32,
+      "true_peak_dbtp": -10.3,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-hover-soft.wav",
+      "description": "The faintest tick: a cursor gliding over something."
+    },
+    {
+      "id": "click-latch-soft",
+      "family": "contact",
+      "file": "click-latch-soft.wav",
+      "sha256": "9be52bdbef1acf987d666b520820c7bb8c339b8e52eb6c00e25a0771db0d0bc3",
+      "sync_anchor_ms": 11.0,
+      "anchor_kind": "instant",
+      "duration_ms": 38.0,
+      "sample_rate": 48000,
+      "lufs": -29,
+      "true_peak_dbtp": -8.7,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-latch-soft.wav",
+      "description": "A soft push button latching, like a pen clicking."
+    },
+    {
+      "id": "click-mouse-soft",
+      "family": "contact",
+      "file": "click-mouse-soft.wav",
+      "sha256": "2f29f78bb97071417e8658735851a25a591e4bf962ee1aff9d85f08957f50d7e",
+      "sync_anchor_ms": 9.0,
+      "anchor_kind": "instant",
+      "duration_ms": 99.0,
+      "sample_rate": 48000,
+      "lufs": -29,
+      "true_peak_dbtp": -10,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-mouse-soft.wav",
+      "description": "A quiet mouse click, down and up."
+    },
+    {
+      "id": "click-tap-soft",
+      "family": "contact",
+      "file": "click-tap-soft.wav",
+      "sha256": "e870f882b03aed3036011235a06350e626ae69a92dd5c138eb370d87194c6784",
+      "sync_anchor_ms": 9.0,
+      "anchor_kind": "instant",
+      "duration_ms": 16.0,
+      "sample_rate": 48000,
+      "lufs": -29,
+      "true_peak_dbtp": -8.7,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-tap-soft.wav",
+      "description": "A soft fingertip tap on glass."
+    },
+    {
+      "id": "click-toggle-off-soft",
+      "family": "contact",
+      "file": "click-toggle-off-soft.wav",
+      "sha256": "c76838469c09ee6058d576058fc21a9377b6b23ff81f29f0ef50b4fe9ed66aa3",
+      "sync_anchor_ms": 40.0,
+      "anchor_kind": "instant",
+      "duration_ms": 51.5,
+      "sample_rate": 48000,
+      "lufs": -29,
+      "true_peak_dbtp": -10.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-toggle-off-soft.wav",
+      "description": "A soft switch flipping off: a tick falling into a dull snap."
+    },
+    {
+      "id": "click-toggle-on-soft",
+      "family": "contact",
+      "file": "click-toggle-on-soft.wav",
+      "sha256": "213f97e67b3e10115bd3a1973b10d39184ce5af5d18a0a76d530302653ac053f",
+      "sync_anchor_ms": 30.0,
+      "anchor_kind": "instant",
+      "duration_ms": 38.0,
+      "sample_rate": 48000,
+      "lufs": -29,
+      "true_peak_dbtp": -10.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/interface/click-toggle-on-soft.wav",
+      "description": "A soft switch flipping on: a light tick rising into a snap."
+    },
+    {
+      "id": "mechanical-switch-light",
+      "family": "contact",
+      "file": "mechanical-switch-light.wav",
+      "sha256": "84efeec4a0cf157aa78169a55fc272b9a1d473932358c0db68d676ac03f6b5f9",
+      "sync_anchor_ms": 10.0,
+      "anchor_kind": "instant",
+      "duration_ms": 32.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -7.1,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/mechanical/mechanical-switch-light.wav",
+      "description": "A light switch flicked: a crisp snap."
+    },
+    {
+      "id": "mechanical-latch-light",
+      "family": "contact",
+      "file": "mechanical-latch-light.wav",
+      "sha256": "6e52e1c07a6d175cc6d5beb6e522621f8296af0274db66a48f5c7f2f49f9d3b2",
+      "sync_anchor_ms": 52.0,
+      "anchor_kind": "instant",
+      "duration_ms": 112.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -12,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/mechanical/mechanical-latch-light.wav",
+      "description": "A small latch clicking shut, like a cabinet door."
+    },
+    {
+      "id": "impact-deep-firm",
+      "family": "impact",
+      "file": "impact-deep-firm.wav",
+      "sha256": "43ebc44857bab1899524e37eb3b5ed7cf2c564a4a1343c1114ca58185a64446e",
+      "sync_anchor_ms": 10.0,
+      "anchor_kind": "instant",
+      "duration_ms": 1145.0,
+      "sample_rate": 48000,
+      "lufs": -19,
+      "true_peak_dbtp": -7.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/impacts/impact-deep-firm.wav",
+      "description": "A deep, booming knock: a big object landing on a wooden stage."
+    },
+    {
+      "id": "boom-hit-soft",
+      "family": "impact",
+      "file": "boom-hit-soft.wav",
+      "sha256": "742dea42e8b84076158a626600eb87ee43a12280bf18afd9aec8d204aa1c3f11",
+      "sync_anchor_ms": 31.0,
+      "anchor_kind": "instant",
+      "duration_ms": 1020.0,
+      "sample_rate": 48000,
+      "lufs": -27,
+      "true_peak_dbtp": -20.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/booms-and-bass/boom-hit-soft.wav",
+      "description": "A soft, deep boom: a big drum struck gently in a hall."
+    },
+    {
+      "id": "boom-drop-soft",
+      "family": "impact",
+      "file": "boom-drop-soft.wav",
+      "sha256": "5b4d86ae8253938caa399ebcd17a14cad43d3c88a45bc3dff1da5719985dce9a",
+      "sync_anchor_ms": 19.0,
+      "anchor_kind": "instant",
+      "duration_ms": 2904.5,
+      "sample_rate": 48000,
+      "lufs": -27,
+      "true_peak_dbtp": -20.1,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/booms-and-bass/boom-drop-soft.wav",
+      "description": "A soft boom that sinks away."
+    },
+    {
+      "id": "pop-small-out",
+      "family": "pop",
+      "file": "pop-small-out.wav",
+      "sha256": "2f5dfa14cca1e64b1a4007a7f16a9fb648edb24cde4c499c312f4cb2a5d7ec66",
+      "sync_anchor_ms": 11.0,
+      "anchor_kind": "instant",
+      "duration_ms": 50.5,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -6.2,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-small-out.wav",
+      "description": "A tiny, soft pop that drops away."
+    },
+    {
+      "id": "pop-medium-bubble",
+      "family": "pop",
+      "file": "pop-medium-bubble.wav",
+      "sha256": "1e9da202369ae1c9d54eb1156e0217b9c1cc4a20aceba2c698d877539b104033",
+      "sync_anchor_ms": 11.0,
+      "anchor_kind": "instant",
+      "duration_ms": 126.0,
+      "sample_rate": 48000,
+      "lufs": -22.5,
+      "true_peak_dbtp": -10.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/pops/pop-medium-bubble.wav",
+      "description": "A clean bubble plip with a small one after it."
+    },
+    {
+      "id": "appear-materialise",
+      "family": "pop",
+      "file": "appear-materialise.wav",
+      "sha256": "15508ba8c61f6b7fcf9a20b1b542b01cc11c62e6758fbd9c39f12d98c2f53311",
+      "sync_anchor_ms": 26.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1209.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -17.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/appear-and-vanish/appear-materialise.wav",
+      "description": "Something materialising: particles gathering in and settling."
+    },
+    {
+      "id": "appear-flip-quick",
+      "family": "pop",
+      "file": "appear-flip-quick.wav",
+      "sha256": "58dff7521ffd0b11de19b4c630e85eb3a3fa929429f5bb9e4a9b2018ec8b7570",
+      "sync_anchor_ms": 155.0,
+      "anchor_kind": "arrival",
+      "duration_ms": 178.0,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -11.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/appear-and-vanish/appear-flip-quick.wav",
+      "description": "A card flipping over quickly, landing with a light tap."
+    },
+    {
+      "id": "appear-dissolve",
+      "family": "pop",
+      "file": "appear-dissolve.wav",
+      "sha256": "6c2abca2034f1b77077b3a4d36a34b22b6cdac70230fe988d0409ceefddfa0b7",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1149.5,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -15.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/appear-and-vanish/appear-dissolve.wav",
+      "description": "Something dissolving into fine particles that drift away."
+    },
+    {
+      "id": "transform-fill",
+      "family": "pop",
+      "file": "transform-fill.wav",
+      "sha256": "52aa4a7ce36a67812de0b22422a8aaad97204a175f7a332fa159165f386f4d3d",
+      "sync_anchor_ms": 3.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1218.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -15.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shape-changes/transform-fill.wav",
+      "description": "Water filling a glass, its note rising as it fills."
+    },
+    {
+      "id": "transform-morph",
+      "family": "pop",
+      "file": "transform-morph.wav",
+      "sha256": "8c8a4494471e39ef529964ffbdbe1ba455c4c566ac9e772d2d55c89f11c53dc5",
+      "sync_anchor_ms": 2.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 802.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -17.1,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shape-changes/transform-morph.wav",
+      "description": "A soft, liquid morph: a shape reshaping itself."
+    },
+    {
+      "id": "writing-marker-draw",
+      "family": "trace",
+      "file": "writing-marker-draw.wav",
+      "sha256": "928249d92b7c4ecfc8d5f3883afd22d54c3b34bad17a1e59ce76676ce41da69d",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1063.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -19.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-marker-draw.wav",
+      "description": "A marker on a whiteboard, drawing a few long strokes."
+    },
+    {
+      "id": "writing-pen-draw",
+      "family": "trace",
+      "file": "writing-pen-draw.wav",
+      "sha256": "0b6c3ac88aa4888a076865edef35e626bd8ca30c57b83276b031b73e51c08576",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1268.5,
+      "sample_rate": 48000,
+      "lufs": -27,
+      "true_peak_dbtp": -18.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-pen-draw.wav",
+      "description": "A pen on paper, drawing a few long strokes."
+    },
+    {
+      "id": "writing-pencil-write",
+      "family": "trace",
+      "file": "writing-pencil-write.wav",
+      "sha256": "dc8cea2bc8a605ceb60b043de7a524d4125acf6f66d5334789d4f2352ef1ed29",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1190.5,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -14.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-pencil-write.wav",
+      "description": "A pencil on paper, writing a word or two."
+    },
+    {
+      "id": "writing-wipe",
+      "family": "trace",
+      "file": "writing-wipe.wav",
+      "sha256": "140c4e8e3ca418df1c82dfb033e47de6ca3b53d542903e7778da14da95d128d6",
+      "sync_anchor_ms": 1.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 736.0,
+      "sample_rate": 48000,
+      "lufs": -27,
+      "true_peak_dbtp": -21.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/writing-and-drawing/writing-wipe.wav",
+      "description": "A whiteboard eraser wiping the board clean."
+    },
+    {
+      "id": "notification-success-soft",
+      "family": "resolve",
+      "file": "notification-success-soft.wav",
+      "sha256": "49fa865e894e26a59dea81144844270d532fa899d7eb94f2ac0687af4a66ebc1",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 530.0,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -17,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/notifications/notification-success-soft.wav",
+      "description": "A warm, rising three-note marimba arpeggio: done."
+    },
+    {
+      "id": "notification-success-warm",
+      "family": "resolve",
+      "file": "notification-success-warm.wav",
+      "sha256": "0700101e75de508ffc58d7f9e3ee007da63bd86535c3594e5d02ae1bc71550ca",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 679.5,
+      "sample_rate": 48000,
+      "lufs": -22.5,
+      "true_peak_dbtp": -14.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/notifications/notification-success-warm.wav",
+      "description": "A soft, rolled marimba chord: quietly done."
+    },
+    {
+      "id": "notification-success-chime",
+      "family": "resolve",
+      "file": "notification-success-chime.wav",
+      "sha256": "6ef5c3d646a31b7382049f32011c44f2675cdd2524ab6ffa1c9b54533c49a44e",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 962.5,
+      "sample_rate": 48000,
+      "lufs": -22.5,
+      "true_peak_dbtp": -18,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/notifications/notification-success-chime.wav",
+      "description": "Two bells rising a fifth: a clear, bright success."
+    },
+    {
+      "id": "notification-success-pluck",
+      "family": "resolve",
+      "file": "notification-success-pluck.wav",
+      "sha256": "ba71419ec06796d22e96b4501651cebd3fd6e472524cb67cf7c6639ce6ff8c7a",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 1160.5,
+      "sample_rate": 48000,
+      "lufs": -22.5,
+      "true_peak_dbtp": -15.7,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/notifications/notification-success-pluck.wav",
+      "description": "A plucked string rising a fourth: a warm, simple yes."
+    },
+    {
+      "id": "notification-message-in-soft",
+      "family": "resolve",
+      "file": "notification-message-in-soft.wav",
+      "sha256": "1ded331dcb7a44c658f4f56692ec33eea5820f1c4d0442574e7cd6aea50ed460",
+      "sync_anchor_ms": 46.0,
+      "anchor_kind": "instant",
+      "duration_ms": 423.0,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -16.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/notifications/notification-message-in-soft.wav",
+      "description": "A little bubble and a warm note: a new message."
+    },
+    {
+      "id": "notification-message-out-soft",
+      "family": "resolve",
+      "file": "notification-message-out-soft.wav",
+      "sha256": "4de58e3c164ea68be291eebb9584427932ad589a327c6b261a2433b782edbf27",
+      "sync_anchor_ms": 61.0,
+      "anchor_kind": "instant",
+      "duration_ms": 283.0,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -15.7,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/notifications/notification-message-out-soft.wav",
+      "description": "A soft puff of air with a small note: sent."
+    },
+    {
+      "id": "shimmer-short-sparkle",
+      "family": "resolve",
+      "file": "shimmer-short-sparkle.wav",
+      "sha256": "e0a5e97ece9d4787bb6bd50fd88546d673f96c4b46938de0fb82b43b24b28af5",
+      "sync_anchor_ms": 12.0,
+      "anchor_kind": "instant",
+      "duration_ms": 529.5,
+      "sample_rate": 48000,
+      "lufs": -22.5,
+      "true_peak_dbtp": -12.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shimmers/shimmer-short-sparkle.wav",
+      "description": "A short shimmer: a dense, tinkling sparkle, high and light."
+    },
+    {
+      "id": "shimmer-long-soft",
+      "family": "resolve",
+      "file": "shimmer-long-soft.wav",
+      "sha256": "f0c56b1acc05f60d7b4e2e417e8295250b09a94e8cd3df3fff71c7c9daa372e8",
+      "sync_anchor_ms": 10.0,
+      "anchor_kind": "instant",
+      "duration_ms": 1923.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -17.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/shimmers/shimmer-long-soft.wav",
+      "description": "A long shimmer: a few soft, glassy glints that ring out gently."
+    },
+    {
+      "id": "data-chart-reveal",
+      "family": "data",
+      "file": "data-chart-reveal.wav",
+      "sha256": "50b79612d5003904b6e8286f2883c9eee08652faf0c6c0ca59493474ce194850",
+      "sync_anchor_ms": 7.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 832.5,
+      "sample_rate": 48000,
+      "lufs": -23,
+      "true_peak_dbtp": -14.3,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-chart-reveal.wav",
+      "description": "A soft swell with a few glints: a chart appearing."
+    },
+    {
+      "id": "data-countup-short",
+      "family": "data",
+      "file": "data-countup-short.wav",
+      "sha256": "0500ae02404de9c0d863b270dbad0368ffff30e8fe17032f79c5cace714e0f5f",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 621.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -10.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-countup-short.wav",
+      "description": "A short count-up: ticks that speed up and settle, about 0.6 seconds."
+    },
+    {
+      "id": "data-countup-medium",
+      "family": "data",
+      "file": "data-countup-medium.wav",
+      "sha256": "32d01c7394f45ee8e8e0d54ae50dd3c6a3dfa2a57efa6eef5162cf30265dee49",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1221.5,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -12,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-countup-medium.wav",
+      "description": "A count-up of about 1.2 seconds: ticks that speed up and settle."
+    },
+    {
+      "id": "data-decrease-short",
+      "family": "data",
+      "file": "data-decrease-short.wav",
+      "sha256": "f8622d112160d0c95fdd764ad40e0f2d2b74761a0bd9c964dbc624354ee9d884",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 619.5,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -10.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-decrease-short.wav",
+      "description": "A short count-down: ticks that speed up and settle, falling a little, about 0.6 seconds."
+    },
+    {
+      "id": "data-progress-short",
+      "family": "data",
+      "file": "data-progress-short.wav",
+      "sha256": "cbc68e926c97129101aa8f5089920515a8e1a0bc59c95ba62437bf525144319c",
+      "sync_anchor_ms": 7.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 992.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -10.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/data/data-progress-short.wav",
+      "description": "A one-second progress fill: rising air with soft ticks filling in."
+    },
+    {
+      "id": "digital-blip-subtle",
+      "family": "digital",
+      "file": "digital-blip-subtle.wav",
+      "sha256": "441922ae20d5112d9dcc7cd2d18b04e1a9972cfd7c7353b6ad4d94e49ec98817",
+      "sync_anchor_ms": 11.0,
+      "anchor_kind": "instant",
+      "duration_ms": 136.5,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -16.3,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-blip-subtle.wav",
+      "description": "A soft, low digital blip."
+    },
+    {
+      "id": "digital-glitch-subtle",
+      "family": "digital",
+      "file": "digital-glitch-subtle.wav",
+      "sha256": "0d19e6785f156881ef01366b2677b7ad59b443893c166dc6cc08c9f3686c786c",
+      "sync_anchor_ms": 20.0,
+      "anchor_kind": "instant",
+      "duration_ms": 164.0,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -21.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-glitch-subtle.wav",
+      "description": "A gentle, clean stutter."
+    },
+    {
+      "id": "digital-process-subtle",
+      "family": "digital",
+      "file": "digital-process-subtle.wav",
+      "sha256": "27d1efc4dff9b7074c45d9b3702f6c0e8b32d692da96dce4d6ea61f5a2c4fcce",
+      "sync_anchor_ms": 93.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1119.0,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -20.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-process-subtle.wav",
+      "description": "Quiet processing: a soft run of tiny pips."
+    },
+    {
+      "id": "digital-scan-subtle",
+      "family": "digital",
+      "file": "digital-scan-subtle.wav",
+      "sha256": "1514c7e5b059db4683d168e52dc5515fca7888c675ad5091458ccbd44840d07f",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 840.5,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -22.7,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-scan-subtle.wav",
+      "description": "A soft scan: a gentle tone gliding up with slow pulses."
+    },
+    {
+      "id": "digital-power-up",
+      "family": "digital",
+      "file": "digital-power-up.wav",
+      "sha256": "446226c84ec6717616e2844236053b98cf1255826a91f2c7a28f128114a378f0",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 1130.5,
+      "sample_rate": 48000,
+      "lufs": -23,
+      "true_peak_dbtp": -10.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-power-up.wav",
+      "description": "A device powering up: a click, its hum rising, a ping when it's ready."
+    },
+    {
+      "id": "digital-power-down",
+      "family": "digital",
+      "file": "digital-power-down.wav",
+      "sha256": "ff3abf0d8018f8aeb8fca6577c37da0a27a961f24857a6f43dd1ed70178a7b07",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 882.0,
+      "sample_rate": 48000,
+      "lufs": -23,
+      "true_peak_dbtp": -11.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/digital/digital-power-down.wav",
+      "description": "A device powering down: a click, then its hum sinking away."
+    },
+    {
+      "id": "keyboard-letter-soft",
+      "family": "keyboard",
+      "file": "keyboard-letter-soft.wav",
+      "sha256": "9df40ea662c67e9543f740834d0bd7b5be10812c62364da60bacc6405d0d7c2a",
+      "sync_anchor_ms": 9.0,
+      "anchor_kind": "instant",
+      "duration_ms": 89.0,
+      "sample_rate": 48000,
+      "lufs": -30,
+      "true_peak_dbtp": -11.3,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/keyboard/keyboard-letter-soft.wav",
+      "description": "A soft keypress and its quiet release."
+    },
+    {
+      "id": "keyboard-space-soft",
+      "family": "keyboard",
+      "file": "keyboard-space-soft.wav",
+      "sha256": "31040db580365aa892f31ba5ccdb3970f438ca3fc8aa89f537062ecb460ca642",
+      "sync_anchor_ms": 9.0,
+      "anchor_kind": "instant",
+      "duration_ms": 116.0,
+      "sample_rate": 48000,
+      "lufs": -30,
+      "true_peak_dbtp": -11.3,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/keyboard/keyboard-space-soft.wav",
+      "description": "A soft space bar press, a little lower and wider than a key."
+    },
+    {
+      "id": "keyboard-return-soft",
+      "family": "keyboard",
+      "file": "keyboard-return-soft.wav",
+      "sha256": "f2e0508b12535a2b1ea7096b4bef0f080035bb43b81393daa655bd0eab41d074",
+      "sync_anchor_ms": 9.0,
+      "anchor_kind": "instant",
+      "duration_ms": 105.5,
+      "sample_rate": 48000,
+      "lufs": -30,
+      "true_peak_dbtp": -12.2,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/keyboard/keyboard-return-soft.wav",
+      "description": "A soft press of the Return key, a little fuller than a letter."
+    },
+    {
+      "id": "keyboard-typing-quick-short",
+      "family": "keyboard",
+      "file": "keyboard-typing-quick-short.wav",
+      "sha256": "814d1ebe089ec3757cf6d33011d64afa54582d01102220a420a34b98ae78477f",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 729.5,
+      "sample_rate": 48000,
+      "lufs": -27,
+      "true_peak_dbtp": -14,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/keyboard/keyboard-typing-quick-short.wav",
+      "description": "A quick burst of typing: a word or two."
+    },
+    {
+      "id": "keyboard-typing-steady-short",
+      "family": "keyboard",
+      "file": "keyboard-typing-steady-short.wav",
+      "sha256": "25cb5926ae96c53c768ad3ce02584e8dd3ebc3cc7fe6c281b144e5bf0d8869f8",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 788.0,
+      "sample_rate": 48000,
+      "lufs": -27,
+      "true_peak_dbtp": -12.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/keyboard/keyboard-typing-steady-short.wav",
+      "description": "A short burst of steady typing: a word or two."
+    },
+    {
+      "id": "keyboard-typing-steady-medium",
+      "family": "keyboard",
+      "file": "keyboard-typing-steady-medium.wav",
+      "sha256": "bb6371b868eccd0510e31645eb78ed490df3418ad34fae185bbbd18bbe550c9c",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 1532.0,
+      "sample_rate": 48000,
+      "lufs": -27,
+      "true_peak_dbtp": -10.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/keyboard/keyboard-typing-steady-medium.wav",
+      "description": "Steady typing, about a short phrase."
+    },
+    {
+      "id": "foley-card-slide",
+      "family": "foley",
+      "file": "foley-card-slide.wav",
+      "sha256": "6d73b22aea80a5372da1449a8c213f6c528b24a3f6c923dbc173251d5e28a246",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 361.5,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -19.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-card-slide.wav",
+      "description": "A card slid across a table: a smooth little zip."
+    },
+    {
+      "id": "foley-card-touch",
+      "family": "foley",
+      "file": "foley-card-touch.wav",
+      "sha256": "cf5e73c852c459bec22bcf6e2ba3c950957b36d2db6663679e47cd36e43bed01",
+      "sync_anchor_ms": 10.0,
+      "anchor_kind": "instant",
+      "duration_ms": 49.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -4.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-card-touch.wav",
+      "description": "A stiff card set down: a short, crisp tack."
+    },
+    {
+      "id": "foley-glass-slide",
+      "family": "foley",
+      "file": "foley-glass-slide.wav",
+      "sha256": "95527e1401864053520bf41b849be089810de16bb86ed3415d553219baebddd0",
+      "sync_anchor_ms": 2.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 645.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -19.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-glass-slide.wav",
+      "description": "Glass gliding on a surface, faintly singing."
+    },
+    {
+      "id": "foley-glass-touch",
+      "family": "foley",
+      "file": "foley-glass-touch.wav",
+      "sha256": "cf673adf193ee40cceefed956b500212b312397b43cfb18257584d42c8694953",
+      "sync_anchor_ms": 11.0,
+      "anchor_kind": "instant",
+      "duration_ms": 469.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -17.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-glass-touch.wav",
+      "description": "A glass clink that rings out."
+    },
+    {
+      "id": "foley-paper-slide",
+      "family": "foley",
+      "file": "foley-paper-slide.wav",
+      "sha256": "5c46a7e86caeb6f71249fa294b5e654866f283c0470d39ab756b671f7c4c2e17",
+      "sync_anchor_ms": 6.0,
+      "anchor_kind": "action-start",
+      "duration_ms": 491.5,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -17.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-slide.wav",
+      "description": "Paper sliding across a desk: a soft, dry hiss."
+    },
+    {
+      "id": "foley-paper-touch",
+      "family": "foley",
+      "file": "foley-paper-touch.wav",
+      "sha256": "37c6dd31840b0910df0f61b5714a8aba916c704a33eee6293a92603cea9e1360",
+      "sync_anchor_ms": 22.0,
+      "anchor_kind": "instant",
+      "duration_ms": 309.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -9.9,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/foley/foley-paper-touch.wav",
+      "description": "A sheet of paper handled: a quick crinkle and rustle."
+    },
+    {
+      "id": "props-page-turn",
+      "family": "foley",
+      "file": "props-page-turn.wav",
+      "sha256": "816a38d1987dbb1cb3ca5a712a74675c819fabeea058f81f18835443a16fa6ef",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "action-start",
+      "duration_ms": 540.0,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -12.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/everyday-props/props-page-turn.wav",
+      "description": "A page turning: lifted at the corner, swung over and falling flat."
+    },
+    {
+      "id": "mechanical-shutter-light",
+      "family": "foley",
+      "file": "mechanical-shutter-light.wav",
+      "sha256": "e2f95d0345aeb91871f74ba26d9618031d6f50e8bc7359acf9a8d28e6b3be000",
+      "sync_anchor_ms": 10.0,
+      "anchor_kind": "instant",
+      "duration_ms": 110.0,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -11.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/mechanical/mechanical-shutter-light.wav",
+      "description": "A compact camera shutter: a quick ka-chik."
+    },
+    {
+      "id": "mechanical-slider-light",
+      "family": "foley",
+      "file": "mechanical-slider-light.wav",
+      "sha256": "6bacb52b25304c70fd5f52792fe7a2db3f6d250a807eeaa8a29da0629800f535",
+      "sync_anchor_ms": 424.0,
+      "anchor_kind": "arrival",
+      "duration_ms": 438.5,
+      "sample_rate": 48000,
+      "lufs": -25,
+      "true_peak_dbtp": -8.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/mechanical/mechanical-slider-light.wav",
+      "description": "A small slider gliding to its stop."
+    },
+    {
+      "id": "tone-ding-low",
+      "family": "tone",
+      "file": "tone-ding-low.wav",
+      "sha256": "b5de793a9e92346221982266bcf41fc5508c445efe3bc91a375609a8816f842c",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 1140.0,
+      "sample_rate": 48000,
+      "lufs": -23,
+      "true_peak_dbtp": -17,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/tones/tone-ding-low.wav",
+      "description": "A small bell's clear ding (G, low)."
+    },
+    {
+      "id": "tone-ding-mid",
+      "family": "tone",
+      "file": "tone-ding-mid.wav",
+      "sha256": "ee072e95a2634c39a0b54efb06a41e0cc337d4a502719d9b45e85474f6b32837",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 1063.5,
+      "sample_rate": 48000,
+      "lufs": -23,
+      "true_peak_dbtp": -17.6,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/tones/tone-ding-mid.wav",
+      "description": "A small bell's clear ding (C, middle)."
+    },
+    {
+      "id": "tone-step-1",
+      "family": "tone",
+      "file": "tone-step-1.wav",
+      "sha256": "425c4981f965f7db88f9d1971b6c9747539dc5209c52935319a7451feb5ec571",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 512.5,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -20.8,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/tones/tone-step-1.wav",
+      "description": "Step 1 of 5: a soft marimba note (C), each one higher."
+    },
+    {
+      "id": "tone-step-3",
+      "family": "tone",
+      "file": "tone-step-3.wav",
+      "sha256": "f994c56e0c78fd3d87780e1f2c1819678029042a785fa7db859483a97ca2f30c",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 402.5,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -18.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/tones/tone-step-3.wav",
+      "description": "Step 3 of 5: a soft marimba note (G), each one higher."
+    },
+    {
+      "id": "tone-step-5",
+      "family": "tone",
+      "file": "tone-step-5.wav",
+      "sha256": "d9ae370878290e3e8710accdaa283a3fec6d9aabd641d75807befa12dd2b0a5e",
+      "sync_anchor_ms": 0,
+      "anchor_kind": "instant",
+      "duration_ms": 346.5,
+      "sample_rate": 48000,
+      "lufs": -26,
+      "true_peak_dbtp": -19.3,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/tones/tone-step-5.wav",
+      "description": "Step 5 of 5: a soft marimba note (C), each one higher."
+    },
+    {
+      "id": "sting-airy-short",
+      "family": "stinger",
+      "file": "sting-airy-short.wav",
+      "sha256": "5b521244b28b924120355221ccf4271472971002c248efc5434724884e9fd3dc",
+      "sync_anchor_ms": 148.0,
+      "anchor_kind": "instant",
+      "duration_ms": 3139.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -16.3,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/logo-stings/sting-airy-short.wav",
+      "description": "An airy sting: a breath into a soft bell over hanging glass tones."
+    },
+    {
+      "id": "sting-minimal-short",
+      "family": "stinger",
+      "file": "sting-minimal-short.wav",
+      "sha256": "e688de069518fed41c4f5e386d6eca3db95f73e450b36be5d067d7f7edd298c2",
+      "sync_anchor_ms": 100.0,
+      "anchor_kind": "instant",
+      "duration_ms": 1262.5,
+      "sample_rate": 48000,
+      "lufs": -24,
+      "true_peak_dbtp": -17.4,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/logo-stings/sting-minimal-short.wav",
+      "description": "A minimal sting: two kalimba notes, rising."
+    },
+    {
+      "id": "sting-tech-short",
+      "family": "stinger",
+      "file": "sting-tech-short.wav",
+      "sha256": "2c9d509d7f0a2d3b2625884fb5c89c382d8c88a9711eabd1fef6840895430758",
+      "sync_anchor_ms": 155.0,
+      "anchor_kind": "instant",
+      "duration_ms": 3142.5,
+      "sample_rate": 48000,
+      "lufs": -22,
+      "true_peak_dbtp": -12.5,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/logo-stings/sting-tech-short.wav",
+      "description": "A tech sting: a few data pips and a flick of glitch into a clean digital chord."
+    },
+    {
+      "id": "sting-warm-short",
+      "family": "stinger",
+      "file": "sting-warm-short.wav",
+      "sha256": "329c1a297186d212fd51fbe8730cd8075b9355e9f72011ea30f5b175962cb951",
+      "sync_anchor_ms": 107.0,
+      "anchor_kind": "instant",
+      "duration_ms": 1671.5,
+      "sample_rate": 48000,
+      "lufs": -23,
+      "true_peak_dbtp": -16,
+      "source": "https://raw.githubusercontent.com/wyzowl/sfx-kit/92780e7ab0cdfb557497a988089c47f46e8c7412/sounds/logo-stings/sting-warm-short.wav",
+      "description": "A warm marimba sting: a quick roll up into a rich, rounded chord."
     }
   ]
 }

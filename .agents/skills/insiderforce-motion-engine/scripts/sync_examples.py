@@ -12,11 +12,17 @@ def main() -> int:
     root = skill.parents[2]
     source = root / 'remotion-test-v2' / 'src'
     destination = skill / 'examples'
-    names = ['Primitives.tsx', 'TextLayout.ts', 'MotionToolkit.tsx', 'MotionPresets.tsx', 'PresetMath.ts', 'motionPresets.catalog.json', 'AdvancedMotionMath.ts', 'AdvancedMotionPresets.tsx', 'advancedPresets.catalog.json']
+    names = [
+        'Primitives.tsx', 'TextLayout.ts', 'MotionToolkit.tsx', 'MotionPresets.tsx',
+        'PresetMath.ts', 'motionPresets.catalog.json', 'AdvancedMotionMath.ts',
+        'AdvancedMotionPresets.tsx', 'advancedPresets.catalog.json',
+        'EditorialMotion.tsx', 'editorialPresets.catalog.json',
+        'ShotTransitions.tsx', 'transitionPresets.catalog.json',
+    ]
     missing = [str(source / name) for name in names if not (source / name).is_file()]
     if missing:
         parser.error('Canonical project source unavailable: ' + ', '.join(missing))
-    facade = b"// Portable legacy entry point; implementation lives beside this file.\nexport * from './Primitives';\nexport * from './MotionToolkit';\nexport * from './MotionPresets';\nexport * from './AdvancedMotionPresets';\n"
+    facade = b"// Portable legacy entry point; implementation lives beside this file.\nexport * from './Primitives';\nexport * from './MotionToolkit';\nexport * from './MotionPresets';\nexport * from './AdvancedMotionPresets';\nexport * from './EditorialMotion';\nexport * from './ShotTransitions';\n"
     payloads = {name: (source / name).read_bytes() for name in names}
     payloads['InsiderForcePrimitives.tsx'] = facade
     drift = []

@@ -61,6 +61,53 @@ class MusePlanTests(unittest.TestCase):
         self.assertEqual(result['beats'][0]['resources'], [])
         self.assertIsNone(result['brand_src'])
         self.assertIn('pop', {event['sound_family'] for event in result['motion_events']})
+
+    def test_handoff_keeps_word_boundaries_and_cues_the_visual_handoff(self):
+        first = self.plan['beats'][0]
+        first.update(word_range=[0, 2], accent_word_indices=[], motion_anchor_words=[])
+        second = {**first, 'id': 'detail', 'role': 'proof', 'word_range': [2, 4]}
+        self.plan['beats'].append(second)
+        cut = self.compile()
+        second['transition'] = {'id': 'scan-gate-northwest', 'frames': 12, 'accent': '#4d7771'}
+        result = self.compile()
+        self.assertEqual(result['canvas'], cut['canvas'])
+        self.assertEqual(result['beats'][1]['words'], cut['beats'][1]['words'])
+        self.assertEqual(result['beats'][1]['transition'], second['transition'])
+        cue = next(event for event in result['motion_events'] if 'transition' in event)
+        self.assertEqual((cue['event_frame'], cue['asset_id']), (26, 'digital-scan-subtle'))
+        second['sound'] = 'silent'
+        self.assertTrue(self.compile()['beats'][1]['transition'])
+        self.assertFalse(any('transition' in event for event in self.compile()['motion_events']))
+
+    def test_handoff_rejects_unknown_and_first_beat_and_cuts_short_beat(self):
+        first = self.plan['beats'][0]
+        first.update(word_range=[0, 2], accent_word_indices=[], motion_anchor_words=[])
+        second = {**first, 'id': 'second', 'role': 'comparison', 'word_range': [2, 3]}
+        third = {**first, 'id': 'third', 'word_range': [3, 4]}
+        self.plan['beats'].extend((second, third))
+        first['transition'] = 'track-push-up'
+        with self.assertRaisesRegex(ValueError, 'previous beat'):
+            self.compile()
+        first['transition'] = 'cut'
+        second['transition'] = 'unknown'
+        with self.assertRaisesRegex(ValueError, 'Unknown shot transition'):
+            self.compile()
+        second['transition'] = 'auto'
+        result = self.compile()
+        self.assertNotIn('transition', result['beats'][1])
+        self.assertIn('transition replaced by a cut', ' '.join(result['warnings']))
+
+    def test_editorial_graphic_requires_readable_items_and_binds_stage_cues(self):
+        self.plan['assets'] = []
+        beat = self.plan['beats'][0]
+        beat.update(preset='input-output', resources=[], headline='Transform a draft', graphic_items=['Notes'])
+        with self.assertRaisesRegex(ValueError, 'graphic_items'):
+            self.compile()
+        beat['graphic_items'].append('Organized draft')
+        result = self.compile()
+        self.assertEqual(result['beats'][0]['graphic_items'], beat['graphic_items'])
+        graphic_cues = [e for e in result['motion_events'] if '-graphic-' in e['id']]
+        self.assertEqual([(e['event_frame'], e['sound_family']) for e in graphic_cues], [(8, 'digital'), (14, 'data')])
         self.plan['beats'][0]['sound']='silent'
         self.assertEqual(self.compile()['motion_events'],[])
         self.plan['subject'] = ''

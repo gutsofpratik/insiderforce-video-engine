@@ -13,9 +13,55 @@ from pathlib import Path
 import re
 
 ROLES={'hook','contrast','mechanism','walkthrough','proof','payoff','bridge','showcase','listicle','reveal','comparison'}
+TRANSITIONS = Path(__file__).resolve().parents[1] / 'remotion-test-v2/src/transitionPresets.catalog.json'
+EDITORIAL = TRANSITIONS.with_name('editorialPresets.catalog.json')
+ROLE_HANDOFF = {
+    'contrast': 'edge-sweep', 'mechanism': 'focus-window', 'walkthrough': 'track-push',
+    'proof': 'scan-gate', 'payoff': 'signal-bridge', 'bridge': 'focus-pull',
+    'showcase': 'tile-cascade', 'listicle': 'staggered-rails', 'reveal': 'lens-aperture',
+    'comparison': 'split-shutter', 'hook': 'ribbon-pass',
+}
 TOKEN=re.compile(r"[\w]+(?:['’][\w]+)?")
 def tokens(text):return TOKEN.findall(text.lower().replace('’',"'"))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+
+def compile_handoff(request, role, index, shot_frames, fps, catalog):
+    if request is None or request == 'cut':
+        return None, None
+    if not index:
+        raise ValueError('A transition requires a previous beat')
+    if isinstance(request, str):
+        request = {'id': request}
+    if not isinstance(request, dict) or set(request) - {'id', 'frames', 'accent'}:
+        raise ValueError('Use a transition ID or an object with id, frames and accent')
+    variants = catalog['variants']
+    selected = request.get('id')
+    if selected == 'auto':
+        selected = ROLE_HANDOFF[role] + '-' + variants[(index - 1) % len(variants)]['id']
+    styles = {
+        style['id'] + '-' + variant['id']: {
+            **style, 'asset_id': style['sound_ids'][variant_index % len(style['sound_ids'])],
+        }
+        for style in catalog['styles'] for variant_index, variant in enumerate(variants)
+    }
+    recipe = styles.get(selected) if isinstance(selected, str) else None
+    if recipe is None:
+        raise ValueError(f'Unknown shot transition {selected}')
+    accent = request.get('accent')
+    if 'accent' in request and (not isinstance(accent, str) or not re.fullmatch(r'#[0-9A-Fa-f]{6}', accent)):
+        raise ValueError('Transition accent must be a six-digit hex color')
+    minimum = max(2, round(.20 * fps))
+    maximum = max(minimum, round(.8 * fps))
+    duration = request.get('frames', max(minimum, round(recipe['frames'] * fps / 30)))
+    if type(duration) is not int or not minimum <= duration <= maximum:
+        raise ValueError(f'Transition frames must be an integer between {minimum} and {maximum} at {fps:g} fps')
+    duration = min(duration, int(shot_frames) // 3)
+    if duration < minimum:
+        return None, recipe
+    handoff = {'id': selected, 'frames': duration}
+    if accent is not None:
+        handoff['accent'] = accent
+    return handoff, recipe
 
 def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dict:
     if not isinstance(plan.get('subject'),str) or not plan['subject'].strip():
@@ -55,6 +101,9 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
         if asset.get('width',0)<=0 or asset.get('height',0)<=0:raise ValueError(f'Source dimensions required: {aid}')
         assets[aid]={**asset,'src':relative};dependencies[asset['path']]=asset['sha256']
     recipes={p['id']:p for p in registry['presets']};used=Counter();beats=[];events=[];audio_events=[];covered=0;warnings=[]
+    transition_catalog = None
+    editorial_catalog = json.loads(EDITORIAL.read_text(encoding='utf-8-sig'))
+    editorial_presets = {preset['id']: preset for preset in editorial_catalog['presets']}
     if not plan.get('beats'):raise ValueError('At least one directed beat required')
     if len({b['id'] for b in plan['beats']})!=len(plan['beats']):raise ValueError('Beat IDs must be unique')
     if not isinstance(plan.get('tail_frames',24),int) or plan.get('tail_frames',24)<0:raise ValueError('Tail must be a nonnegative integer frame count')
@@ -81,7 +130,8 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
             else:
                 raise ValueError(f'Acquire more resources or choose another shot for {role}')
         recipe = recipes.get(preset)
-        if preset == 'editorial-type':
+        graphic = editorial_presets.get(preset)
+        if preset == 'editorial-type' or graphic:
             if resources:
                 raise ValueError('Text-only beats cannot reference visual assets')
         elif recipe is None or recipe['min_resources']>len(resources):
@@ -109,6 +159,40 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
         evidence_mode = beat.get('evidence_mode', 'source_context' if resources else 'editorial')
         compiled={'id':beat['id'],'role':role,'understanding':beat['understanding'],'from':start,'to':end,'preset':preset,'resources':resources,'headline':beat.get('headline',''),'anchors':anchors,'words':localwords,'intensity':beat.get('intensity',.8),'evidence_mode':evidence_mode}
         if compiled['evidence_mode']=='demonstration' and not any(r['kind']=='video' for r in resources):raise ValueError('A still screenshot cannot demonstrate changing behavior')
+        if graphic:
+            headline = compiled['headline']
+            if not isinstance(headline, str) or not headline.strip() or len(headline) > 44:
+                raise ValueError(f'{preset} needs a headline of 1–44 characters')
+            items = beat.get('graphic_items')
+            if (not isinstance(items, list) or not graphic['min_items'] <= len(items) <= graphic['max_items']
+                or any(not isinstance(item, str) or not item.strip() or len(item) > 42 for item in items)):
+                raise ValueError(f"{preset} needs {graphic['min_items']}–{graphic['max_items']} graphic_items of up to 42 characters each")
+            compiled['graphic_items'] = [item.strip() for item in items]
+            last_arrival = editorial_catalog['first_item_frame'] + (len(items)-1)*editorial_catalog['item_step_frames']
+            if end-start < round((last_arrival + 16)*fps/30):
+                warnings.append(f"{beat['id']}: little reading time for {preset}; shorten the items or use fewer")
+        elif 'graphic_items' in beat:
+            raise ValueError('graphic_items requires an editorial motion preset')
+        transition = beat.get('transition')
+        if transition is not None and transition != 'cut':
+            if transition_catalog is None:
+                transition_catalog = json.loads(TRANSITIONS.read_text(encoding='utf-8-sig'))
+            handoff, transition_recipe = compile_handoff(transition, role, i, end-start, fps, transition_catalog)
+            if handoff:
+                compiled['transition'] = handoff
+                if beat.get('sound') != 'silent':
+                    events.append({
+                        'id': f"{beat['id']}-shot-handoff",
+                        'transition': handoff['id'],
+                        'event_frame': start + round((handoff['frames'] - 1) * transition_recipe['cue']),
+                        'sound_family': transition_recipe['sound_family'],
+                        'asset_id': transition_recipe['asset_id'],
+                        'gain': transition_recipe['gain'],
+                        'purpose': transition_recipe['purpose'],
+                        'priority': 4,
+                    })
+            else:
+                warnings.append(f"{beat['id']}: transition replaced by a cut to preserve reading time")
         beats.append(compiled)
         for sound in beat.get('sound_events',[]):
             if not sound.get('purpose'):raise ValueError('A selected sound needs a concrete purpose')
@@ -121,6 +205,14 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
             audio_events.append({**sound,'id':f"{beat['id']}-{sound['id']}",'event_frame':at,'sound_family':sound.get('sound_family','movement'),'priority':10})
         if beat.get('sound') == 'silent':
             continue
+        if graphic:
+            first_arrival = editorial_catalog['first_item_frame']
+            for kind, frame in [('entrance', first_arrival), ('finish', last_arrival)]:
+                at = start + round((frame + 1)*fps/30)
+                if at < end:
+                    events.append({'id': f"{beat['id']}-graphic-{kind}", 'event_frame': at,
+                                   'sound_family': graphic[f'{kind}_sound'], 'gain': .26,
+                                   'purpose': graphic['purpose'], 'priority': 2})
         if preset == 'editorial-type':
             arrival = start + (5 if beat.get('headline') else min(4, end-start-1))
             if start <= arrival < end:

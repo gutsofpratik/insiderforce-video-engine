@@ -1,6 +1,14 @@
 # Motion sound effects
 
-Muse’s default `motion` profile scores major animation stages using 37 selected clips from [Wyzowl SFX Kit](https://wyzowl.com/sfx-kit/). The kit’s CC0 license and pinned source revision are in `remotion-test-v2/public/studio-sfx/`. Each cue uses the source’s authored sync point. The compiler rotates variants across nine families: movement, wipe, reverse, contact, impact, pop, trace, resolve and data.
+Muse’s default `motion` profile scores major animation stages and between-shot movement using 117 selected clips. The CC0 license, pinned source revision, descriptions, WAV hashes and authored sync points are in `remotion-test-v2/public/studio-sfx/`. In Remotion Studio, open `StudioSoundAudition` and enter any `soundId` to hear it and see where the source's sync mark lands. [Wyzowl SFX Kit](https://wyzowl.com/sfx-kit/)
+
+| Visible moment | Families to audition |
+|---|---|
+| A subject moves into place or the view switches | `movement`, `wipe`, `reverse`, `foley` |
+| Something docks, appears or lands | `contact`, `pop`, `impact` |
+| The viewer sees an underline, scan or count | `trace`, `digital`, `data` |
+| The screen shows text entry | `keyboard` |
+| A section builds, confirms or closes | `build`, `resolve`, `tone`, `stinger` |
 
 For a distinct story beat, cue the change the viewer sees: motion during the travel, a contact tick when it docks, or an impact when a reveal lands. Add `sound_events` to override or augment automatic cues. Import an optional local library if you want different sounds.
 

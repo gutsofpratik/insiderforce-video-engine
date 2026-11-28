@@ -292,10 +292,10 @@ index 0000000..5aca402
 +}
 diff --git a/apps/server/src/video-studio.ts b/apps/server/src/video-studio.ts
 new file mode 100644
-index 0000000..eaa6ed1
+index 0000000..e068bf6
 --- /dev/null
 +++ b/apps/server/src/video-studio.ts
-@@ -0,0 +1,368 @@
+@@ -0,0 +1,398 @@
 +import { spawn } from "node:child_process";
 +import { createHash } from "node:crypto";
 +import { access, mkdir, open, readFile, stat, writeFile } from "node:fs/promises";
@@ -307,7 +307,7 @@ index 0000000..eaa6ed1
 +
 +const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 +export const videoInstructions =
-+  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. Use read_video_studio for the plan contract, reusable motion, and effect palette. Animate meaningful changes in position, scale, framing, or emphasis within the shots. Keep the motion audio profile enabled unless the user asks for fewer effects. Place optional extra cues on specific movements and reveals. Music comes from the user. For software, source the named product's actual interface. For other topics use relevant sourced media or an editorial typography beat. Match the requested deliverable. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
++  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. Use read_video_studio for the plan contract, resource shots, editorial graphics, shot transitions and sound library. Animate changes in position, scale, framing or emphasis. Use shot transitions at meaningful changes of idea, step or evidence, and let short adjacent beats cut. Keep the motion audio profile enabled unless the user asks for fewer effects. Select optional extra cues by exact asset ID for specific visible events. Music comes from the user. For software, source the actual interface. For other topics use relevant sourced media or an editorial motion graphic. Match the requested deliverable. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
 +export type VideoState = {
 +  job_id: string;
 +  status: string;
@@ -367,21 +367,51 @@ index 0000000..eaa6ed1
 +      };
 +    }
 +    const read = (path: string) => readFile(join(this.root, path), "utf8");
-+    const [skill, mapping, presets, planContract, palette] = await Promise.all([
-+      read(".agents/skills/muse-video-producer/SKILL.md"),
-+      read(".agents/skills/insiderforce-shorts-director/references/script-mapping.md"),
-+      read("remotion-test-v2/src/advancedPresets.catalog.json"),
-+      read(".agents/skills/muse-video-producer/references/plan-contract.md"),
-+      read("remotion-test-v2/public/studio-sfx/sound-library.json"),
-+    ]);
++    const [skill, mapping, presets, editorial, transitions, planContract, palette] =
++      await Promise.all([
++        read(".agents/skills/muse-video-producer/SKILL.md"),
++        read(".agents/skills/insiderforce-shorts-director/references/script-mapping.md"),
++        read("remotion-test-v2/src/advancedPresets.catalog.json"),
++        read("remotion-test-v2/src/editorialPresets.catalog.json"),
++        read("remotion-test-v2/src/transitionPresets.catalog.json"),
++        read(".agents/skills/muse-video-producer/references/plan-contract.md"),
++        read("remotion-test-v2/public/studio-sfx/sound-library.json"),
++      ]);
++    const soundLibrary = JSON.parse(palette) as {
++      source: string;
++      publisher: string;
++      license: string;
++      assets: {
++        id: string;
++        family: string;
++        description: string;
++        duration_ms: number;
++        anchor_kind: string;
++      }[];
++    };
 +    return {
 +      available: true,
 +      skill,
 +      script_mapping: mapping,
 +      presets: JSON.parse(presets),
-+      sound_palette: JSON.parse(palette),
++      editorial_presets: JSON.parse(editorial),
++      transition_presets: JSON.parse(transitions),
++      sound_palette: {
++        source: soundLibrary.source,
++        publisher: soundLibrary.publisher,
++        license: soundLibrary.license,
++        assets: soundLibrary.assets.map(
++          ({ id, family, description, duration_ms, anchor_kind }) => ({
++            id,
++            family,
++            description,
++            duration_ms,
++            anchor_kind,
++          }),
++        ),
++      },
 +      audio_policy:
-+        "Default to motion: score distinct animation stages and editorial emphasis with bundled studio effects. Use sound_events for extra intentional cues and include music_path only when the user supplies music.",
++        "Default to motion. The renderer syncs studio effects to graphic stages and outgoing-to-incoming shot handoffs. Select exact sound IDs in sound_events for intentional additions. Include music_path when the user supplies music.",
 +      plan_contract: planContract,
 +    };
 +  }
@@ -610,7 +640,7 @@ index 0000000..eaa6ed1
 +  return [
 +    tool(
 +      "read_video_studio",
-+      "Read Muse's video skill, source-first script mapping, actual resources, advanced preset catalog and example plan",
++      "Read Muse's video skill, source-first script mapping, shot and transition catalogs, sound library and plan contract",
 +      z.object({}),
 +      () => studio.guide(),
 +    ),
@@ -666,7 +696,7 @@ index 0000000..eaa6ed1
 +}
 diff --git a/docs/video-production.md b/docs/video-production.md
 new file mode 100644
-index 0000000..3d02b9e
+index 0000000..429dbe2
 --- /dev/null
 +++ b/docs/video-production.md
 @@ -0,0 +1,35 @@
@@ -680,7 +710,7 @@ index 0000000..3d02b9e
 +
 +| Tool | Result |
 +|---|---|
-+| `read_video_studio` | Maintained skill, script mapping, 19 compound shot definitions and the studio effect palette, and the topic-neutral plan contract |
++| `read_video_studio` | Maintained skill, script mapping, source and editorial shot definitions, handoff catalog, sound library and topic-neutral plan contract |
 +| `acquire_video_resources` | Original images or official inline SVG paths, dimensions, source URLs and SHA256; no invented replacement UI |
 +| `start_video_production` | Idempotent local job from an authored JSON script/resource/shot map |
 +| `video_production_status` | Real worker stage, final engineering receipt and signed playback URL |
@@ -688,7 +718,7 @@ index 0000000..3d02b9e
 +
 +Give Muse your topic, source material or script. Muse asks for the topic when it is missing and matches the requested deliverable. For a video, it builds assets and shots around the user’s script, then tracks the render to its receipt.
 +
-+The editing skill has 19 basic presets and 19 compound recipes. Muse scores preset stages and editorial emphasis with 37 studio effects by default. Add `sound_events` for specific extra accents, or pass `sound_library_path` for an optional local effect library. Supply your own background music via `music_path`. The reference analysis covers 87 full archived caption streams with six manually interpreted software arcs.
++The editing skill has 19 basic presets, 19 compound resource shots and 12 editorial graphics. Choose from 112 between-shot variants in 14 styles. Set `transition` on the incoming beat to use a handoff. The default mix scores visual stages and handoffs using 117 studio effects. Use `sound_events` to select individual assets and `sound_library_path` to import your own effects. Supply background music via `music_path`.
 +
 +Jobs persist under `remotion-test-v2/public/muse_jobs/<owner-hash>-<operation-hash>/`: plan, final-word timing, compiled timeline, editable cue sheet, master mix, MP4, engineering QA and revision receipt. The adapter executes fixed local Python/Remotion commands; plans contain data rather than JSX or shell commands. Repeating an operation ID with the identical plan returns its existing job. A changed edit requires a new operation ID.
 +

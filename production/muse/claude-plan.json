@@ -53,16 +53,6 @@
       "motion_anchor_words": [
         4,
         10
-      ],
-      "sound_events": [
-        {
-          "id": "main-move",
-          "offset_frames": 10,
-          "asset_id": "swish-light",
-          "sound_family": "soft_sweep",
-          "gain": 0.24,
-          "purpose": "Screenshot enters and title settles"
-        }
       ]
     },
     {
@@ -97,16 +87,6 @@
       ],
       "motion_anchor_words": [
         12
-      ],
-      "sound_events": [
-        {
-          "id": "main-move",
-          "offset_frames": 10,
-          "asset_id": "swish-short",
-          "sound_family": "soft_sweep",
-          "gain": 0.19,
-          "purpose": "Focus lifts the actual session crop"
-        }
       ]
     },
     {
@@ -165,16 +145,6 @@
         18,
         20,
         22
-      ],
-      "sound_events": [
-        {
-          "id": "main-move",
-          "offset_frames": 11,
-          "asset_id": "swish-low",
-          "sound_family": "soft_sweep",
-          "gain": 0.24,
-          "purpose": "Actual UI regions separate"
-        }
       ]
     },
     {
@@ -211,19 +181,8 @@
       ],
       "motion_anchor_words": [
         29
-      ],
-      "sound_events": [
-        {
-          "id": "main-move",
-          "offset_frames": 17,
-          "asset_id": "swish-short",
-          "sound_family": "soft_sweep",
-          "gain": 0.2,
-          "purpose": "Camera moves into code changes"
-        }
       ]
     }
   ],
-  "brand_asset_id": "claude-wordmark",
-  "sound_profile": "clean"
+  "brand_asset_id": "claude-wordmark"
 }

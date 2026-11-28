@@ -22,7 +22,7 @@ The [OpenMuse adapter patch](integrations/openmuse/video-studio.patch) is based 
 
 Write the script and resource map as JSON following [the executable plan contract](.agents/skills/muse-video-producer/references/plan-contract.md). The compiler binds contiguous script word ranges, semantic emphasis and motion anchors to actual final narration. Acquired asset hashes, source bounds, actual audio hashes and renderer dependencies are validated. The example [Claude map](production/muse/claude-plan.json) can be adapted to another subject without editing JSX. Script guidance is supported by [87 complete caption streams and six manually interpreted software arcs](analysis/SCRIPT_STRUCTURE_REPORT.json), with [whole-arc editorial decisions](.agents/skills/insiderforce-shorts-director/references/script-mapping.md).
 
-The expanded library has **32 motion recipes**: 19 small presets plus **13 compound shots**, including perspective source staging, real UI region separation, crop relays, masked reveals, continuity docks and depth stacks. The active sound bank is now **three sourced CC0 recordings**. Captions and preset stages are silent by default; explicit selected moves can use a quiet swish. The rejected 62-variant synthesized experiments are excluded from Muse.
+The expanded library has **32 motion recipes**: 19 small presets plus **13 compound shots**, including perspective source staging, real UI region separation, crop relays, masked reveals, continuity docks and depth stacks. The Muse example renders with narration only. Supply your own effects to opt into cue placement.
 
 `npm run build --prefix remotion-test-v2` now renders the Muse example by default. `render:sourced` preserves the previous approved sourced-resource baseline. The reusable default Muse example keeps its small media fixture under `public/muse-demo`; live job folders stay outside version control.
 
@@ -53,7 +53,7 @@ npm run render:sourced --prefix remotion-test-v2
 
 All **32 animation recipes** remain reusable: choose real resources, crops, timing and intensity through the Muse script map. The two silent galleries show 19 small presets and 13 compound shots. They do not force a soundtrack onto the next edit.
 
-Muse now uses a small [recorded sound palette](.agents/skills/insiderforce-audio-design/references/preset-sound-palette.md), `clean` or `silent` profiles and explicit `sound_events`. The current example replaces 48 automatic cues with four selected resource/focus sweeps. It has no word ticks, musical chimes or synthetic background bed. The voice and animation are preserved.
+Muse starts with narration only. To place effects you have chosen, supply a [local sound library](.agents/skills/insiderforce-audio-design/references/preset-sound-palette.md) and explicit `sound_events`. The animation and soundtrack can be edited independently.
 
 ```powershell
 npm run build --prefix remotion-test-v2

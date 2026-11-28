@@ -2,7 +2,7 @@
 
 The native guide returns `production/muse/claude-plan.json`, the live shot registry and acquired example assets. Use those JSON fields; create new editorial content. The compiler accepts an authored map rather than guessing a story from the number of sentences.
 
-Top-level: `id`, `subject`, `script`, `fps` (30), `assets`, `beats`; optional `brand_asset_id`, `voice_path` plus `timing_path`, `music_path`, `tail_frames`, `sound_profile` (`clean`, `silent`; default `clean`). Paths are relative to the editing repository. Media must be inside `remotion-test-v2/public`. The existing primary production manifest remains available for stricter claim/evidence review; this Muse map is a render contract, not an automatic external-claim verifier.
+Top-level: `id`, `subject`, `script`, `fps` (30), `assets`, `beats`; optional `brand_asset_id`, `voice_path` plus `timing_path`, `music_path`, `tail_frames`, `sound_library_path`, `sound_profile` (`clean` for user-selected effects, `silent` to omit them). Paths are relative to the editing repository. Media must be inside `remotion-test-v2/public`. The existing primary production manifest remains available for stricter claim/evidence review; this Muse map is a render contract, not an automatic external-claim verifier.
 
 An asset has `id`, `path`, `kind`, `width`, `height`, `sha256`, `source_url`, optionally `source_page`. Actual screenshots, recordings, sourced logos/media and captures are supported. Acquire first; do not write a hash for a nonexistent proposed resource.
 
@@ -23,7 +23,7 @@ A beat has:
   "accent_word_indices": [12, 17],
   "caption_effects": {"17": "underline"},
   "motion_anchor_words": [15],
-  "sound_events": [{"id": "focus-move", "anchor_word": 15, "offset_frames": 7, "asset_id": "swish-short", "gain": 0.20, "purpose": "Camera moves into the actual diff"}],
+  "sound_events": [{"id": "focus-move", "anchor_word": 15, "offset_frames": 7, "asset_id": "approved-move", "gain": 0.20, "purpose": "Camera moves into the actual diff"}],
   "intensity": 0.8,
   "evidence_mode": "visible_ui_context"
 }
@@ -46,4 +46,4 @@ To run outside Muse:
 Use `--prepare-only` to inspect the exact timeline/cues/master before rendering. Reusing a CLI job directory is a developer operation; native Muse calls enforce operation-ID identity and preserve earlier edits.
 
 
-Sound is independent of motion. Omit `sound_events` for quiet beats. Each selected event has a unique `id`, actual `asset_id` from Muse's small sound palette, `purpose`, and `anchor_word` plus optional `offset_frames`, or just a local `offset_frames`. Indices are global real narration tokens. No sound is inferred from caption accents, animation stages, preset names or every semantic anchor. `clean` omits crowded/duplicate cues within roughly 0.4 seconds unless intentional `allow_overlap: true` is supplied. `silent` emits no effects. Former dense profiles are retired in Muse and migrate to clean explicit events. An optional supplied music track remains separate.
+Sound is independent of motion. Give each selected event a unique ID, an asset ID from the user’s local sound library, a purpose, and an anchor in the beat. The manifest path must be under `remotion-test-v2/public/user-sfx/`. Without a supplied library, effects are omitted and the receipt flags any requested cues that were skipped. The mixer omits crowded accents unless `allow_overlap: true` is specified. An explicit `silent` profile omits all effects.

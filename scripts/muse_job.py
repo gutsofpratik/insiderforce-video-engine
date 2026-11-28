@@ -4,6 +4,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
 import subprocess
@@ -19,6 +20,29 @@ def read(path):return json.loads(path.read_text(encoding='utf-8-sig'))
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 def save(path,payload):
     temporary=path.with_suffix('.tmp');temporary.write_text(json.dumps(payload,indent=2),encoding='utf-8');temporary.replace(path)
+
+def load_user_sounds(manifest_path: Path, public: Path) -> list[dict]:
+    """Resolve and validate only the effect files selected by the user."""
+    library_root = (public / 'user-sfx').resolve()
+    manifest_path = manifest_path.resolve()
+    if not manifest_path.is_relative_to(library_root) or not library_root.is_relative_to(public.resolve()):
+        raise ValueError('Put the sound library manifest inside public/user-sfx')
+    assets = []
+    ids = set()
+    for entry in read(manifest_path)['assets']:
+        asset = (manifest_path.parent / entry['file']).resolve()
+        if not asset.is_relative_to(library_root) or not asset.is_file():
+            raise ValueError(f"Missing sound inside public/user-sfx: {entry['id']}")
+        if entry['id'] in ids:
+            raise ValueError(f"Duplicate sound asset ID: {entry['id']}")
+        ids.add(entry['id'])
+        anchor = entry['peak_anchor_ms']
+        if not isinstance(anchor, (int, float)) or not math.isfinite(anchor) or anchor < 0:
+            raise ValueError(f"Invalid sound anchor: {entry['id']}")
+        if sha(asset) != entry['sha256']:
+            raise ValueError(f"Sound bytes differ from the supplied manifest: {entry['id']}")
+        assets.append({**entry, 'file': asset.relative_to(public.resolve()).as_posix()})
+    return assets
 
 def run_job(job_id:str,plan_path:Path,prepare_only=False):
     if not re.fullmatch(r'[a-zA-Z0-9_-]{1,80}',job_id):raise ValueError('Invalid job ID')
@@ -59,16 +83,20 @@ def run_job(job_id:str,plan_path:Path,prepare_only=False):
                 command([sys.executable,str(AUDIO/'generate_voiceover.py'),'--text',plan['script'],'--out-wav',str(voice),'--out-json',str(timing),'--rate=+10%','--pitch=+0Hz'],'narration')
             plan['voice_path']=voice.relative_to(ROOT).as_posix()
         registry=read(ROOT/'remotion-test-v2/src/advancedPresets.catalog.json');timeline=compile_plan(plan,read(timing),ROOT,PUBLIC,registry)
-        library_path=PUBLIC/'sourced-sfx/sound-library.json'
-        if not library_path.is_file():command([sys.executable,str(ROOT/'scripts/acquire_curated_sfx.py'),'--out-dir',str(library_path.parent)],'acquire-recorded-sounds')
-        # The active bank is deliberately small. Rejected synthesis experiments are never loaded.
-        library=read(library_path)
-        assets=[{**asset,'file':'sourced-sfx/'+asset['file']} for asset in library['assets']]
-        requested_profile=plan.get('sound_profile','clean');profile=requested_profile if requested_profile in {'clean','silent'} else 'clean'
-        if profile!=requested_profile:timeline['warnings'].append('Legacy dense sound profile retired in Muse; clean explicit-event mapping applied.')
+        sound_events = timeline.get('audio_events', [])
+        library_path = None
+        assets = []
+        profile = 'silent'
+        if sound_events and plan.get('sound_profile') != 'silent':
+            if manifest := plan.get('sound_library_path'):
+                library_path = (ROOT / manifest).resolve()
+                assets = load_user_sounds(library_path, PUBLIC)
+                profile = 'clean'
+            else:
+                timeline['warnings'].append('Sound events omitted because no user sound library was supplied.')
         words=[{**word,'startFrame':word['startFrame']+beat['from'],'endFrame':word['endFrame']+beat['from']} for beat in timeline['beats'] for word in beat['words']]
-        cues=compile_cues(words,timeline.get('audio_events',[]),{'assets':assets},job,PUBLIC,plan.get('fps',30),profile)
-        timeline['audio_policy']={'profile':profile,'caption_sounds':'off','automatic_stage_sounds':'off','selected_cues':len(cues['cues']),'library':'sourced-sfx','music':'supplied track' if plan.get('music_path') else 'none'}
+        cues=compile_cues(words,sound_events,{'assets':assets},job,PUBLIC,plan.get('fps',30),profile)
+        timeline['audio_policy']={'profile':profile,'caption_sounds':'off','automatic_stage_sounds':'off','selected_cues':len(cues['cues']),'library':plan.get('sound_library_path') if library_path else None,'music':'supplied track' if plan.get('music_path') else 'none'}
         save(job/'cues.json',cues);master=job/'master.wav'
         args=[sys.executable,str(AUDIO/'mix_audio.py'),'--voice',str(voice),'--alignment',str(timing),'--cues',str(job/'cues.json'),'--out',str(master),'--duration',str(timeline['canvas']['duration_frames']/timeline['canvas']['fps'])]
         if plan.get('music_path'):
@@ -87,7 +115,9 @@ def run_job(job_id:str,plan_path:Path,prepare_only=False):
         for cue in cues['cues']:
             path=(job/cue['asset']).resolve();dependencies[path.relative_to(ROOT).as_posix()]=sha(path)
         dependencies[timing.relative_to(ROOT).as_posix()]=sha(timing)
-        build_sources=[Path(__file__),ROOT/'scripts/muse_pipeline.py',ROOT/'scripts/build_preset_cues.py',ROOT/'scripts/acquire_curated_sfx.py',library_path,AUDIO/'mix_audio.py',AUDIO/'audio_utils.py',AUDIO/'audio_qa.py',plan_path.resolve(),job/'cues.json',master,master.with_suffix('.mix.json')]
+        build_sources=[Path(__file__),ROOT/'scripts/muse_pipeline.py',ROOT/'scripts/build_preset_cues.py',AUDIO/'mix_audio.py',AUDIO/'audio_utils.py',AUDIO/'audio_qa.py',plan_path.resolve(),job/'cues.json',master,master.with_suffix('.mix.json')]
+        if library_path:
+            build_sources.append(library_path)
         if plan.get('music_path'):build_sources.append(ROOT/plan['music_path'])
         for path in build_sources:dependencies[path.resolve().relative_to(ROOT).as_posix()]=sha(path)
         timeline['source_dependencies']=dependencies

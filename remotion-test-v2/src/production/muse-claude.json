@@ -742,49 +742,12 @@
       "purpose": "Semantic focus changes with the spoken clause"
     }
   ],
-  "audio_events": [
-    {
-      "id": "one-workspace-main-move",
-      "offset_frames": 10,
-      "asset_id": "swish-light",
-      "sound_family": "soft_sweep",
-      "gain": 0.24,
-      "purpose": "Screenshot enters and title settles",
-      "event_frame": 10
-    },
-    {
-      "id": "sessions-main-move",
-      "offset_frames": 10,
-      "asset_id": "swish-short",
-      "sound_family": "soft_sweep",
-      "gain": 0.19,
-      "purpose": "Focus lifts the actual session crop",
-      "event_frame": 153
-    },
-    {
-      "id": "work-panels-main-move",
-      "offset_frames": 11,
-      "asset_id": "swish-low",
-      "sound_family": "soft_sweep",
-      "gain": 0.24,
-      "purpose": "Actual UI regions separate",
-      "event_frame": 206
-    },
-    {
-      "id": "review-main-move",
-      "offset_frames": 17,
-      "asset_id": "swish-short",
-      "sound_family": "soft_sweep",
-      "gain": 0.2,
-      "purpose": "Camera moves into code changes",
-      "event_frame": 346
-    }
-  ],
+  "audio_events": [],
   "source_dependencies": {
     "remotion-test-v2/public/muse-demo/voice.wav": "051a4b3a2f6ea01d2e8efa4ed9c5c3200652714875f8a247498665d586910c99",
     "remotion-test-v2/public/sourced_claude/desktop-interface.png": "4e75be7806ab29ca82bab4c63c84fafd88f252581b5d8ae92e536ebcd3c94a29",
     "remotion-test-v2/public/sourced_claude/claude-official-wordmark.svg": "3f2f5db5f788a98c68a18aa09518eebc65ed8ee55e08c390d5b5df96d640eafc",
-    "remotion-test-v2/public/muse-demo/master.wav": "fe4f15619864d84152641797bd5b6e95186bed1d5d9c6b4661a9a43b845d8ba1"
+    "remotion-test-v2/public/muse-demo/master.wav": "84e9fb86baa967a1c7e5ef46fa727f539f43ba301a7c4d4098e66194a7e96bed"
   },
   "warnings": [],
   "reviews": {
@@ -798,10 +761,10 @@
     "source_audio_sha256": "051a4b3a2f6ea01d2e8efa4ed9c5c3200652714875f8a247498665d586910c99",
     "human_reviewed": false
   },
-  "audio_master_sha256": "fe4f15619864d84152641797bd5b6e95186bed1d5d9c6b4661a9a43b845d8ba1",
+  "audio_master_sha256": "84e9fb86baa967a1c7e5ef46fa727f539f43ba301a7c4d4098e66194a7e96bed",
   "example_origin": {
-    "native_job_id": "3477cdab157537bd-3ca1c3af370fe70cb8c3af6cb37f47bac04de5f6",
-    "native_output_sha256": "b02b7bbb4d2a8d70c0251c39b47893a045c7bea085e5d2d06900108c3bf75369",
+    "native_job_id": "claude-voice-only",
+    "native_output_sha256": "2793a5a3a75ec3da4dd5f1e1178d34b11d9ff73cd3be4d15bbb86369b79e0198",
     "reviews": {
       "script": "pending",
       "motion": "pending",

@@ -40,7 +40,7 @@ For captions, assign `motionPreset: 'word-lift' | 'word-punch'` per `KineticWord
 
 ## Sound is an independent editorial choice
 
-The table records historical candidate pairings, not automatic playback. Muse now uses only explicit sparse sound events from its small recorded palette; captions remain silent. The old synthesized banks are not loaded by Muse. Both preset galleries are silent so the same motion can receive a different soundtrack in each video.
+The table records historical candidate pairings, not automatic playback. Muse now uses only explicit sparse sound events from the user’s local effects library; captions remain silent. The old synthesized banks are not loaded by Muse. Both preset galleries are silent so the same motion can receive a different soundtrack in each video.
 
 ## One selected audio event, one cue identity
 

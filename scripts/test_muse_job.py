@@ -10,8 +10,6 @@ class JobCancellationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);public=root/'remotion-test-v2/public';public.mkdir(parents=True)
             (root/'remotion-test-v2/src').mkdir();(root/'remotion-test-v2/src/advancedPresets.catalog.json').write_text('{"presets":[]}')
-            for name in ['sourced-sfx']:
-                (public/name).mkdir();(public/name/'sound-library.json').write_text('{"assets":[]}')
             (public/'voice.wav').write_bytes(b'voice');(public/'words.json').write_text('{"words":[]}')
             plan=root/'plan.json';plan.write_text(json.dumps({'script':'A real script','assets':[{}],'beats':[{}],'voice_path':'remotion-test-v2/public/voice.wav','timing_path':'remotion-test-v2/public/words.json'}))
             job=public/'muse_jobs/cancel-test'
@@ -23,4 +21,26 @@ class JobCancellationTests(unittest.TestCase):
             with patch.object(muse_job,'ROOT',root),patch.object(muse_job,'PUBLIC',public),patch.object(muse_job,'compile_plan',return_value=timeline),patch.object(muse_job.subprocess,'Popen',FinishedProcess):
                 with self.assertRaises(InterruptedError):muse_job.run_job('cancel-test',plan)
             self.assertEqual(json.loads((job/'status.json').read_text())['status'],'cancelled');self.assertFalse((job/'receipt.json').exists())
+
+    def test_user_library_resolves_selected_file_and_rejects_changed_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            public = Path(directory)
+            library = public / 'user-sfx'
+            library.mkdir()
+            sound = library / 'move.wav'
+            sound.write_bytes(b'user-selected effect fixture')
+            manifest = library / 'sound-library.json'
+            manifest.write_text(json.dumps({'assets': [{
+                'id': 'approved-move',
+                'family': 'transition',
+                'file': sound.name,
+                'peak_anchor_ms': 50,
+                'sha256': muse_job.sha(sound),
+            }]}), encoding='utf-8')
+            assets = muse_job.load_user_sounds(manifest, public)
+            self.assertEqual(assets[0]['file'], 'user-sfx/move.wav')
+            sound.write_bytes(b'changed fixture')
+            with self.assertRaisesRegex(ValueError, 'bytes differ'):
+                muse_job.load_user_sounds(manifest, public)
+
 if __name__=='__main__':unittest.main()

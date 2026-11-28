@@ -292,10 +292,10 @@ index 0000000..5aca402
 +}
 diff --git a/apps/server/src/video-studio.ts b/apps/server/src/video-studio.ts
 new file mode 100644
-index 0000000..556d02f
+index 0000000..8a9bd98
 --- /dev/null
 +++ b/apps/server/src/video-studio.ts
-@@ -0,0 +1,370 @@
+@@ -0,0 +1,369 @@
 +import { spawn } from "node:child_process";
 +import { createHash } from "node:crypto";
 +import { access, mkdir, open, readFile, stat, writeFile } from "node:fs/promises";
@@ -367,13 +367,12 @@ index 0000000..556d02f
 +      };
 +    }
 +    const read = (path: string) => readFile(join(this.root, path), "utf8");
-+    const [skill, mapping, presets, example, resources, sounds] = await Promise.all([
++    const [skill, mapping, presets, example, resources] = await Promise.all([
 +      read(".agents/skills/muse-video-producer/SKILL.md"),
 +      read(".agents/skills/insiderforce-shorts-director/references/script-mapping.md"),
 +      read("remotion-test-v2/src/advancedPresets.catalog.json"),
 +      read("production/muse/claude-plan.json"),
 +      read("remotion-test-v2/public/sourced_claude/assets.json"),
-+      read("remotion-test-v2/public/sourced-sfx/sound-library.json"),
 +    ]);
 +    return {
 +      available: true,
@@ -390,13 +389,13 @@ index 0000000..556d02f
 +          }: Record<string, unknown>) => motion,
 +        ),
 +      },
-+      sound_palette: JSON.parse(sounds),
++      sound_palette: { assets: [] },
 +      audio_policy:
-+        "Default clean: captions are silent and motion presets do not automatically make sound. Author only a few sound_events for significant moves; use the three recorded swishes or silence. No automatic synthetic music. Leave quiet holds. Never load the retired synthesized banks.",
++        "Default to narration only. Place effects only when the user supplies a local sound_library_path and selects the effect cues. Sound design is owned by the user.",
 +      example_plan: JSON.parse(example),
 +      acquired_example_resources: JSON.parse(resources),
 +      plan_contract:
-+        "Write new script and contiguous zero-based word_range [start,endExclusive] for each beat. Beat has id,role,understanding,preset or auto,resources [{asset_id,crop?,label?}],headline,accent_word_indices,motion_anchor_words. Optional sound_events [{id,asset_id,purpose,gain,anchor_word? or offset_frames}] explicitly select sparse sound. sound_profile is clean or silent. Caption emphasis never requires a sound. Assets require id,path under remotion-test-v2/public,kind,width,height,sha256,source_url. Source screenshots show visible UI; do not claim fabricated execution. A source-focus trajectory uses crops from the same image. Optional voice_path requires matching timing_path; omit both for actual provider-generated narration. Optional music_path must be in public and intentionally supplied. No template strings or JSX in the plan.",
++        "Write new script and contiguous zero-based word_range [start,endExclusive] for each beat. Beat has id,role,understanding,preset or auto,resources [{asset_id,crop?,label?}],headline,accent_word_indices,motion_anchor_words. Optional sound_events [{id,asset_id,purpose,gain,anchor_word? or offset_frames}] use only user-selected effects from sound_library_path under remotion-test-v2/public/user-sfx. Omit both for narration only. Assets require id,path under remotion-test-v2/public,kind,width,height,sha256,source_url. Source screenshots show visible UI; do not claim fabricated execution. A source-focus trajectory uses crops from the same image. Optional voice_path requires matching timing_path; omit both for actual provider-generated narration. Optional music_path must be in public and intentionally supplied. No template strings or JSX in the plan.",
 +    };
 +  }
 +  async start(
@@ -668,7 +667,7 @@ index 0000000..556d02f
 +}
 diff --git a/docs/video-production.md b/docs/video-production.md
 new file mode 100644
-index 0000000..b174dd7
+index 0000000..f820af1
 --- /dev/null
 +++ b/docs/video-production.md
 @@ -0,0 +1,35 @@
@@ -690,7 +689,7 @@ index 0000000..b174dd7
 +
 +Ask Muse, for example: “Create a vertical explainer about this product using its real logo/screenshots, an outcome-led script, useful UI detail shots, and the advanced motion library. Keep the voice clear and use restrained detailed sound.” Muse should research/acquire the actual subject, write the script map and delegate the production. A returned queued job is pending work. The durable worker checks it on scheduled runs without repeatedly asking the user to continue, and reports a real failure when the renderer/QA fails.
 +
-+The editing skill keeps 19 basic presets plus 13 compound recipes. Sound is independent: Muse uses three sourced CC0 swishes with a clean or silent profile, no automatic word/stage cues and no synthetic music bed. Selected `sound_events` belong to meaningful moves; the current sample uses four. The rejected synthesized banks are not loaded. The script analysis covers 87 full archived caption streams with six manually interpreted software arcs, keeping lexical estimates distinct from observed narrative progression. It is not a fixed five-act template or a claim to recover the reference creator's project.
++The editing skill keeps 19 basic presets and 13 compound recipes. The default example renders with narration only. For effects the user has selected, pass `sound_library_path` for the local manifest and explicit `sound_events`. The sound palette in the studio guide is empty until the user supplies their own effects through the plan. The reference analysis covers 87 full archived caption streams with six manually interpreted software arcs.
 +
 +Jobs persist under `remotion-test-v2/public/muse_jobs/<owner-hash>-<operation-hash>/`: plan, final-word timing, compiled timeline, editable cue sheet, master mix, MP4, engineering QA and revision receipt. The adapter executes fixed local Python/Remotion commands; plans contain data rather than JSX or shell commands. Repeating an operation ID with the identical plan returns its existing job. A changed edit requires a new operation ID.
 +

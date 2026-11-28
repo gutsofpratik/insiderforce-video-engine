@@ -33,4 +33,4 @@ The `AdvancedMotionLibrary` composition demonstrates all recipes with original C
 Reference observations include 046 f317–338 (artifact transport), f889–911 (three distinct showcase resources), f1317–1339 (vertical transport), 062 f0–11 (editorial hierarchy), f399–410 (persistent context), f1219–1241 (detail overview to editorial reset), and 031 f547–569 (directional resource handoff). Perspective decomposition, spotlight, crop relays and sound layering extend that grammar. They are not claims that the reference uses these exact 13 effects.
 
 
-Reuse these same animations across subjects and across shots with changed resources, crop targets, timings and intensity. The native Muse guide omits the retired sound-family suggestions: a separate explicit sound map controls the small recorded palette. No component in this catalog automatically plays an effect.
+Reuse these same animations across subjects and across shots with changed resources, crop targets, timings and intensity. The native Muse guide omits the retired sound-family suggestions: a separate explicit sound map controls user-supplied effects. No component in this catalog automatically plays an effect.

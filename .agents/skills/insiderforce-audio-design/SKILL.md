@@ -21,11 +21,7 @@ The optional `faster-whisper` dependency runs locally on CPU; its first invocati
 
 ## Effects and music
 
-Use the [small recorded sound palette](references/preset-sound-palette.md). Muse defaults to `clean`: captions, emphasized words and preset stages are silent unless the script map explicitly selects a meaningful sound event. Choose a few useful resource moves, focus changes or transitions and leave the rest quiet. The animation and its sound are separate reusable choices.
-
-The active bank has three CC0 physical swish recordings by artisticdude, with source/processing hashes and explicit peak anchors. It replaces the rejected generated ticks, pops, glass chimes and automatic rises. Those experimental banks are retained only where historical fixtures reference them; Muse never loads them and never regenerates them. Do not select sounds by library size or assume a sound is pleasant because it passes meters.
-
-Use supplied/licensed audio when it suits the action. Avoid an automatic music bed; `music_path` is optional and should identify an intentionally chosen track. Do not stack an arrival, settle, word cue and focus sweep on the same event. The clean compiler omits duplicate/crowded accents; an intentional layered cue can explicitly opt into overlap. No per-video effect quota is mandatory.
+Muse renders narration only by default. For effects the user has chosen and supplied, follow the [local library format](references/preset-sound-palette.md) and use explicit events linked to the intended action. Music is also optional and user supplied. Keep captions and animation stages independent of sound.
 
 Anchor each cue explicitly by onset, measured envelope peak or another known sample offset. A blanket −2-frame start is not a measured channel rule: a 420 ms sweep peaks much later in its file than a 30 ms tick. Keep cue sheets editable, with asset, gain, visual event frame and anchor offset. See [sfx-and-music-mix.md](references/sfx-and-music-mix.md).
 

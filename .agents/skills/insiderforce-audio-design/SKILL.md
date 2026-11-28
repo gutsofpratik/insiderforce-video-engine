@@ -21,7 +21,7 @@ The optional `faster-whisper` dependency runs locally on CPU; its first invocati
 
 ## Effects and music
 
-Muse renders narration only by default. For effects the user has chosen and supplied, follow the [local library format](references/preset-sound-palette.md) and use explicit events linked to the intended action. Music is also optional and user supplied. Keep captions and animation stages independent of sound.
+Muse scores compound motion with the bundled [studio effects](references/preset-sound-palette.md). Give movement, contact, and the reveal distinct sounds where each beat carries a visible change. Accent selected typography on its arrival. The user supplies background music. Keep dialogue clear and use the timing point recorded by the effect library.
 
 Anchor each cue explicitly by onset, measured envelope peak or another known sample offset. A blanket −2-frame start is not a measured channel rule: a 420 ms sweep peaks much later in its file than a 30 ms tick. Keep cue sheets editable, with asset, gain, visual event frame and anchor offset. See [sfx-and-music-mix.md](references/sfx-and-music-mix.md).
 

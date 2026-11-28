@@ -28,7 +28,90 @@ export const AdvancedShot:React.FC<{preset:string;resources:SourceResource[];hea
   const full=resource.crop??FULL;
   const panel=(res:SourceResource,w:number,h:number,x:number,y:number,extra:React.CSSProperties={},crop?:Crop)=><SourcePanel resource={res} width={w} height={h} crop={crop} style={{left:x,top:y,...extra}}/>;
   const midY=height*.13;let content:React.ReactNode;
-  if(preset==='cinematic-resource'){
+  if (preset === 'orbit-aperture') {
+    const opening = ease(frame, 0, 26);
+    const arc = Math.sin(opening * Math.PI);
+    const radius = mix(2, 76, opening);
+    const motion = (1-opening)*power;
+    content = <>
+      <div style={{position:'absolute',left:width*.06,top:height*.13,width:width*.88,height:height*.70,clipPath:`circle(${radius}% at ${mix(35,50,opening)}% 50%)`}}>
+        {panel(resource,width*.88,height*.70,0,0,{transform:`translate(${-66*motion}px,${-44*arc*power}px) rotate(${-7*motion}deg) scale(${1+.16*motion})`})}
+      </div>
+      <svg width={width} height={height} style={{position:'absolute',pointerEvents:'none'}}>
+        <ellipse cx={width*.50} cy={height*.48} rx={width*.44} ry={height*.33}
+          transform={`rotate(-12 ${width*.5} ${height*.48})`} fill="none" stroke={accent}
+          strokeWidth={3} pathLength={1} strokeDasharray="1" strokeDashoffset={1-opening} opacity={arc*.65}/>
+      </svg>
+    </>;
+  } else if (preset === 'hinge-reveal') {
+    const turn = ease(frame, anchors[0]??24, 26);
+    const face = turn < .5 ? resource : second;
+    const angle = (turn < .5 ? -180*turn : 180*(1-turn)) * (reducedMotion ? 0 : 1);
+    content = <div style={{position:'absolute',left:width*.055,top:height*.115,width:width*.89,height:height*.74,perspective:1250}}>
+      {panel(face,width*.89,height*.74,0,0,{transform:`rotateY(${angle}deg)`,transformOrigin:'left center',filter:`brightness(${1-Math.sin(Math.PI*turn)*.25*power})`})}
+      <div style={{position:'absolute',inset:'0 auto 0 0',width:4,background:accent,opacity:Math.sin(Math.PI*turn)}}/>
+    </div>;
+  } else if (preset === 'match-cut-wipe') {
+    const wipe = ease(frame, anchors[0]??24, 19);
+    const travel = 4*wipe*(1-wipe);
+    const x = width*.04;
+    const w = width*.92;
+    content = <>
+      {panel(resource,w,height*.70,x,height*.13)}
+      {panel(second,w,height*.70,x,height*.13,{clipPath:`inset(0 ${(1-wipe)*100}% 0 0 round 18px)`,filter:`blur(${travel*2.2*power}px)`})}
+      <div style={{position:'absolute',top:height*.13,left:x+w*wipe-2,width:4,height:height*.70,background:accent,boxShadow:`0 0 22px ${accent}`,opacity:travel}}/>
+    </>;
+  } else if (preset === 'precision-scan') {
+    const scan = ease(frame, 3, 15);
+    const lock = ease(frame, 11, 8);
+    const zoom = ease(frame, anchors[0]??25, 17);
+    const x = width*.06;
+    const y = height*.13;
+    const w = width*.88;
+    const h = height*.70;
+    const area = second.crop??FULL;
+    const crop = {x:mix(full.x,area.x,zoom),y:mix(full.y,area.y,zoom),width:mix(full.width,area.width,zoom),height:mix(full.height,area.height,zoom)};
+    const bx=x+w*.10, by=y+h*.12, bw=w*.80, bh=h*.76;
+    const corner = 32;
+    const brackets = `M${bx+corner} ${by}H${bx}v${corner} M${bx+bw-corner} ${by}h${corner}v${corner} M${bx} ${by+bh-corner}v${corner}h${corner} M${bx+bw} ${by+bh-corner}v${corner}h-${corner}`;
+    content = <>
+      {panel(resource,w,h,x,y,{},crop)}
+      <div style={{position:'absolute',left:x,top:y+h*scan,width:w,height:3,background:accent,boxShadow:`0 0 30px 5px ${accent}`,opacity:4*scan*(1-scan)}}/>
+      <svg width={width} height={height} style={{position:'absolute',pointerEvents:'none'}}>
+        <path d={brackets} fill="none" stroke={accent} strokeWidth={4} opacity={lock*(1-zoom*.7)}/>
+      </svg>
+    </>;
+  } else if (preset === 'mosaic-assemble') {
+    const tiles = [
+      {x:width*.035,y:height*.10,w:width*.54,h:height*.73},
+      {x:width*.60,y:height*.10,w:width*.365,h:height*.35},
+      {x:width*.60,y:height*.48,w:width*.365,h:height*.35},
+    ];
+    content = <>
+      {tiles.map((tile,i)=>{
+        const dock = ease(frame, i*10, 13);
+        const shift = (1-dock)*power;
+        return <React.Fragment key={i}>{panel(resources[i],tile.w,tile.h,tile.x,tile.y,{
+          opacity:dock,transform:`perspective(900px) translate(${(i===0?-85:85)*shift}px,${75*shift}px) rotateX(${14*shift}deg) scale(${1-.10*shift})`
+        })}</React.Fragment>;
+      })}
+      <div style={{position:'absolute',left:width*.035,top:height*.87,height:3,width:width*.93*ease(frame,34,10),background:accent}}/>
+    </>;
+  } else if (preset === 'impact-poster') {
+    const title = ease(frame, 0, 10);
+    const land = ease(frame, 8, 12);
+    const rebound = frame >= 20 && frame <= 30 ? Math.sin((frame-20)*Math.PI/10)*.045*power : 0;
+    const ring = ease(frame, 20, 16);
+    content = <>
+      {headline && <div style={{position:'absolute',inset:'0 35px auto',textAlign:'center',fontSize:69,fontWeight:800,letterSpacing:-2,lineHeight:1.03,opacity:title,
+        transform:`translateY(${(1-title)*45*power}px) scale(${.89+title*.11})`}}>{headline}</div>}
+      {panel(resource,width*.89,height*.60,width*.055,height*.22,{
+        opacity:land,transform:`translateY(${(1-land)*210*power}px) scale(${.88+land*.12-rebound})`
+      })}
+      <div style={{position:'absolute',left:width*.14,top:height*.29,width:width*.72,height:height*.46,boxSizing:'border-box',
+        border:`3px solid ${accent}`,borderRadius:22,opacity:frame<20?0:(1-ring)*.68,transform:`scale(${1+.42*ring})`,pointerEvents:'none'}}/>
+    </>;
+  } else if(preset==='cinematic-resource'){
     const tilt=(1-p)*power;
     content=<><div style={{position:'absolute',inset:'10% 5%',background:`radial-gradient(ellipse,#d5bcb150,transparent 68%)`,opacity:p}}/><div style={{position:'absolute',left:width*.03,top:midY,width:width*.94,height:height*.67,perspective:1600}}>{panel(resource,width*.94,height*.67,0,0,{opacity:p,transform:`translateY(${tilt*90}px) rotateX(${tilt*14}deg) rotateY(${-tilt*12}deg) scale(${1-tilt*.10})`})}</div><Tag text={headline||resource.label} x={width*.08} y={height*.84} p={ease(frame,12,12)} accent={accent}/></>;
   }else if(preset==='ui-plane-explode'){

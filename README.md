@@ -22,7 +22,7 @@ The [OpenMuse adapter patch](integrations/openmuse/video-studio.patch) is based 
 
 Write the script and resource map as JSON following [the executable plan contract](.agents/skills/muse-video-producer/references/plan-contract.md). The compiler binds contiguous script word ranges, semantic emphasis and motion anchors to actual final narration. Acquired asset hashes, source bounds, actual audio hashes and renderer dependencies are validated. Each job takes its script and assets from the user’s topic. Text-led topics can use `editorial-type` without visual assets. Script guidance is supported by [87 complete caption streams and six manually interpreted software arcs](analysis/SCRIPT_STRUCTURE_REPORT.json), with [whole-arc editorial decisions](.agents/skills/insiderforce-shorts-director/references/script-mapping.md).
 
-The expanded library has **32 motion recipes**: 19 small presets plus **13 compound shots**, including perspective source staging, real UI region separation, crop relays, masked reveals, continuity docks and depth stacks. The Muse example renders with narration only. Supply your own effects to opt into cue placement.
+The library has **38 motion recipes**: 19 basic animations and 19 compound shots, including apertures, perspective folds, match wipes, scans, mosaics and impact reveals. Muse scores meaningful visual events using 37 bundled studio effects.
 
 Provide your own plan for a full Muse render. The command below expects the plan you authored for your topic. Use `--prepare-only` to generate props, cues and audio before rendering.
 
@@ -44,13 +44,14 @@ For a named product, acquire its actual logo, app screenshots or published foota
 
 ## Reusable motion and optional sound
 
-All **32 animation recipes** remain reusable: choose real resources, crops, timing and intensity through the Muse script map. The two silent galleries show 19 small presets and 13 compound shots. They do not force a soundtrack onto the next edit.
+Reuse the **38 animation recipes** with your topic assets, crops and timing. The Studio galleries demonstrate the presets with abstract artwork.
 
-Muse starts with narration only. To place effects you have chosen, supply a [local sound library](.agents/skills/insiderforce-audio-design/references/preset-sound-palette.md) and explicit `sound_events`. The animation and soundtrack can be edited independently.
+Muse uses motion sound effects by default. Pass `music_path` for your background track and use the [sound library contract](.agents/skills/insiderforce-audio-design/references/preset-sound-palette.md) for extra cues and optional imported effects.
 
 ```powershell
 npm run render:presets --prefix remotion-test-v2
 npm run render:advanced --prefix remotion-test-v2
+npm run render:motion-update --prefix remotion-test-v2
 ```
 
 The galleries use abstract artwork to preview motion. Use actual topic assets or text-led beats in production.

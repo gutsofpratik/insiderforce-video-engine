@@ -2,7 +2,7 @@
 
 Begin with the user’s topic or supplied script. The studio guide provides the shot registry and this contract. It supplies no default subject, narration or assets. If the user asks only for a script, stop at that deliverable.
 
-Top-level: `id`, `subject`, `script`, `fps` (30), `assets`, `beats`; optional `brand_asset_id`, `voice_path` plus `timing_path`, `music_path`, `tail_frames`, `sound_library_path`, `sound_profile` (`clean` for user-selected effects, `silent` to omit them). Paths are relative to the editing repository. Media must be inside `remotion-test-v2/public`. The existing primary production manifest remains available for stricter claim/evidence review; this Muse map is a render contract, not an automatic external-claim verifier.
+Top-level: `id`, `subject`, `script`, `fps` (30), `assets`, `beats`; optional `brand_asset_id`, `voice_path` plus `timing_path`, `music_path`, `tail_frames`, `sound_library_path`, `sound_profile` (`motion` by default, `clean` for only explicit cues, `silent` to omit effects). Paths are relative to the editing repository. Media must be inside `remotion-test-v2/public`. The existing primary production manifest remains available for stricter claim/evidence review; this Muse map is a render contract, not an automatic external-claim verifier.
 
 An asset has `id`, `path`, `kind`, `width`, `height`, `sha256`, `source_url`, optionally `source_page`. Actual screenshots, recordings, sourced logos/media and captures are supported. Acquire first; do not write a hash for a nonexistent proposed resource.
 
@@ -26,4 +26,4 @@ To run outside Muse:
 
 Use `--prepare-only` to inspect the exact timeline/cues/master before rendering. Reusing a CLI job directory is a developer operation; native Muse calls enforce operation-ID identity and preserve earlier edits.
 
-Sound is independent of motion. Give each selected event a unique ID, an asset ID from the user’s local sound library, a purpose, and an anchor in the beat. The manifest path must be under `remotion-test-v2/public/user-sfx/`. Without a supplied library, effects are omitted and the receipt flags any requested cues that were skipped. The mixer omits crowded accents unless `allow_overlap: true` is specified. An explicit `silent` profile omits all effects.
+The `motion` profile scores significant preset stages and text emphasis. Add explicit `sound_events` with a unique ID, an asset ID or family, a purpose, and an anchor in the beat. It gives explicit cues priority when they fall near an automatic cue. Set `sound: "silent"` on an individual beat to suppress its automatic cues, or `sound_profile: "silent"` for the whole video. Import your own library with `sound_library_path` under `remotion-test-v2/public/user-sfx/` and supply background music separately via `music_path`.

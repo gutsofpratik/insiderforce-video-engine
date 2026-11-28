@@ -39,5 +39,22 @@ class PresetSoundTests(unittest.TestCase):
         self.assertEqual(len(data['cues']),1);self.assertEqual(data['cues'][0]['asset_id'],'one');self.assertEqual(data['skipped'][0]['id'],'redundant')
         self.assertEqual(compile_cues([],events,library,Path('/tmp/out'),Path('/tmp/sfx'),profile='silent')['cues'],[])
 
+    def test_motion_preserves_sync_points_varies_assets_and_prefers_manual_cues(self):
+        folder = ROOT/'remotion-test-v2/public/studio-sfx'
+        library = json.loads((folder/'sound-library.json').read_text())
+        events = [
+            {'id':'move-1','event_frame':15,'sound_family':'movement','purpose':'First move'},
+            {'id':'move-2','event_frame':26,'sound_family':'movement','purpose':'Second move'},
+            {'id':'automatic','event_frame':42,'sound_family':'impact','purpose':'Automatic contact'},
+            {'id':'manual','event_frame':43,'asset_id':'click-snap-soft','priority':10,'purpose':'Chosen contact'},
+        ]
+        result = compile_cues([],events,library,folder,folder,profile='motion')
+        cues = result['cues']
+        self.assertEqual([cue['visual_id'] for cue in cues],['move-1','move-2','manual'])
+        self.assertNotEqual(cues[0]['asset_id'],cues[1]['asset_id'])
+        selected = next(asset for asset in library['assets'] if asset['id']=='click-snap-soft')
+        self.assertEqual(cues[-1]['anchor_ms'],selected['sync_anchor_ms'])
+        self.assertEqual(cues[-1]['anchor'],'sync')
+
 
 if __name__=='__main__':unittest.main()

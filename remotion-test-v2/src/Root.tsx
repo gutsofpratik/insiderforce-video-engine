@@ -1,7 +1,7 @@
 import React from 'react';
 import { Composition, Folder } from 'remotion';
 import {PresetGallery,PRESET_GALLERY_DURATION} from './PresetGallery';
-import {AdvancedPresetGallery,ADVANCED_GALLERY_DURATION} from './AdvancedPresetGallery';
+import {AdvancedPresetGallery,ADVANCED_GALLERY_DURATION,MotionUpdateReel,MOTION_UPDATE_DURATION} from './AdvancedPresetGallery';
 import {MuseMappedShort} from './MuseMappedShort';
 import {ProofFirstShort, PROOF_FIRST_EPISODES, ProofFirstFormat} from './ProofFirstShort';
 import { KraftoMcpShort } from './KraftoMcpShort';
@@ -25,6 +25,7 @@ export const RemotionRoot: React.FC = () => {
     <>
 
       <Composition id="MotionPresetLibrary" component={PresetGallery} durationInFrames={PRESET_GALLERY_DURATION} fps={30} width={1080} height={1920}/>
+      <Composition id="MotionUpdateReel" component={MotionUpdateReel} durationInFrames={MOTION_UPDATE_DURATION} fps={30} width={1080} height={1920}/>
       <Composition id="AdvancedMotionLibrary" component={AdvancedPresetGallery} durationInFrames={ADVANCED_GALLERY_DURATION} fps={30} width={1080} height={1920}/>
 
       <Composition id="MuseMappedShort" component={MuseMappedShort} defaultProps={{timeline:null}} durationInFrames={1} fps={30} width={1080} height={1920} calculateMetadata={({props})=>props.timeline ? {durationInFrames:props.timeline.canvas.duration_frames,fps:props.timeline.canvas.fps} : {}}/>

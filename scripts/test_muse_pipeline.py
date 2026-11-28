@@ -60,6 +60,9 @@ class MusePlanTests(unittest.TestCase):
         self.assertEqual(result['beats'][0]['preset'], 'editorial-type')
         self.assertEqual(result['beats'][0]['resources'], [])
         self.assertIsNone(result['brand_src'])
+        self.assertIn('pop', {event['sound_family'] for event in result['motion_events']})
+        self.plan['beats'][0]['sound']='silent'
+        self.assertEqual(self.compile()['motion_events'],[])
         self.plan['subject'] = ''
         with self.assertRaisesRegex(ValueError, 'requested topic'):
             self.compile()

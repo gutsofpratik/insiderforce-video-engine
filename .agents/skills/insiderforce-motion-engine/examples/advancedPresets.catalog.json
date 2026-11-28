@@ -15,20 +15,22 @@
       "min_resources": 1,
       "recommended_frames": 90,
       "min_hold_frames": 18,
-      "sound_family": "air_rise",
-      "settle_family": "tactile_settle",
       "stages": [
         {
           "id": "arrival",
-          "offset": 10,
-          "sound_family": "air_rise",
-          "gain": 0.16
+          "offset": 8,
+          "sound_family": "movement",
+          "gain": 0.28,
+          "purpose": "The source moves into position",
+          "priority": 1
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "tactile_settle",
-          "gain": 0.12
+          "id": "land",
+          "offset": 17,
+          "sound_family": "contact",
+          "gain": 0.29,
+          "purpose": "The moving source settles",
+          "priority": 1
         }
       ],
       "reference": {
@@ -48,20 +50,33 @@
       "min_resources": 4,
       "recommended_frames": 90,
       "min_hold_frames": 22,
-      "sound_family": "soft_unfold",
-      "settle_family": "magnetic_dock",
       "stages": [
         {
-          "id": "arrival",
-          "offset": 10,
-          "sound_family": "soft_unfold",
-          "gain": 0.16
+          "id": "lift",
+          "offset": 6,
+          "sound_family": "movement",
+          "gain": 0.3,
+          "purpose": "Source regions lift away from the full image",
+          "priority": 1,
+          "anchor_index": 0
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "magnetic_dock",
-          "gain": 0.12
+          "id": "second-region",
+          "offset": 10,
+          "sound_family": "pop",
+          "gain": 0.24,
+          "purpose": "Second region arrives",
+          "priority": 1,
+          "anchor_index": 1
+        },
+        {
+          "id": "third-region",
+          "offset": 10,
+          "sound_family": "pop",
+          "gain": 0.24,
+          "purpose": "Third region arrives",
+          "priority": 1,
+          "anchor_index": 2
         }
       ],
       "reference": {
@@ -82,20 +97,24 @@
       "min_resources": 2,
       "recommended_frames": 90,
       "min_hold_frames": 18,
-      "sound_family": "silk_sweep",
-      "settle_family": "ui_contact",
       "stages": [
         {
-          "id": "arrival",
-          "offset": 10,
-          "sound_family": "silk_sweep",
-          "gain": 0.16
+          "id": "focus",
+          "offset": 7,
+          "sound_family": "movement",
+          "gain": 0.28,
+          "purpose": "The camera reaches the fastest part of the focus move",
+          "priority": 1,
+          "anchor_index": 0
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "ui_contact",
-          "gain": 0.12
+          "id": "next-focus",
+          "offset": 7,
+          "sound_family": "movement",
+          "gain": 0.27,
+          "purpose": "Next source detail comes into focus",
+          "priority": 1,
+          "anchor_index": 1
         }
       ],
       "reference": {
@@ -116,20 +135,22 @@
       "min_resources": 3,
       "recommended_frames": 90,
       "min_hold_frames": 22,
-      "sound_family": "depth_pass",
-      "settle_family": "tactile_settle",
       "stages": [
         {
           "id": "arrival",
-          "offset": 10,
-          "sound_family": "depth_pass",
-          "gain": 0.16
+          "offset": 8,
+          "sound_family": "movement",
+          "gain": 0.28,
+          "purpose": "The source moves into position",
+          "priority": 1
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "tactile_settle",
-          "gain": 0.12
+          "id": "lock",
+          "offset": 22,
+          "sound_family": "impact",
+          "gain": 0.31,
+          "purpose": "Center image settles into the foreground",
+          "priority": 1
         }
       ],
       "reference": {
@@ -150,20 +171,32 @@
       "min_resources": 3,
       "recommended_frames": 90,
       "min_hold_frames": 18,
-      "sound_family": "page_turn",
-      "settle_family": "ui_contact",
       "stages": [
         {
           "id": "arrival",
-          "offset": 10,
-          "sound_family": "page_turn",
-          "gain": 0.16
+          "offset": 8,
+          "sound_family": "movement",
+          "gain": 0.28,
+          "purpose": "The source moves into position",
+          "priority": 1
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "ui_contact",
-          "gain": 0.12
+          "id": "second-evidence",
+          "offset": 8,
+          "sound_family": "contact",
+          "gain": 0.26,
+          "purpose": "Second source lands",
+          "priority": 1,
+          "anchor_index": 0
+        },
+        {
+          "id": "third-evidence",
+          "offset": 8,
+          "sound_family": "contact",
+          "gain": 0.26,
+          "purpose": "Third source lands",
+          "priority": 1,
+          "anchor_index": 1
         }
       ],
       "reference": {
@@ -184,20 +217,22 @@
       "min_resources": 1,
       "recommended_frames": 90,
       "min_hold_frames": 18,
-      "sound_family": "ribbon_release",
-      "settle_family": "glass_resolve",
       "stages": [
         {
-          "id": "arrival",
-          "offset": 10,
-          "sound_family": "ribbon_release",
-          "gain": 0.16
+          "id": "wipe",
+          "offset": 9,
+          "sound_family": "wipe",
+          "gain": 0.34,
+          "purpose": "The mask crosses the middle of the image",
+          "priority": 1
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "glass_resolve",
-          "gain": 0.12
+          "id": "land",
+          "offset": 17,
+          "sound_family": "contact",
+          "gain": 0.29,
+          "purpose": "The moving source settles",
+          "priority": 1
         }
       ],
       "reference": {
@@ -218,20 +253,24 @@
       "min_resources": 2,
       "recommended_frames": 90,
       "min_hold_frames": 20,
-      "sound_family": "magnetic_dock",
-      "settle_family": "tactile_settle",
       "stages": [
         {
-          "id": "arrival",
-          "offset": 10,
-          "sound_family": "magnetic_dock",
-          "gain": 0.16
+          "id": "move",
+          "offset": 9,
+          "sound_family": "movement",
+          "gain": 0.31,
+          "purpose": "Primary source moves toward its dock",
+          "priority": 1,
+          "anchor_index": 0
         },
         {
-          "id": "settle",
+          "id": "dock",
           "offset": 18,
-          "sound_family": "tactile_settle",
-          "gain": 0.12
+          "sound_family": "contact",
+          "gain": 0.33,
+          "purpose": "Source settles into the dock",
+          "priority": 1,
+          "anchor_index": 0
         }
       ],
       "reference": {
@@ -252,20 +291,23 @@
       "min_resources": 1,
       "recommended_frames": 90,
       "min_hold_frames": 20,
-      "sound_family": "air_rise",
-      "settle_family": "glass_resolve",
       "stages": [
         {
-          "id": "arrival",
-          "offset": 10,
-          "sound_family": "air_rise",
-          "gain": 0.16
+          "id": "title",
+          "offset": 5,
+          "sound_family": "pop",
+          "gain": 0.3,
+          "purpose": "Opening title becomes readable",
+          "priority": 1,
+          "requires_headline": true
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "glass_resolve",
-          "gain": 0.12
+          "id": "source",
+          "offset": 16,
+          "sound_family": "movement",
+          "gain": 0.26,
+          "purpose": "Image rises under the title",
+          "priority": 1
         }
       ],
       "reference": {
@@ -286,20 +328,23 @@
       "min_resources": 2,
       "recommended_frames": 90,
       "min_hold_frames": 18,
-      "sound_family": "depth_pass",
-      "settle_family": "ui_contact",
       "stages": [
         {
           "id": "arrival",
-          "offset": 10,
-          "sound_family": "depth_pass",
-          "gain": 0.16
+          "offset": 8,
+          "sound_family": "movement",
+          "gain": 0.28,
+          "purpose": "The source moves into position",
+          "priority": 1
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "ui_contact",
-          "gain": 0.12
+          "id": "seam",
+          "offset": 9,
+          "sound_family": "wipe",
+          "gain": 0.29,
+          "purpose": "The split moves to the compared detail",
+          "priority": 1,
+          "anchor_index": 0
         }
       ],
       "reference": {
@@ -320,20 +365,24 @@
       "min_resources": 2,
       "recommended_frames": 90,
       "min_hold_frames": 18,
-      "sound_family": "focus_breathe",
-      "settle_family": "glass_resolve",
       "stages": [
         {
-          "id": "arrival",
-          "offset": 10,
-          "sound_family": "focus_breathe",
-          "gain": 0.16
+          "id": "focus",
+          "offset": 7,
+          "sound_family": "movement",
+          "gain": 0.28,
+          "purpose": "The camera reaches the fastest part of the focus move",
+          "priority": 1,
+          "anchor_index": 0
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "glass_resolve",
-          "gain": 0.12
+          "id": "lock",
+          "offset": 15,
+          "sound_family": "contact",
+          "gain": 0.29,
+          "purpose": "The crop settles on the document detail",
+          "priority": 1,
+          "anchor_index": 0
         }
       ],
       "reference": {
@@ -354,20 +403,23 @@
       "min_resources": 2,
       "recommended_frames": 90,
       "min_hold_frames": 22,
-      "sound_family": "soft_unfold",
-      "settle_family": "magnetic_dock",
       "stages": [
         {
           "id": "arrival",
-          "offset": 10,
-          "sound_family": "soft_unfold",
-          "gain": 0.16
+          "offset": 8,
+          "sound_family": "movement",
+          "gain": 0.28,
+          "purpose": "The source moves into position",
+          "priority": 1
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "magnetic_dock",
-          "gain": 0.12
+          "id": "resolve",
+          "offset": 16,
+          "sound_family": "impact",
+          "gain": 0.3,
+          "purpose": "The stack resolves into the final layer",
+          "priority": 1,
+          "anchor_index": 0
         }
       ],
       "reference": {
@@ -388,20 +440,24 @@
       "min_resources": 2,
       "recommended_frames": 90,
       "min_hold_frames": 18,
-      "sound_family": "focus_breathe",
-      "settle_family": "glass_resolve",
       "stages": [
         {
-          "id": "arrival",
-          "offset": 10,
-          "sound_family": "focus_breathe",
-          "gain": 0.16
+          "id": "focus",
+          "offset": 7,
+          "sound_family": "movement",
+          "gain": 0.28,
+          "purpose": "The camera reaches the fastest part of the focus move",
+          "priority": 1,
+          "anchor_index": 0
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "glass_resolve",
-          "gain": 0.12
+          "id": "lift",
+          "offset": 16,
+          "sound_family": "resolve",
+          "gain": 0.28,
+          "purpose": "Highlighted crop reaches full emphasis",
+          "priority": 1,
+          "anchor_index": 0
         }
       ],
       "reference": {
@@ -422,20 +478,32 @@
       "min_resources": 3,
       "recommended_frames": 90,
       "min_hold_frames": 18,
-      "sound_family": "spatial_relay",
-      "settle_family": "ui_contact",
       "stages": [
         {
-          "id": "arrival",
-          "offset": 10,
-          "sound_family": "spatial_relay",
-          "gain": 0.16
+          "id": "first",
+          "offset": 8,
+          "sound_family": "pop",
+          "gain": 0.27,
+          "purpose": "First workflow source arrives",
+          "priority": 1
         },
         {
-          "id": "settle",
-          "offset": 18,
-          "sound_family": "ui_contact",
-          "gain": 0.12
+          "id": "second",
+          "offset": 8,
+          "sound_family": "contact",
+          "gain": 0.28,
+          "purpose": "Second workflow source arrives",
+          "priority": 1,
+          "anchor_index": 0
+        },
+        {
+          "id": "third",
+          "offset": 8,
+          "sound_family": "contact",
+          "gain": 0.28,
+          "purpose": "Third workflow source arrives",
+          "priority": 1,
+          "anchor_index": 1
         }
       ],
       "reference": {
@@ -445,6 +513,239 @@
         "url": "https://www.youtube.com/watch?v=0JZtdAtJiyk"
       },
       "basis": "Authored compound extension of inspected object continuity, depth, masks, montage or focus grammar; not a frame-for-frame recreation."
+    },
+    {
+      "id": "orbit-aperture",
+      "purpose": "Open a circular window, then settle the source with a curved camera move",
+      "roles": [
+        "hook",
+        "reveal",
+        "showcase"
+      ],
+      "min_resources": 1,
+      "recommended_frames": 90,
+      "min_hold_frames": 20,
+      "stages": [
+        {
+          "id": "iris",
+          "offset": 10,
+          "sound_family": "reverse",
+          "gain": 0.34,
+          "purpose": "The circular aperture opens",
+          "priority": 1
+        },
+        {
+          "id": "settle",
+          "offset": 25,
+          "sound_family": "impact",
+          "gain": 0.34,
+          "purpose": "The arc completes and the full image holds",
+          "priority": 1
+        }
+      ],
+      "basis": "Original topic-neutral choreography."
+    },
+    {
+      "id": "hinge-reveal",
+      "purpose": "Fold the first source away around a vertical hinge to reveal the second",
+      "roles": [
+        "contrast",
+        "comparison",
+        "reveal"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 20,
+      "stages": [
+        {
+          "id": "fold",
+          "offset": 7,
+          "sound_family": "movement",
+          "gain": 0.33,
+          "purpose": "The first source rotates away",
+          "priority": 1,
+          "anchor_index": 0
+        },
+        {
+          "id": "open",
+          "offset": 13,
+          "sound_family": "contact",
+          "gain": 0.34,
+          "purpose": "The second source becomes the front face",
+          "priority": 1,
+          "anchor_index": 0
+        },
+        {
+          "id": "settle",
+          "offset": 26,
+          "sound_family": "impact",
+          "gain": 0.27,
+          "purpose": "The hinge settles flat",
+          "priority": 1,
+          "anchor_index": 0
+        }
+      ],
+      "basis": "Original topic-neutral choreography."
+    },
+    {
+      "id": "match-cut-wipe",
+      "purpose": "Swap two aligned sources with an animated seam and controlled blur",
+      "roles": [
+        "contrast",
+        "comparison",
+        "reveal"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 20,
+      "stages": [
+        {
+          "id": "seam",
+          "offset": 9,
+          "sound_family": "wipe",
+          "gain": 0.33,
+          "purpose": "The moving seam crosses the focal point",
+          "priority": 1,
+          "anchor_index": 0
+        },
+        {
+          "id": "resolve",
+          "offset": 19,
+          "sound_family": "contact",
+          "gain": 0.29,
+          "purpose": "The new source is fully visible",
+          "priority": 1,
+          "anchor_index": 0
+        }
+      ],
+      "basis": "Original topic-neutral choreography."
+    },
+    {
+      "id": "precision-scan",
+      "purpose": "Scan a source region, mark the detail with brackets and zoom in",
+      "roles": [
+        "proof",
+        "mechanism",
+        "walkthrough"
+      ],
+      "min_resources": 2,
+      "recommended_frames": 90,
+      "min_hold_frames": 20,
+      "stages": [
+        {
+          "id": "scan",
+          "offset": 5,
+          "sound_family": "trace",
+          "gain": 0.3,
+          "purpose": "The scan begins over the chosen region",
+          "priority": 1
+        },
+        {
+          "id": "brackets",
+          "offset": 16,
+          "sound_family": "contact",
+          "gain": 0.33,
+          "purpose": "The detail brackets settle",
+          "priority": 1
+        },
+        {
+          "id": "zoom",
+          "offset": 8,
+          "sound_family": "movement",
+          "gain": 0.3,
+          "purpose": "The crop moves toward the viewer",
+          "priority": 1,
+          "anchor_index": 0
+        }
+      ],
+      "basis": "Original topic-neutral choreography."
+    },
+    {
+      "id": "mosaic-assemble",
+      "purpose": "Build a three-source mosaic with separately timed tiles and staggered depth",
+      "roles": [
+        "listicle",
+        "showcase",
+        "payoff"
+      ],
+      "min_resources": 3,
+      "recommended_frames": 90,
+      "min_hold_frames": 20,
+      "stages": [
+        {
+          "id": "tile-1",
+          "offset": 10,
+          "sound_family": "pop",
+          "gain": 0.29,
+          "purpose": "First tile arrives",
+          "priority": 1
+        },
+        {
+          "id": "tile-2",
+          "offset": 20,
+          "sound_family": "contact",
+          "gain": 0.31,
+          "purpose": "Second tile docks",
+          "priority": 1
+        },
+        {
+          "id": "tile-3",
+          "offset": 30,
+          "sound_family": "contact",
+          "gain": 0.3,
+          "purpose": "Third tile docks",
+          "priority": 1
+        },
+        {
+          "id": "finish",
+          "offset": 44,
+          "sound_family": "resolve",
+          "gain": 0.28,
+          "purpose": "Completed mosaic holds",
+          "priority": 1
+        }
+      ],
+      "basis": "Original topic-neutral choreography."
+    },
+    {
+      "id": "impact-poster",
+      "purpose": "Launch a headline and land a source panel with a short recoil and ring",
+      "roles": [
+        "hook",
+        "payoff",
+        "showcase"
+      ],
+      "min_resources": 1,
+      "recommended_frames": 90,
+      "min_hold_frames": 20,
+      "stages": [
+        {
+          "id": "title",
+          "offset": 5,
+          "sound_family": "pop",
+          "gain": 0.34,
+          "purpose": "The headline punches in",
+          "priority": 1,
+          "requires_headline": true
+        },
+        {
+          "id": "arrival",
+          "offset": 13,
+          "sound_family": "movement",
+          "gain": 0.29,
+          "purpose": "The source accelerates into view",
+          "priority": 1
+        },
+        {
+          "id": "land",
+          "offset": 20,
+          "sound_family": "impact",
+          "gain": 0.38,
+          "purpose": "The source lands and its ring expands",
+          "priority": 3
+        }
+      ],
+      "basis": "Original topic-neutral choreography."
     }
   ],
   "gallery_anchors": [

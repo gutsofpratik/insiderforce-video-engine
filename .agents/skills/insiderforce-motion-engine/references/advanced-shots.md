@@ -34,3 +34,17 @@ Reference observations include 046 f317–338 (artifact transport), f889–911 (
 
 
 Reuse these same animations across subjects and across shots with changed resources, crop targets, timings and intensity. The native Muse guide omits the retired sound-family suggestions: a separate explicit sound map controls user-supplied effects. No component in this catalog automatically plays an effect.
+
+
+## Additional compound shots
+
+| Preset | What moves | Inputs |
+| --- | --- | --- |
+| `orbit-aperture` | A circular mask opens while the source follows a curved camera move. | One source |
+| `hinge-reveal` | The first layer folds away and the second turns into place at the same hinge. | Two sources or states, switch time from first motion anchor |
+| `match-cut-wipe` | A wipe runs through the shared focal point and reveals the second source. | Two aligned sources, wipe time from first motion anchor |
+| `precision-scan` | A scan line, brackets, and camera move isolate a detail. | Original image and detail crop of the same image |
+| `mosaic-assemble` | Three artifacts land at separate times while an underline completes the composition. | Three relevant sources |
+| `impact-poster` | An animated headline leads into a weighted panel landing and expanding ring. | One source and optional headline |
+
+These six are previewable with their effects in the `MotionUpdateReel` composition. Their stage sounds also work in ordinary Muse renders. Use holds on readable evidence and choose the next movement for the next idea in the script.

@@ -19,7 +19,7 @@ Build the plan from the user’s requested topic, source material or script. Ask
 
 ## Stage the resources
 
-The motion library has 19 small presets and 13 [compound shots](../insiderforce-motion-engine/references/advanced-shots.md). Compound shots coordinate perspective, masks, source crops, typography, detail movement and settling. They are authored extensions of studied reference grammar, not recovered project files. Pick recipes by what the sentence needs. Use an attractive whole resource to establish context, enlarge the relevant detail, then give the viewer a readable hold. Several crops of the same real screenshot are valid resources. Keep cropped UI labels honest.
+The motion library has 19 small presets and 19 [compound shots](../insiderforce-motion-engine/references/advanced-shots.md). Compound shots coordinate perspective, masks, source crops, typography, detail movement and settling. They are authored extensions of studied reference grammar, not recovered project files. Pick recipes by what the sentence needs. Use an attractive whole resource to establish context, enlarge the relevant detail, then give the viewer a readable hold. Several crops of the same real screenshot are valid resources. Keep cropped UI labels honest.
 
 The renderer and catalog are in `remotion-test-v2/src/`. The compiler `scripts/muse_pipeline.py` checks actual asset/audio hashes, contiguous script ranges, source bounds, caption emphasis, semantic anchors and recipe requirements. It resolves timing from final provider/acoustic word boundaries, never from character counts. Focus trajectories must stay on the same image. Inspect small screens rather than assuming any perspective tilt improves a shot.
 
@@ -29,6 +29,6 @@ Submit the authored plan through `start_video_production` with a new operation I
 
 The job produces `plan.json`, actual `words.json`, `timeline.json`, editable `cues.json`, `master.wav`, `video.mp4`, engineering QA and a revision-bound receipt under `remotion-test-v2/public/muse_jobs/<job-id>/`. Muse serves completed MP4s through owner-scoped signed playback links with byte-range support. Cancellation stops the local job; files are retained for inspection.
 
-Narration only is the default. If the user supplies and selects effects, use their [local sound library](../insiderforce-audio-design/references/preset-sound-palette.md) and explicit `sound_events`. Caption animation and preset stages are independent of sound. Only use `music_path` for an intentionally supplied track.
+Use the default `motion` sound profile. Each compound recipe carries the motion and contact cues to make its stages audible. Add explicit `sound_events` when an important action needs a different asset or an extra cue. Keep a readable hold after a reveal. Use `music_path` for the user’s background track. See the [sound palette and cue contract](../insiderforce-audio-design/references/preset-sound-palette.md).
 
 Inspect the script and phone-size storyboard, then a representative excerpt in motion and with narration. Review full playback, captions, silent clarity, sound balance and the last frame. The worker measures export dimensions, frame count, timing freshness, LUFS and true peak. Those checks do not establish listening quality or reference fidelity. Leave creative/listening review pending until actually performed.

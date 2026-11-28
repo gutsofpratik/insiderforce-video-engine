@@ -87,7 +87,7 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
         elif recipe is None or recipe['min_resources']>len(resources):
             raise ValueError(f'Preset {preset} lacks required resources')
         # Crop trajectories must sample the same image; otherwise they silently show unrelated pixels.
-        if preset in {'detail-relay','document-to-detail'} and len({r['src'] for r in resources})!=1:raise ValueError('A source-focus trajectory must stay on the same actual image')
+        if preset in {'detail-relay','document-to-detail','precision-scan'} and len({r['src'] for r in resources})!=1:raise ValueError('A source-focus trajectory must stay on the same actual image')
         used[preset]+=1
         start=0 if i==0 else words[a]['startFrame'];end=words[b]['startFrame'] if b<len(words) else math.ceil(duration*fps)+plan.get('tail_frames',24)
         if recipe and end-start<recipe['min_hold_frames']:warnings.append(f"{beat['id']}: little reading time for {preset}; simplify or extend the spoken beat")
@@ -118,15 +118,36 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
                 at=words[index]['startFrame']+sound.get('offset_frames',0)
             else:at=start+sound.get('offset_frames',0)
             if not isinstance(at,(int,float)) or not math.isfinite(at) or not start<=at<end:raise ValueError('Sound event falls outside its visual beat')
-            audio_events.append({**sound,'id':f"{beat['id']}-{sound['id']}",'event_frame':at,'sound_family':sound.get('sound_family','soft_sweep')})
+            audio_events.append({**sound,'id':f"{beat['id']}-{sound['id']}",'event_frame':at,'sound_family':sound.get('sound_family','movement'),'priority':10})
+        if beat.get('sound') == 'silent':
+            continue
+        if preset == 'editorial-type':
+            arrival = start + (5 if beat.get('headline') else min(4, end-start-1))
+            if start <= arrival < end:
+                events.append({'id':f"{beat['id']}-type-arrival",'event_frame':arrival,'sound_family':'pop','gain':.25,'purpose':'Animated headline or opening words arrive','priority':2})
+            for index in sorted(accent):
+                cue_frame = words[index]['startFrame'] + 2
+                if arrival + round(fps*.33) <= cue_frame < end:
+                    events.append({'id':f"{beat['id']}-type-emphasis",'event_frame':cue_frame,'sound_family':'contact','gain':.26,'purpose':'Emphasized word lands','priority':1})
+                    break
         if recipe is None:
             continue
         for stage in recipe['stages']:
-            at=start+stage['offset']
+            if stage.get('requires_headline') and not beat.get('headline'):
+                continue
+            index = stage.get('anchor_index')
+            if index is not None and index >= len(anchors):
+                continue
+            at=start+stage['offset']+(anchors[index] if index is not None else 0)
             if at>=end:continue
-            events.append({'id':f"{beat['id']}-{stage['id']}",'preset':preset,'event_frame':at,'sound_family':stage['sound_family'],'gain':stage['gain'],'purpose':recipes[preset]['purpose']})
-        for j,at in enumerate(anchors):
-            if start+at<end:events.append({'id':f"{beat['id']}-focus-{j}",'preset':preset,'event_frame':start+at,'sound_family':recipes[preset]['sound_family'],'gain':.12,'purpose':'Semantic focus changes with the spoken clause'})
+            events.append({'id':f"{beat['id']}-{stage['id']}",'preset':preset,'event_frame':at,'sound_family':stage['sound_family'],'gain':stage['gain'],'purpose':stage.get('purpose',recipe['purpose']),'priority':stage.get('priority',1)})
+        # Leave room for one visibly emphasized term in a resource shot.
+        for index in sorted(accent):
+            cue_frame = words[index]['startFrame'] + 2
+            if start+round(fps*.55) <= cue_frame < end:
+                family = 'trace' if effects.get(str(index))=='underline' else 'pop'
+                events.append({'id':f"{beat['id']}-word-emphasis",'event_frame':cue_frame,'sound_family':family,'gain':.24,'purpose':'Selected caption emphasis arrives','priority':0})
+                break
     if covered!=len(words):raise ValueError('Beat map leaves narration unmapped')
     if len({e['id'] for e in audio_events})!=len(audio_events):raise ValueError('Sound event IDs must be unique')
     brand=plan.get('brand_asset_id');brand_src=assets[brand]['src'] if brand else None

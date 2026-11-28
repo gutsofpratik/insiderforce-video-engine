@@ -292,10 +292,10 @@ index 0000000..5aca402
 +}
 diff --git a/apps/server/src/video-studio.ts b/apps/server/src/video-studio.ts
 new file mode 100644
-index 0000000..bfc3ea7
+index 0000000..eaa6ed1
 --- /dev/null
 +++ b/apps/server/src/video-studio.ts
-@@ -0,0 +1,377 @@
+@@ -0,0 +1,368 @@
 +import { spawn } from "node:child_process";
 +import { createHash } from "node:crypto";
 +import { access, mkdir, open, readFile, stat, writeFile } from "node:fs/promises";
@@ -307,7 +307,7 @@ index 0000000..bfc3ea7
 +
 +const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 +export const videoInstructions =
-+  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. Use read_video_studio for the plan contract and reusable motion. Choose assets that support that topic. For software, source the named product's actual interface. For other topics use relevant sourced media or an editorial typography beat. Match the requested deliverable: a script request does not require rendering. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
++  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. Use read_video_studio for the plan contract, reusable motion, and effect palette. Animate meaningful changes in position, scale, framing, or emphasis within the shots. Keep the motion audio profile enabled unless the user asks for fewer effects. Place optional extra cues on specific movements and reveals. Music comes from the user. For software, source the named product's actual interface. For other topics use relevant sourced media or an editorial typography beat. Match the requested deliverable. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
 +export type VideoState = {
 +  job_id: string;
 +  status: string;
@@ -367,30 +367,21 @@ index 0000000..bfc3ea7
 +      };
 +    }
 +    const read = (path: string) => readFile(join(this.root, path), "utf8");
-+    const [skill, mapping, presets, planContract] = await Promise.all([
++    const [skill, mapping, presets, planContract, palette] = await Promise.all([
 +      read(".agents/skills/muse-video-producer/SKILL.md"),
 +      read(".agents/skills/insiderforce-shorts-director/references/script-mapping.md"),
 +      read("remotion-test-v2/src/advancedPresets.catalog.json"),
 +      read(".agents/skills/muse-video-producer/references/plan-contract.md"),
++      read("remotion-test-v2/public/studio-sfx/sound-library.json"),
 +    ]);
 +    return {
 +      available: true,
 +      skill,
 +      script_mapping: mapping,
-+      presets: {
-+        ...JSON.parse(presets),
-+        presets: JSON.parse(presets).presets.map(
-+          ({
-+            sound_family: _sound,
-+            settle_family: _settle,
-+            stages: _stages,
-+            ...motion
-+          }: Record<string, unknown>) => motion,
-+        ),
-+      },
-+      sound_palette: { assets: [] },
++      presets: JSON.parse(presets),
++      sound_palette: JSON.parse(palette),
 +      audio_policy:
-+        "Default to narration only. Place effects only when the user supplies a local sound_library_path and selects the effect cues. Sound design is owned by the user.",
++        "Default to motion: score distinct animation stages and editorial emphasis with bundled studio effects. Use sound_events for extra intentional cues and include music_path only when the user supplies music.",
 +      plan_contract: planContract,
 +    };
 +  }
@@ -675,7 +666,7 @@ index 0000000..bfc3ea7
 +}
 diff --git a/docs/video-production.md b/docs/video-production.md
 new file mode 100644
-index 0000000..e14df05
+index 0000000..3d02b9e
 --- /dev/null
 +++ b/docs/video-production.md
 @@ -0,0 +1,35 @@
@@ -689,7 +680,7 @@ index 0000000..e14df05
 +
 +| Tool | Result |
 +|---|---|
-+| `read_video_studio` | Maintained skill, script mapping, 13 compound shot definitions, and the topic-neutral plan contract |
++| `read_video_studio` | Maintained skill, script mapping, 19 compound shot definitions and the studio effect palette, and the topic-neutral plan contract |
 +| `acquire_video_resources` | Original images or official inline SVG paths, dimensions, source URLs and SHA256; no invented replacement UI |
 +| `start_video_production` | Idempotent local job from an authored JSON script/resource/shot map |
 +| `video_production_status` | Real worker stage, final engineering receipt and signed playback URL |
@@ -697,7 +688,7 @@ index 0000000..e14df05
 +
 +Give Muse your topic, source material or script. Muse asks for the topic when it is missing and matches the requested deliverable. For a video, it builds assets and shots around the user’s script, then tracks the render to its receipt.
 +
-+The editing skill keeps 19 basic presets and 13 compound recipes. The default audio policy is narration only. For effects the user has selected, pass `sound_library_path` for the local manifest and explicit `sound_events`. The sound palette in the studio guide is empty until the user supplies their own effects through the plan. The reference analysis covers 87 full archived caption streams with six manually interpreted software arcs.
++The editing skill has 19 basic presets and 19 compound recipes. Muse scores preset stages and editorial emphasis with 37 studio effects by default. Add `sound_events` for specific extra accents, or pass `sound_library_path` for an optional local effect library. Supply your own background music via `music_path`. The reference analysis covers 87 full archived caption streams with six manually interpreted software arcs.
 +
 +Jobs persist under `remotion-test-v2/public/muse_jobs/<owner-hash>-<operation-hash>/`: plan, final-word timing, compiled timeline, editable cue sheet, master mix, MP4, engineering QA and revision receipt. The adapter executes fixed local Python/Remotion commands; plans contain data rather than JSX or shell commands. Repeating an operation ID with the identical plan returns its existing job. A changed edit requires a new operation ID.
 +

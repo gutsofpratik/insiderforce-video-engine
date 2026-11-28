@@ -21,9 +21,9 @@ Build from a directed shot plan, not a repeated card template. The local archive
 
 ## Implementation
 
-All 32 motion recipes can be reused with new resources, timings, crops and intensity. Motion does not automatically require sound. Muse uses an independent sparse `sound_events` map; the animation galleries are silent. Do not turn each preset stage or caption word into a cue.
+All 38 motion recipes can be reused with new resources, timings, crops and intensity. The Muse motion profile scores visible changes with varied movement, contact and emphasis cues. Use `sound_events` for additional editorial direction.
 
-For more advanced coordinated scenes, use the 13 [compound shot recipes](references/advanced-shots.md): camera/source choreography, lifted actual UI regions, masked reveals, detail trajectories, depth stacks, continuity docks and synchronized typography. These complement the 19 small presets below. The native [Muse producer](../muse-video-producer/SKILL.md) selects them through an authored script map and renders without rewriting JSX for each subject.
+For more advanced coordinated scenes, use the 19 [compound shot recipes](references/advanced-shots.md): camera/source choreography, lifted actual UI regions, masked reveals, detail trajectories, depth stacks, continuity docks and synchronized typography. These complement the 19 small presets below. The native [Muse producer](../muse-video-producer/SKILL.md) selects them through an authored script map and renders without rewriting JSX for each subject.
 
 Use the [reusable preset library](references/preset-library.md) for recurring text, annotation, object and transition effects. It contains 19 named recipes with reference ranges, configurable timing/intensity and paired sound families. Apply a selected subset to the real resources and reuse it with variation; avoid inventing a new one-off animation for every word or repeating one effect everywhere.
 

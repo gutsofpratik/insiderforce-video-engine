@@ -14,7 +14,8 @@
     "studio": "remotion studio src/index.ts",
     "typecheck": "tsc --noEmit",
     "render:advanced": "remotion render src/index.ts AdvancedMotionLibrary out/advanced_motion_library.mp4 --codec=h264 --crf=17",
-    "render:muse": "remotion render src/index.ts MuseMappedShort"
+    "render:muse": "remotion render src/index.ts MuseMappedShort",
+    "render:motion-update": "remotion render src/index.ts MotionUpdateReel out/motion_sfx_update.mp4 --scale .5 --codec h264 --crf 18"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.543",

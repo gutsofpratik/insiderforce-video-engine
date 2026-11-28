@@ -214,9 +214,16 @@ def compile_plan(plan:dict,timing:dict,root:Path,public:Path,registry:dict)->dic
                                    'sound_family': graphic[f'{kind}_sound'], 'gain': .26,
                                    'purpose': graphic['purpose'], 'priority': 2})
         if preset == 'editorial-type':
-            arrival = start + (5 if beat.get('headline') else min(4, end-start-1))
+            headline = beat.get('headline') or ''
+            headline_timing = editorial_catalog['headline']
+            lines = [line for line in headline.split('\n') if line.strip()]
+            staged_headline = len(lines) == 2 and (end-start)*30/fps >= headline_timing['two_line_min_frames']
+            arrival = start + (round(headline_timing['setup' if staged_headline else 'single']*fps/30) if lines else min(4, end-start-1))
             if start <= arrival < end:
                 events.append({'id':f"{beat['id']}-type-arrival",'event_frame':arrival,'sound_family':'pop','gain':.25,'purpose':'Animated headline or opening words arrive','priority':2})
+            if staged_headline:
+                payoff = start + round(headline_timing['payoff']*fps/30)
+                events.append({'id':f"{beat['id']}-type-payoff",'event_frame':payoff,'sound_family':'contact','gain':.27,'purpose':'The heavier second line of the headline lands','priority':3})
             for index in sorted(accent):
                 cue_frame = words[index]['startFrame'] + 2
                 if arrival + round(fps*.33) <= cue_frame < end:

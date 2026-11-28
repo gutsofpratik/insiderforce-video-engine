@@ -1,158 +1,184 @@
 import React from 'react';
 import {useCurrentFrame, useVideoConfig} from 'remotion';
-import {ease} from './AdvancedMotionMath';
+import {ease, mix} from './AdvancedMotionMath';
+import {land, maskedType, studioMono as mono} from './MonochromeStage';
 import catalog from './editorialPresets.catalog.json';
 
-const ink = '#192526';
-const teal = '#28534d';
-const copper = '#ad624d';
-const paper = '#e5ebe5';
-const number = (i: number) => String(i + 1).padStart(2, '0');
-const panel: React.CSSProperties = {background: paper, border: '1px solid #bac8bc', borderRadius: 20, padding: '28px 34px'};
-const badge: React.CSSProperties = {fontSize: 27, fontWeight: 760, letterSpacing: 2, color: teal, marginBottom: 14};
-const centered: React.CSSProperties = {textAlign: 'center'};
-const lift = (p: number, distance = 42): React.CSSProperties => ({opacity: p, transform: 'translateY(' + distance*(1-p) + 'px)'});
+const document: React.CSSProperties = {
+  background: 'linear-gradient(158deg, #fff, #ececec)', border: '1px solid #d1d1d1',
+  borderRadius: 8, boxShadow: mono.shadow, padding: '21px 29px',
+};
+const inverted: React.CSSProperties = {
+  background: 'linear-gradient(150deg, #252525, #0c0c0c)', color: mono.white,
+  border: '1px solid #171717', boxShadow: '0 24px 35px -18px #0009, inset 0 1px #fff3',
+};
+const center: React.CSSProperties = {textAlign: 'center'};
+const serial: React.CSSProperties = {fontSize: 24, fontWeight: 680, fontVariantNumeric: 'tabular-nums', letterSpacing: 1.4};
+const number = (i: number) => String(i+1).padStart(2, '0');
+const visible = (p: number) => Math.min(1, p * 2.45);
+const draw = (p: number) => ({pathLength: 1, strokeDasharray: 1, strokeDashoffset: 1-p});
+const track = (p: number) => Math.sin(p*Math.PI) * (1-p);
+const rise = (p: number, distance = 62): React.CSSProperties => ({
+  opacity: visible(p),
+  transform: 'translate3d(0,' + (distance*(1-p)-14*track(p)) + 'px,0)',
+  filter: p >= .78 ? undefined : 'blur(' + (1-p)*6 + 'px)',
+});
 
 export const EditorialMotion: React.FC<{preset: string; headline: string; items: string[]}> = ({preset, headline, items}) => {
   const currentFrame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const frame = currentFrame * 30 / fps;
-  const arrive = (i: number, duration = 8) =>
-    ease(frame, catalog.first_item_frame + i * catalog.item_step_frames - 3, duration);
-
+  const arrive = (i: number) => land(frame, catalog.first_item_frame + i * catalog.item_step_frames + 1);
+  const complete = arrive(items.length - 1);
+  const titleSize = headline.length > 33 ? 95 : headline.length > 24 ? 108 : 126;
   let body: React.ReactNode;
+
   switch (preset) {
     case 'prompt-stack':
-      body = <div style={{display: 'grid', gap: 12}}>
-        {items.map((item, i) => {
+      body = <div style={{display:'grid',gap:12,perspective:1500}}>
+        {items.map((item,i) => {
           const p = arrive(i);
-          return <div key={i} style={{...panel, ...lift(p), marginLeft: i*21, display: 'flex', gap: 24,
-            boxShadow: '0 10px 20px #142b2916', transform: 'translateX(' + (i%2 ? 95 : -95)*(1-p) + 'px)'}}>
-            <span style={{...badge, margin: 0, alignSelf: 'center'}}>{number(i)}</span>{item}
+          return <div key={i} style={{...document,...(i===items.length-1 ? inverted : {}),...rise(p),
+            marginLeft:i*22, marginRight:(items.length-1-i)*18, display:'flex',alignItems:'center',gap:25,
+            transform:'translate3d('+((i%2 ? 118 : -118)*(1-p))+'px,'+(46*(1-p))+'px,0) rotateX('+(-34*(1-p))+'deg) rotateZ('+((i%2 ? 7 : -7)*(1-p))+'deg)'}}>
+            <span style={{...serial,opacity:.62}}>{number(i)}</span>{item}
           </div>;
         })}
       </div>;
       break;
     case 'reframe-cut': {
-      const strike = arrive(1, 6);
-      body = <div style={{display: 'grid', gap: 24}}>
-        <div style={{...panel, ...lift(arrive(0)), display: 'flex', gap: 20, color: '#4b5351'}}>
-          <span style={{...badge, color: copper, alignSelf: 'center', margin: 0}}>01</span>
-          <span style={{position: 'relative'}}>{items[0]}<span style={{position: 'absolute', left: 0, top: '52%', width: 100*strike+'%', height: 5, background: copper}}/></span>
+      const replacement = arrive(1);
+      body = <div style={{...center,display:'grid',justifyItems:'center',gap:42}}>
+        <div style={{...maskedType(arrive(0)),position:'relative',fontSize:51,fontWeight:540,color:mono.secondary}}>
+          {items[0]}<span style={{position:'absolute',left:0,right:0,top:'51%',height:4,background:mono.ink,
+            transformOrigin:'left',transform:'scaleX('+replacement+')'}}/>
         </div>
-        <div style={{...panel, ...lift(arrive(1)), clipPath: 'inset(0 ' + 100*(1-strike) + '% 0 0)', borderLeft: '10px solid '+teal}}>{items[1]}</div>
+        <div style={{...document,...inverted,...rise(replacement,30),padding:'24px 38px',fontSize:61,letterSpacing:-2.5,
+          clipPath:replacement < 1 ? 'inset(-24px '+100*(1-replacement)+'% -70px -20px)' : undefined}}>{items[1]}</div>
       </div>;
       break;
     }
     case 'workflow-rail':
-      body = <div style={{position: 'relative', display: 'grid', gap: 16}}>
-        <div style={{position: 'absolute', left: 34, top: 54, bottom: 54, width: 4, background: teal,
-          transform: 'scaleY(' + arrive(items.length-1, 6) + ')', transformOrigin: 'top'}}/>
-        {items.map((item, i) => <div key={i} style={{...lift(arrive(i), 28), display: 'flex', alignItems: 'center', gap: 30, minHeight: 103}}>
-          <span style={{display: 'grid', placeItems: 'center', flex: '0 0 72px', height: 72, borderRadius: '50%', color: '#fff', background: teal, fontSize: 27}}>{number(i)}</span>
-          <span>{item}</span>
+      body = <div style={{position:'relative',display:'grid',gap:18,padding:'0 25px'}}>
+        <div aria-hidden style={{position:'absolute',left:64,top:50,bottom:50,width:3,background:mono.ink,
+          transform:'scaleY('+complete+')',transformOrigin:'top'}}/>
+        {items.map((item,i) => <div key={i} style={{...rise(arrive(i),25),display:'grid',gridTemplateColumns:'78px 1fr',
+          alignItems:'center',gap:31,minHeight:90}}>
+          <span style={{...document,...(i===items.length-1 ? inverted : {}),...serial,display:'grid',placeItems:'center',
+            padding:0,height:78,borderRadius:'50%'}}>{number(i)}</span>
+          <span style={{borderBottom:i===items.length-1 ? undefined : '1px solid '+mono.hairline,padding:'9px 0 17px'}}>{item}</span>
         </div>)}
       </div>;
       break;
     case 'comparison-fold':
-      body = <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, perspective: 1250}}>
-        {items.map((item, i) => <div key={i} style={{...panel, ...centered, minHeight: 270, opacity: arrive(i),
-          display: 'grid', alignContent: 'center', transform: 'rotateY(' + (i ? -1 : 1)*75*(1-arrive(i)) + 'deg)',
-          transformOrigin: i ? 'left' : 'right', background: i ? '#d4e5dc' : '#e8e3db'}}>
-          <div style={badge}>{number(i)}</div>{item}
-        </div>)}
+      body = <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:17,perspective:1450}}>
+        {items.map((item,i) => {
+          const p = arrive(i);
+          return <div key={i} style={{...document,...(i ? inverted : {}),...center,minHeight:327,display:'grid',alignContent:'center',
+            opacity:visible(p),fontSize:48,transform:'translateZ('+(-80*(1-p))+'px) rotateY('+((i ? -1 : 1)*(80*(1-p)-9*track(p)))+'deg)',
+            transformOrigin:i ? 'left' : 'right'}}>
+            <div style={{...serial,opacity:.55,marginBottom:21}}>{number(i)}</div>{item}
+          </div>;
+        })}
       </div>;
       break;
     case 'checklist-stamp':
-      body = <div style={{display: 'grid', gap: 14}}>
-        {items.map((item, i) => <div key={i} style={{...panel, ...lift(arrive(i), 22), display: 'flex', gap: 24, alignItems: 'center'}}>
-          <svg width="48" height="48" viewBox="0 0 48 48" style={{flexShrink: 0}} aria-hidden>
-            <rect x="2" y="2" width="44" height="44" rx="11" fill={teal}/>
-            <path d="M12 24l8 8 16-17" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round"
-              pathLength="1" strokeDasharray="1" strokeDashoffset={1-arrive(i, 6)}/>
-          </svg>{item}
-        </div>)}
+      body = <div style={{display:'grid',gap:14}}>
+        {items.map((item,i) => {
+          const p = arrive(i);
+          return <div key={i} style={{...maskedType(p,24),display:'flex',gap:28,alignItems:'center',fontSize:48,
+            borderBottom:'2px solid '+mono.hairline,padding:'9px 14px 19px',minHeight:84}}>
+            <svg width="57" height="57" viewBox="0 0 48 48" aria-hidden style={{flexShrink:0,overflow:'visible',
+              transform:'scale('+mix(1.45,1,p)+') rotate('+(-14*(1-p))+'deg)',filter:'drop-shadow(0 5px 5px #0003)'}}>
+              <rect x="2" y="2" width="44" height="44" rx="7" fill={mono.ink}/>
+              <path d="M12 24l8 8 16-17" stroke={mono.white} fill="none" strokeWidth="4" strokeLinecap="round"
+                strokeLinejoin="round" {...draw(ease(frame,catalog.first_item_frame+i*catalog.item_step_frames-1,9))}/>
+            </svg>{item}
+          </div>;
+        })}
       </div>;
       break;
     case 'input-output':
-      body = <div style={{...centered, display: 'grid', justifyItems: 'stretch', gap: 11}}>
-        <div style={{...panel, ...lift(arrive(0))}}><div style={badge}>INPUT</div>{items[0]}</div>
-        <svg width="64" height="92" viewBox="0 0 64 92" style={{margin: 'auto'}} aria-hidden>
-          <path d="M32 6v74m-16-16 16 16 16-16" fill="none" stroke={teal} strokeWidth="5" strokeLinecap="round" strokeLinejoin="round"
-            pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(frame, 8, 8)}/>
+      body = <div style={{...center,display:'grid',gap:7,margin:'0 71px'}}>
+        <div style={{...document,...rise(arrive(0))}}><div style={{...serial,opacity:.58,marginBottom:10}}>INPUT</div>{items[0]}</div>
+        <svg width="64" height="88" viewBox="0 0 64 88" style={{margin:'auto'}} aria-hidden>
+          <path d="M32 6v70m-16-16 16 16 16-16" fill="none" stroke={mono.ink} strokeWidth="4" strokeLinecap="round"
+            strokeLinejoin="round" {...draw(ease(frame,7,10))}/>
         </svg>
-        <div style={{...panel, ...lift(arrive(1)), background: '#cee4d7'}}><div style={badge}>OUTPUT</div>{items[1]}</div>
+        <div style={{...document,...inverted,...rise(arrive(1))}}><div style={{...serial,opacity:.64,marginBottom:10}}>OUTPUT</div>{items[1]}</div>
       </div>;
       break;
     case 'signal-steps':
-      body = <div style={{display: 'grid', gap: 15}}>
-        {items.map((item, i) => <div key={i} style={{...lift(arrive(i), 26), display: 'flex', alignItems: 'center', gap: 23, minHeight: 86}}>
-          <span style={{minWidth: 91+i*20, overflow: 'hidden', ...badge, margin: 0, background: teal, color: '#fff', borderRadius: 8,
-            padding: '15px 19px', clipPath: 'inset(0 ' + 100*(1-arrive(i)) + '% 0 0)'}}>{number(i)}</span>{item}
-        </div>)}
+      body = <div style={{display:'grid',gap:14}}>
+        {items.map((item,i) => {
+          const p = arrive(i);
+          return <div key={i} style={{...maskedType(p,35),display:'grid',gridTemplateColumns:'72px 1fr',alignItems:'center',gap:22,
+            padding:'12px 0 15px',minHeight:82,borderBottom:'1px solid '+mono.hairline}}>
+            <span style={{...serial,...inverted,padding:'12px 0',textAlign:'center',borderRadius:3}}>{number(i)}</span>{item}
+          </div>;
+        })}
       </div>;
       break;
     case 'definition-lockup':
-      body = <div style={{...centered, ...panel, position: 'relative', background: '#dce9df', padding: '46px 35px'}}>
-        <div style={{...lift(arrive(0), 25), fontSize: 65, fontWeight: 780, lineHeight: 1.02}}>{items[0]}</div>
-        <div style={{height: 4, background: copper, margin: '22px auto', width: 144, transform: 'scaleX(' + arrive(1, 5) + ')'}}/>
-        <div style={{...lift(arrive(1), 17), color: teal}}>{items[1]}</div>
+      body = <div style={{...center,position:'relative',display:'grid',justifyItems:'center',gap:29}}>
+        <div style={{...document,...inverted,...rise(arrive(0)),fontSize:77,lineHeight:1.01,padding:'25px 36px',
+          transform:'scale('+mix(.86,1,arrive(0))+') translateY('+65*(1-arrive(0))+'px)'}}>{items[0]}</div>
+        <div style={{width:110,height:3,background:mono.ink,transform:'scaleX('+complete+')'}}/>
+        <div style={{...maskedType(complete,24),fontSize:48,fontWeight:520,color:mono.secondary}}>{items[1]}</div>
       </div>;
       break;
     case 'decision-fork':
-      body = <div style={{...centered, display: 'grid', gridTemplateColumns: '1fr 1fr'}}>
-        <div style={{...panel, ...lift(arrive(0)), gridColumn: 'span 2', margin: '0 74px', background: teal, color: '#fff'}}>{items[0]}</div>
-        <svg width="100%" height="127" viewBox="0 0 860 127" preserveAspectRatio="none" style={{gridColumn: 'span 2'}} aria-hidden>
-          <path d="M430 0v38q0 25-25 25H240q-25 0-25 25v39 M430 0v38q0 25 25 25h165q25 0 25 25v39"
-            fill="none" stroke={teal} strokeWidth="4" pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(frame, 7, 13)}/>
+      body = <div style={{...center,display:'grid',gridTemplateColumns:'1fr 1fr'}}>
+        <div style={{...document,...inverted,...rise(arrive(0)),gridColumn:'span 2',margin:'0 65px'}}>{items[0]}</div>
+        <svg width="100%" height="129" viewBox="0 0 860 129" preserveAspectRatio="none" style={{gridColumn:'span 2'}} aria-hidden>
+          <path d="M430 0v39q0 25-25 25H240q-25 0-25 25v40" fill="none" stroke={mono.ink} strokeWidth="3" {...draw(ease(frame,8,10))}/>
+          <path d="M430 0v39q0 25 25 25h165q25 0 25 25v40" fill="none" stroke={mono.ink} strokeWidth="3" {...draw(ease(frame,10,13))}/>
         </svg>
-        {items.slice(1).map((item, i) => <div key={i} style={{...panel, ...lift(arrive(i+1), 20), margin: '0 9px', alignContent: 'center'}}>{item}</div>)}
+        {items.slice(1).map((item,i) => <div key={i} style={{...document,...rise(arrive(i+1),25),margin:'0 12px',alignContent:'center'}}>{item}</div>)}
       </div>;
       break;
     case 'concept-orbit':
-      body = <div style={{...centered, position: 'relative', minHeight: 540}}>
-        <svg viewBox="0 0 864 540" width="100%" height="540" aria-hidden style={{position: 'absolute', inset: 0}}>
-          <ellipse cx="432" cy="255" rx="352" ry="183" fill="none" stroke="#aabfb4" strokeWidth="3"
-            pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(frame, 6, 15)}/>
-          <path d="M144 103Q278 158 432 255T720 412" fill="none" stroke={teal} strokeWidth="4"
-            pathLength="1" strokeDasharray="1" strokeDashoffset={1-ease(frame, 8, 17)}/>
+      body = <div style={{...center,position:'relative',height:498}}>
+        <svg width="100%" height="498" viewBox="0 0 860 498" aria-hidden style={{position:'absolute',inset:0,overflow:'visible'}}>
+          <ellipse cx="430" cy="241" rx="339" ry="131" fill="none" stroke="#a5a5a5" strokeWidth="2.5"
+            transform="rotate(22 430 241)" {...draw(ease(frame,3,21))}/>
+          <path d="M166 105Q305 153 430 244T686 391" stroke={mono.ink} strokeWidth="3" fill="none" {...draw(ease(frame,8,16))}/>
         </svg>
-        <div style={{...panel, ...lift(arrive(0)), position: 'absolute', left: 183, right: 183, top: 186, background: teal, color: 'white'}}>{items[0]}</div>
-        {items.slice(1).map((item, i) => <div key={i} style={{...panel, ...lift(arrive(i+1), 20), position: 'absolute',
-          ...(i ? {right: 0, top: 355} : {left: 0, top: 0}), width: 340, padding: '20px 24px', fontSize: 32}}>{item}</div>)}
+        <div style={{...document,...inverted,...rise(arrive(0)),position:'absolute',left:184,right:184,top:172}}>{items[0]}</div>
+        {items.slice(1).map((item,i) => <div key={i} style={{...document,...rise(arrive(i+1),33),position:'absolute',fontSize:34,
+          width:332,...(i ? {right:0,top:341} : {left:0,top:0})}}>{item}</div>)}
       </div>;
       break;
-    case 'rule-spotlight': {
-      const p = arrive(0, 8);
-      body = <div style={{...centered, ...panel, padding: '43px 30px'}}>
-        <div style={{position: 'relative', isolation: 'isolate', maxWidth: 760, margin: 'auto', fontSize: 66, color: '#fff', padding: '16px 28px',
-          clipPath: 'inset(0 '+100*(1-p)+'% 0 0)', background: teal, borderRadius: 14}}>{items[0]}</div>
-        <div style={{...lift(arrive(1), 18), marginTop: 28, color: teal}}>{items[1]}</div>
+    case 'rule-spotlight':
+      body = <div style={{...center,margin:'0 30px'}}>
+        <div style={{...document,...inverted,...rise(arrive(0),36),fontSize:66,letterSpacing:-2.4,padding:'23px 26px',
+          clipPath:arrive(0)<1 ? 'inset(-15px '+(1-arrive(0))*100+'% -65px -18px)' : undefined}}>{items[0]}</div>
+        <div style={{...maskedType(complete,36),borderTop:'2px solid '+mono.hairline,padding:'26px 20px 0',margin:'34px auto 0',
+          fontSize:49,fontWeight:530}}>{items[1]}</div>
       </div>;
       break;
-    }
     case 'tradeoff-balance': {
-      const tilt = (8*arrive(0)-14*arrive(1)+6*ease(frame, 15, 12));
-      body = <div style={{...centered, position: 'relative', paddingTop: 14}}>
-        <svg width="148" height="142" viewBox="0 0 148 142" aria-hidden style={{position: 'absolute', top: 242, left: 'calc(50% - 74px)'}}>
-          <path d="M74 9 135 126H13Z" fill={teal} opacity={ease(frame, 3, 8)}/>
-          <circle cx="74" cy="32" r="9" fill="#ecf3ed"/>
+      const tilt = 7*arrive(0)-13*arrive(1)+6*ease(frame,15,16);
+      body = <div style={{...center,position:'relative',height:391}}>
+        <svg width="148" height="150" viewBox="0 0 148 150" aria-hidden style={{position:'absolute',top:244,left:'calc(50% - 74px)',filter:'drop-shadow(0 8px 9px #0004)'}}>
+          <path d="M74 5 135 135H13Z" fill={mono.ink} opacity={ease(frame,3,10)}/>
+          <circle cx="74" cy="35" r="8" fill={mono.white} opacity={ease(frame,9,8)}/>
         </svg>
-        <div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 68, padding: '0 23px 18px',
-          borderBottom: '9px solid '+teal, transform: 'rotate('+tilt+'deg)', transformOrigin: '50% 100%',
-          opacity: ease(frame, 0, 8)}}>
-          {items.map((item, i) => <div key={i} style={{...panel, ...lift(arrive(i)), height: 212, alignContent: 'center'}}>{item}</div>)}
+        <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:85,padding:'0 20px 16px',
+          opacity:ease(frame,2,8),borderBottom:'9px solid '+mono.ink,transform:'rotate('+tilt+'deg)',transformOrigin:'50% 100%'}}>
+          {items.map((item,i) => <div key={i} style={{...document,...(i ? inverted : {}),...rise(arrive(i)),minHeight:237,alignContent:'center'}}>{item}</div>)}
         </div>
       </div>;
       break;
     }
     default:
-      throw new Error('Unknown editorial motion ' + preset);
+      throw new Error('Unknown editorial motion '+preset);
   }
-  return <div style={{position: 'absolute', top: 363, left: 106, right: 106, color: ink,
-    fontSize: 43, letterSpacing: -1.15, lineHeight: 1.1, fontWeight: 650, overflowWrap: 'anywhere'}}>
-    <div style={{...lift(ease(frame, 0, 8), 30), ...centered, fontSize: 82, fontWeight: 810, letterSpacing: -3.8,
-      lineHeight: 1.02, marginBottom: 58}}>{headline}</div>
+
+  return <div style={{position:'absolute',top:329,left:100,right:100,color:mono.ink,
+    fontSize:44,fontWeight:665,letterSpacing:-1.5,lineHeight:1.08,overflowWrap:'anywhere'}}>
+    <div style={{...center,...maskedType(land(frame,5),67),fontSize:titleSize,fontWeight:840,letterSpacing:-.053*titleSize,
+      lineHeight:.96,textWrap:'balance',marginBottom:68}}>{headline}</div>
     {body}
   </div>;
 };

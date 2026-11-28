@@ -46,6 +46,8 @@ For a named product, acquire its actual logo, app screenshots or published foota
 
 Reuse 19 basic animations, 19 compound source shots and 12 text-led graphics. Choose a transition at a change of claim, step or evidence. See the [plan contract](.agents/skills/muse-video-producer/references/plan-contract.md) for exact fields. In Remotion Studio, open `MuseLibraryReel` to see the new designs together, `TransitionAudition` to preview a specific direction, or `StudioSoundAudition` to play an individual WAV.
 
+The production stage uses monochrome typography and graphics around actual screenshots and footage. See the [reference study](.agents/skills/insiderforce-motion-engine/references/monochrome-reference.md) for the frame timings and how to review the edit.
+
 Muse uses motion sound effects by default. Pass `music_path` for your background track and use the [sound library contract](.agents/skills/insiderforce-audio-design/references/preset-sound-palette.md) for extra cues and optional imported effects.
 
 ```powershell

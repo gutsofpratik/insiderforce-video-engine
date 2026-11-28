@@ -61,6 +61,11 @@ class MusePlanTests(unittest.TestCase):
         self.assertEqual(result['beats'][0]['resources'], [])
         self.assertIsNone(result['brand_src'])
         self.assertIn('pop', {event['sound_family'] for event in result['motion_events']})
+        self.plan['beats'][0]['sound']='silent'
+        self.assertEqual(self.compile()['motion_events'],[])
+        self.plan['subject'] = ''
+        with self.assertRaisesRegex(ValueError, 'requested topic'):
+            self.compile()
 
     def test_handoff_keeps_word_boundaries_and_cues_the_visual_handoff(self):
         first = self.plan['beats'][0]
@@ -108,9 +113,13 @@ class MusePlanTests(unittest.TestCase):
         self.assertEqual(result['beats'][0]['graphic_items'], beat['graphic_items'])
         graphic_cues = [e for e in result['motion_events'] if '-graphic-' in e['id']]
         self.assertEqual([(e['event_frame'], e['sound_family']) for e in graphic_cues], [(8, 'digital'), (14, 'data')])
-        self.plan['beats'][0]['sound']='silent'
-        self.assertEqual(self.compile()['motion_events'],[])
-        self.plan['subject'] = ''
-        with self.assertRaisesRegex(ValueError, 'requested topic'):
-            self.compile()
+
+    def test_two_line_title_scores_each_landing_when_there_is_room(self):
+        first = self.plan['beats'][0]
+        first.update(preset='editorial-type', resources=[], headline='The setup\nThe payoff', accent_word_indices=[])
+        cues = self.compile()['motion_events']
+        self.assertEqual([(e['event_frame'], e['sound_family']) for e in cues], [(9, 'pop'), (19, 'contact')])
+        first.update(word_range=[0, 2], motion_anchor_words=[])
+        self.plan['beats'].append({**first, 'id': 'next', 'headline': '', 'word_range': [2, 4]})
+        self.assertEqual([e['event_frame'] for e in self.compile()['motion_events'] if e['id'].startswith('show-')], [5])
 if __name__=='__main__':unittest.main()

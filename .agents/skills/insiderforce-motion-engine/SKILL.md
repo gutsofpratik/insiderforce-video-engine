@@ -15,6 +15,7 @@ Build from a directed shot plan, not a repeated card template. The local archive
 - Give each shot a purpose: establish the outcome, expose the problem, reveal the mechanism, demonstrate proof, or resolve the result. Match motion to that purpose.
 - Establish attractive results early when the claim is visual. A still catalog or documentation scroll does not prove animation or product quality.
 - Choose typography as the main visual when a sentence changes the viewer's understanding. Separate large hero type from supporting narration. Do not put a small caption above the same card throughout the film.
+- Use the [monochrome reference study](references/monochrome-reference.md) for Muse's authored graphics. Set hero type in black on the light stage, use inverse plates to emphasize a result, and lift actual source material with neutral shadows. Use a two-line setup and payoff where the narration supports a staggered reveal.
 - Preserve an artifact between shots when it carries the idea forward. Reposition, crop, or scale it; keep context rails outside a changing content layer when useful.
 - Use defocus, hard cuts, slides, object replacement, and hold frames selectively. Some observed defocus transitions briefly expose empty canvas; judge the spoken beat, not a blanket ban on blank frames. Micro-drift does not count as new proof or a new shot.
 - Time actions against actual narration and verified word/clause timings. Word timing gives an anchor; it does not dictate every graphic entrance.

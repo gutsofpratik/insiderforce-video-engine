@@ -1,6 +1,7 @@
 {
   "first_item_frame": 7,
   "item_step_frames": 6,
+  "headline": { "single": 5, "setup": 9, "payoff": 19, "two_line_min_frames": 30 },
   "presets": [
     { "id": "prompt-stack", "roles": ["mechanism", "walkthrough"], "min_items": 2, "max_items": 4, "entrance_sound": "foley", "finish_sound": "contact", "purpose": "Stack the components of a prompt or brief as separate layers." },
     { "id": "reframe-cut", "roles": ["contrast", "reveal"], "min_items": 2, "max_items": 2, "entrance_sound": "wipe", "finish_sound": "contact", "purpose": "Strike a vague instruction and expose its concrete replacement." },

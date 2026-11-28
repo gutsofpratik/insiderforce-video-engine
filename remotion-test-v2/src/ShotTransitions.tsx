@@ -42,7 +42,7 @@ function geometry(preset: typeof transitionPresets[number], time: number): Geome
     case 'track-push': {
       const tilt = x && y ? y * 13 : y * 100;
       return {
-        incoming: {transform: translate(x * 100 * left, tilt * left)},
+        incoming: {transform: translate(x * 100 * left, tilt * left), boxShadow:'0 0 '+(50*pulse)+'px #0007'},
         outgoing: {transform: translate(-x * 100 * p, -tilt * p), filter: 'brightness(' + (1 - .12 * pulse) + ')'},
       };
     }
@@ -131,9 +131,9 @@ function geometry(preset: typeof transitionPresets[number], time: number): Geome
     case 'focus-pull':
       return {
         incoming: {
-          transform: translate(x * 4 * left, y * 4 * left) + ' scale(' + (1 + .18 * left) + ')',
+          transform: translate(x * 7 * left, y * 7 * left) + ' scale(' + (1 + .22 * left) + ')',
           transformOrigin: cx * 100 + '% ' + cy * 100 + '%',
-          filter: 'blur(' + (16 * left) + 'px)', opacity: p,
+          filter: 'blur(' + (25 * left) + 'px)', opacity: smooth((time-.14)/.66),
         },
         outgoing: {transform: 'scale(' + (1 + .1 * p) + ')', filter: 'blur(' + (18 * p) + 'px)'},
       };
@@ -141,8 +141,8 @@ function geometry(preset: typeof transitionPresets[number], time: number): Geome
       return {
         mask: sweep(-boundary, 2),
         ink: <g>
-          {sweep(-boundary - .11 * pulse, .13 * pulse)}
-          <g opacity={.35} fill="#fff">{sweep(-boundary - .12 * pulse, .015 * pulse)}</g>
+          {sweep(-boundary - .059 * pulse, .073 * pulse)}
+          <g opacity={.84} fill="#fff">{sweep(-boundary - .068 * pulse, .013 * pulse)}</g>
         </g>,
       };
     case 'orbit-match': {
@@ -182,7 +182,7 @@ export const ShotHandoff: React.FC<{
   incoming: React.ReactNode;
   outgoing: React.ReactNode;
   background?: string;
-}> = ({transition, incoming, outgoing, background = '#f2f2f2'}) => {
+}> = ({transition, incoming, outgoing, background = '#ededed'}) => {
   const frame = useCurrentFrame();
   const maskId = 'shot-handoff-' + useId().replace(/[^a-z\d-]/gi, '');
   const preset = byId.get(transition.id);
@@ -200,7 +200,8 @@ export const ShotHandoff: React.FC<{
       <AbsoluteFill style={{background, ...layers.incoming}}>{incoming}</AbsoluteFill>
     </AbsoluteFill>
     {layers.ink && <svg width="100%" height="100%" viewBox="0 0 1 1" preserveAspectRatio="none"
-      aria-hidden style={{position: 'absolute', color: transition.accent ?? '#b7684a', fill: 'currentColor', opacity: Math.sin(Math.PI*t), pointerEvents: 'none'}}>
+      aria-hidden style={{position: 'absolute', color: transition.accent ?? '#181818', fill: 'currentColor',
+        filter: 'drop-shadow(0 1px 2px #fff8)', opacity: Math.sin(Math.PI*t), pointerEvents: 'none'}}>
       {layers.ink}
     </svg>}
   </AbsoluteFill>;

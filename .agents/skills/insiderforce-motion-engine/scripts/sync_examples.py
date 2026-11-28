@@ -16,7 +16,7 @@ def main() -> int:
         'Primitives.tsx', 'TextLayout.ts', 'MotionToolkit.tsx', 'MotionPresets.tsx',
         'PresetMath.ts', 'motionPresets.catalog.json', 'AdvancedMotionMath.ts',
         'AdvancedMotionPresets.tsx', 'advancedPresets.catalog.json',
-        'EditorialMotion.tsx', 'editorialPresets.catalog.json',
+        'EditorialMotion.tsx', 'editorialPresets.catalog.json', 'MonochromeStage.tsx',
         'ShotTransitions.tsx', 'transitionPresets.catalog.json',
     ]
     missing = [str(source / name) for name in names if not (source / name).is_file()]

@@ -12,14 +12,14 @@ const FULL:Crop={x:0,y:0,width:1,height:1};
 export const SourcePanel:React.FC<{resource:SourceResource;width:number;height:number;crop?:Crop;style?:React.CSSProperties;flat?:boolean}>=({resource,width,height,crop=resource.crop??FULL,style,flat=false})=>{
   const geometry=cropGeometry(resource.width,resource.height,width,height,crop);
   const mediaStyle:React.CSSProperties={position:'absolute',...geometry,maxWidth:'none'};
-  return <div style={{position:'absolute',width,height,overflow:'hidden',borderRadius:flat?0:18,background:'#191919',boxShadow:flat?'none':'0 18px 40px #171a1929,0 2px 4px #171a1918',outline:flat?'none':'1px solid #ffffff55',...style}}>
+  return <div style={{position:'absolute',width,height,overflow:'hidden',borderRadius:flat?0:18,background:'#191919',boxShadow:flat?'none':'9px 34px 53px -17px #0006,0 7px 15px -5px #0005',outline:flat?'none':'1px solid #ffffff55',...style}}>
     {resource.kind==='video'?<OffthreadVideo src={resource.src} startFrom={resource.startFrom??0} muted style={mediaStyle}/>:<Img src={resource.src} style={mediaStyle}/>}
   </div>;
 };
-const Tag:React.FC<{text?:string;x:number;y:number;p:number;accent:string}>=({text,x,y,p,accent})=>text?<div style={{position:'absolute',left:x,top:y,opacity:p,transform:`translateY(${(1-p)*18}px)`,fontFamily:INTER_FONT,fontSize:31,fontWeight:600,padding:'11px 20px',borderRadius:12,background:'#fff',color:'#252823',boxShadow:'0 5px 18px #0001',borderLeft:`4px solid ${accent}`}}>{text}</div>:null;
+const Tag:React.FC<{text?:string;x:number;y:number;p:number;accent:string}>=({text,x,y,p,accent})=>text?<div style={{position:'absolute',left:x,top:y,opacity:p,transform:`translateY(${(1-p)*18}px)`,fontFamily:INTER_FONT,fontSize:31,fontWeight:600,padding:'11px 20px',borderRadius:12,background:'#fff',color:'#222222',boxShadow:'0 5px 18px #0001',borderLeft:`4px solid ${accent}`}}>{text}</div>:null;
 
 /** Compound shot recipes. `anchors` are local frames derived from final spoken clauses. */
-export const AdvancedShot:React.FC<{preset:string;resources:SourceResource[];headline?:string;startFrame?:number;anchors?:number[];duration?:number;width?:number;height?:number;intensity?:number;accent?:string;reducedMotion?:boolean;style?:React.CSSProperties}>=({preset,resources,headline='',startFrame=0,anchors=[24,48],duration=90,width=960,height=820,intensity=1,accent='#b7684a',reducedMotion=false,style})=>{
+export const AdvancedShot:React.FC<{preset:string;resources:SourceResource[];headline?:string;startFrame?:number;anchors?:number[];duration?:number;width?:number;height?:number;intensity?:number;accent?:string;reducedMotion?:boolean;style?:React.CSSProperties}>=({preset,resources,headline='',startFrame=0,anchors=[24,48],duration=90,width=960,height=820,intensity=1,accent='#181818',reducedMotion=false,style})=>{
   const absolute=useCurrentFrame();const frame=absolute-startFrame;
   if(!ADVANCED_PRESETS.some(p=>p.id===preset))throw new Error(`Unknown advanced preset: ${preset}`);
   if(resources.length<(ADVANCED_PRESETS.find(p=>p.id===preset)?.min_resources??1))throw new Error(`${preset} requires more genuine source resources or crops`);
@@ -113,7 +113,7 @@ export const AdvancedShot:React.FC<{preset:string;resources:SourceResource[];hea
     </>;
   } else if(preset==='cinematic-resource'){
     const tilt=(1-p)*power;
-    content=<><div style={{position:'absolute',inset:'10% 5%',background:`radial-gradient(ellipse,#d5bcb150,transparent 68%)`,opacity:p}}/><div style={{position:'absolute',left:width*.03,top:midY,width:width*.94,height:height*.67,perspective:1600}}>{panel(resource,width*.94,height*.67,0,0,{opacity:p,transform:`translateY(${tilt*90}px) rotateX(${tilt*14}deg) rotateY(${-tilt*12}deg) scale(${1-tilt*.10})`})}</div><Tag text={headline||resource.label} x={width*.08} y={height*.84} p={ease(frame,12,12)} accent={accent}/></>;
+    content=<><div style={{position:'absolute',inset:'10% 5%',background:`radial-gradient(ellipse,#a5a5a536,transparent 68%)`,opacity:p}}/><div style={{position:'absolute',left:width*.03,top:midY,width:width*.94,height:height*.67,perspective:1600}}>{panel(resource,width*.94,height*.67,0,0,{opacity:p,transform:`translateY(${tilt*90}px) rotateX(${tilt*14}deg) rotateY(${-tilt*12}deg) scale(${1-tilt*.10})`})}</div><Tag text={headline||resource.label} x={width*.08} y={height*.84} p={ease(frame,12,12)} accent={accent}/></>;
   }else if(preset==='ui-plane-explode'){
     const regions=resources.slice(1,4);const spread=(q-ease(frame,(anchors.at(-1)??48)+28,18)*.6)*power;
     content=<>{panel(resource,width*.9,height*.64,width*.05,height*.12,{opacity:1-q*.82,transform:`scale(${1-q*.03})`})}{regions.map((res,i)=>{

@@ -1,9 +1,10 @@
 import React from 'react';
-import {AbsoluteFill,Audio,Freeze,Img,Sequence,getRemotionEnvironment,staticFile,useCurrentFrame} from 'remotion';
+import {AbsoluteFill,Audio,Freeze,Img,Sequence,getRemotionEnvironment,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
 import {AdvancedShot,SourceResource} from './AdvancedMotionPresets';
-import {ease} from './AdvancedMotionMath';
 import {ShotHandoff, ShotTransition} from './ShotTransitions';
 import {EditorialMotion} from './EditorialMotion';
+import {MonochromeField, land, maskedType, studioMono} from './MonochromeStage';
+import editorialCatalog from './editorialPresets.catalog.json';
 import {INTER_FONT,KineticWordFlow,StudioCanvas} from './Primitives';
 type MuseBeat = {
   id: string;
@@ -20,22 +21,45 @@ type MuseBeat = {
 };
 export type MuseTimeline={canvas:{width:number;height:number;fps:number;duration_frames:number};audio_src:string;brand_src?:string|null;beats:MuseBeat[]};
 export type MuseRenderProps = {timeline: MuseTimeline | null};
-const EditorialHeading: React.FC<{headline: string}> = ({headline}) => {
-  const frame = useCurrentFrame();
-  const reveal = ease(frame,0,10);
-  const draw = ease(frame,4,16);
-  return <div style={{position:'absolute',left:110,right:110,top:475,textAlign:'center',fontFamily:INTER_FONT}}>
-    <div style={{fontSize:94,fontWeight:800,letterSpacing:-4,lineHeight:1.02,opacity:reveal,
-      clipPath:`inset(0 0 ${(1-reveal)*100}% 0)`,transform:`translateY(${(1-reveal)*44}px)`}}>{headline}</div>
-    <div style={{height:5,width:130,margin:'32px auto 0',background:'#b7684a',borderRadius:4,transform:`scaleX(${draw})`}}/>
+const EditorialHeading: React.FC<{headline: string; duration: number; overSource?: boolean}> = ({headline, duration, overSource}) => {
+  const current = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const frame = current * 30 / fps;
+  const size = overSource ? (headline.length>31 ? 72 : 93) : (headline.length>32 ? 103 : 144);
+  const lines = headline.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const [setup, payoff] = lines;
+  const timing = editorialCatalog.headline;
+  const staged = !overSource && lines.length === 2 && duration*30/fps >= timing.two_line_min_frames;
+  const setupProgress = land(frame,timing.setup);
+  const payoffProgress = land(frame,timing.payoff);
+  const setupSize = Math.min(83, 1330 / Math.max(setup?.length ?? 1, 1));
+  const payoffSize = Math.min(130, 1460 / Math.max(payoff?.length ?? 1, 1));
+  const top = overSource ? 323 : staged ? 596 : 466;
+  return <div style={{position:'absolute',left:98,right:98,top,textAlign:'center',fontFamily:INTER_FONT,
+    color:studioMono.ink,fontSize:size,fontWeight:830,letterSpacing:-size*.053,lineHeight:.98,textWrap:'balance'}}>
+    {staged ? <>
+      <div style={{marginBottom:14}}>
+        <span style={{display:'inline-block',fontSize:setupSize,letterSpacing:-setupSize*.048,opacity:Math.min(setupProgress*2.45,1),
+          clipPath:`inset(-4px ${(1-setupProgress)*58}% -4px 0)`,
+          transform:`translateX(${-82*(1-setupProgress)}px)`}}>{setup}</span>
+      </div>
+      <div style={{fontSize:payoffSize,letterSpacing:-payoffSize*.056,opacity:Math.min(payoffProgress*1.85,1),
+        transform:`translateY(${(1-payoffProgress)*29}px) scale(${.91+payoffProgress*.09})`}}>{payoff}</div>
+    </> : <div style={maskedType(land(frame,timing.single),overSource ? 32 : 68)}>{headline}</div>}
   </div>;
 };
-const BeatVisual: React.FC<{beat: MuseBeat}> = ({beat}) => beat.graphic_items ?
-  <EditorialMotion preset={beat.preset} headline={beat.headline} items={beat.graphic_items}/> : <>
-  {beat.headline && beat.preset==='editorial-type' && <EditorialHeading headline={beat.headline}/>}
-  {beat.headline&&!['type-resource-lockup','impact-poster','editorial-type'].includes(beat.preset)?<div style={{position:'absolute',left:100,right:100,top:380,fontFamily:INTER_FONT,fontSize:78,fontWeight:800,letterSpacing:-3,lineHeight:1.03,textAlign:'center'}}>{beat.headline}</div>:null}
-  {beat.preset==='editorial-type'?null:<AdvancedShot preset={beat.preset} resources={beat.resources.map(resource=>({...resource,src:staticFile(resource.src)}))} headline={beat.headline} anchors={beat.anchors} duration={beat.to-beat.from} intensity={beat.intensity??.8} style={{position:'absolute',left:60,top:beat.preset==='type-resource-lockup'?430:510}}/>}
-</>;
+const BeatVisual: React.FC<{beat: MuseBeat}> = ({beat}) => {
+  const embeddedHeadline = ['type-resource-lockup','impact-poster','shared-stage-dock'].includes(beat.preset);
+  return <>
+    <MonochromeField/>
+    {beat.graphic_items ? <EditorialMotion preset={beat.preset} headline={beat.headline} items={beat.graphic_items}/> : <>
+      {beat.headline && !embeddedHeadline && <EditorialHeading headline={beat.headline} duration={beat.to-beat.from} overSource={beat.preset!=='editorial-type'}/>}
+      {beat.preset!=='editorial-type' && <AdvancedShot preset={beat.preset} resources={beat.resources.map(resource=>({...resource,src:staticFile(resource.src)}))}
+        headline={embeddedHeadline ? beat.headline : undefined} anchors={beat.anchors} duration={beat.to-beat.from}
+        intensity={beat.intensity??.8} accent={studioMono.ink} style={{position:'absolute',left:60,top:beat.preset==='type-resource-lockup'?430:527}}/>}
+    </>}
+  </>;
+};
 
 export const MuseMappedShort:React.FC<MuseRenderProps>=({timeline})=>{
   if (!timeline) {
@@ -44,7 +68,7 @@ export const MuseMappedShort:React.FC<MuseRenderProps>=({timeline})=>{
     }
     return <AbsoluteFill style={{display:'grid',placeItems:'center',padding:110,fontFamily:'sans-serif',fontSize:56,textAlign:'center',backgroundColor:'#f2f2f2'}}>Load props.json from your Muse job to preview your video.</AbsoluteFill>;
   }
-  return <StudioCanvas backgroundColor="#f2f2f2" gridType="none" watermark="">
+  return <StudioCanvas backgroundColor={studioMono.paper} gridType="none" watermark="">
   <Audio src={staticFile(timeline.audio_src)}/>
   {timeline.beats.map((beat,index)=>{
     const previous = timeline.beats[index-1];

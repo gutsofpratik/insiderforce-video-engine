@@ -292,10 +292,10 @@ index 0000000..5aca402
 +}
 diff --git a/apps/server/src/video-studio.ts b/apps/server/src/video-studio.ts
 new file mode 100644
-index 0000000..bb6598f
+index 0000000..20dc804
 --- /dev/null
 +++ b/apps/server/src/video-studio.ts
-@@ -0,0 +1,400 @@
+@@ -0,0 +1,410 @@
 +import { spawn } from "node:child_process";
 +import { createHash } from "node:crypto";
 +import { access, mkdir, open, readFile, stat, writeFile } from "node:fs/promises";
@@ -307,7 +307,7 @@ index 0000000..bb6598f
 +
 +const hash = (text: string) => createHash("sha256").update(text).digest("hex");
 +export const videoInstructions =
-+  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. Use read_video_studio for the plan contract, resource shots, editorial graphics and sound library. Keep an acquired resource on screen across related clauses and animate its crop, scale, framing or emphasis. Cut by default, including at changes of step or evidence. Choose a named shot transition only if its movement makes a relationship clearer. An edit can have zero animated transitions. Keep the motion audio profile enabled unless the user asks for fewer effects. Select optional extra cues by exact asset ID for specific visible events. Music comes from the user. For software, source the actual interface. For other topics use relevant sourced media or an editorial motion graphic. Match the requested deliverable. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
++  " For video or script requests, work from the topic, sources or script supplied by the user. If no topic or script is present, ask what the video is about before drafting or rendering. Suggest angles within the user's topic. Preserve a final script as supplied unless asked to revise it. For new scripts, load default_script_structure from read_video_studio and draft in this order: Promise, Mechanism, Example, Payoff. Finish the useful takeaway before any requested CTA. Deliver the narration alone when the user asks only for a script. Use read_video_studio for the plan contract, resource shots, editorial graphics and sound library. Keep an acquired resource on screen across related clauses and animate its crop, scale, framing or emphasis. Cut by default, including at changes of step or evidence. Choose a named shot transition only if its movement makes a relationship clearer. An edit can have zero animated transitions. Keep the motion audio profile enabled unless the user asks for fewer effects. Select optional extra cues by exact asset ID for specific visible events. Music comes from the user. For software, source the actual interface. For other topics use relevant sourced media or an editorial motion graphic. Match the requested deliverable. For complete video production, submit the finished plan with start_video_production and inspect the render receipt.";
 +export type VideoState = {
 +  job_id: string;
 +  status: string;
@@ -367,16 +367,25 @@ index 0000000..bb6598f
 +      };
 +    }
 +    const read = (path: string) => readFile(join(this.root, path), "utf8");
-+    const [skill, mapping, presets, editorial, transitions, planContract, palette] =
-+      await Promise.all([
-+        read(".agents/skills/muse-video-producer/SKILL.md"),
-+        read(".agents/skills/insiderforce-shorts-director/references/script-mapping.md"),
-+        read("remotion-test-v2/src/advancedPresets.catalog.json"),
-+        read("remotion-test-v2/src/editorialPresets.catalog.json"),
-+        read("remotion-test-v2/src/transitionPresets.catalog.json"),
-+        read(".agents/skills/muse-video-producer/references/plan-contract.md"),
-+        read("remotion-test-v2/public/studio-sfx/sound-library.json"),
-+      ]);
++    const [
++      skill,
++      scriptStructure,
++      mapping,
++      presets,
++      editorial,
++      transitions,
++      planContract,
++      palette,
++    ] = await Promise.all([
++      read(".agents/skills/muse-video-producer/SKILL.md"),
++      read(".agents/skills/insiderforce-shorts-director/references/default-script-structure.md"),
++      read(".agents/skills/insiderforce-shorts-director/references/script-mapping.md"),
++      read("remotion-test-v2/src/advancedPresets.catalog.json"),
++      read("remotion-test-v2/src/editorialPresets.catalog.json"),
++      read("remotion-test-v2/src/transitionPresets.catalog.json"),
++      read(".agents/skills/muse-video-producer/references/plan-contract.md"),
++      read("remotion-test-v2/public/studio-sfx/sound-library.json"),
++    ]);
 +    const soundLibrary = JSON.parse(palette) as {
 +      source: string;
 +      publisher: string;
@@ -392,6 +401,7 @@ index 0000000..bb6598f
 +    return {
 +      available: true,
 +      skill,
++      default_script_structure: scriptStructure,
 +      script_mapping: mapping,
 +      presets: JSON.parse(presets),
 +      editorial_presets: JSON.parse(editorial),
@@ -642,7 +652,7 @@ index 0000000..bb6598f
 +  return [
 +    tool(
 +      "read_video_studio",
-+      "Read Muse's video skill, source-first script mapping, shot and transition catalogs, sound library and plan contract",
++      "Read Muse's default script structure, source-first shot mapping, shot and transition catalogs, sound library and plan contract",
 +      z.object({}),
 +      () => studio.guide(),
 +    ),
@@ -698,10 +708,10 @@ index 0000000..bb6598f
 +}
 diff --git a/docs/video-production.md b/docs/video-production.md
 new file mode 100644
-index 0000000..2bfc034
+index 0000000..283c18d
 --- /dev/null
 +++ b/docs/video-production.md
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,37 @@
 +# Local Muse video studio
 +
 +Muse can now produce vertical tech explainers using the sibling `editing skills` repository. This is a local host production adapter, separate from the Docker/E2B computer. Start/reload OpenMuse normally after code changes. The configured model backend can use it in chat and delegated work; the scripted sample backend and an external AG-UI agent do not automatically acquire these model tools.
@@ -712,13 +722,15 @@ index 0000000..2bfc034
 +
 +| Tool | Result |
 +|---|---|
-+| `read_video_studio` | Maintained skill, script mapping, source and editorial shot definitions, handoff catalog, sound library and topic-neutral plan contract |
++| `read_video_studio` | Maintained skill, default script structure, script mapping, source and editorial shot definitions, handoff catalog, sound library and topic-neutral plan contract |
 +| `acquire_video_resources` | Original images or official inline SVG paths, dimensions, source URLs and SHA256; no invented replacement UI |
 +| `start_video_production` | Idempotent local job from an authored JSON script/resource/shot map |
 +| `video_production_status` | Real worker stage, final engineering receipt and signed playback URL |
 +| `cancel_video_production` | Cancellation marker observed by the worker; existing work files remain available |
 +
 +Give Muse your topic, source material or script. Muse asks for the topic when it is missing and matches the requested deliverable. For a video, it builds assets and shots around the user’s script, then tracks the render to its receipt.
++
++New scripts use **Promise → Mechanism → Example → Payoff** from `default_script_structure`. Keep the user's supplied final narration when the user has already written it. Deliver narration alone for a script request.
 +
 +The editing skill has 19 basic presets, 19 compound resource shots and 12 editorial graphics. Cut by default. Choose a named `transition` on the incoming beat when the handoff communicates a relationship. The default mix scores visual stages and selected handoffs using 117 studio effects. Use `sound_events` to select individual assets and `sound_library_path` to import your own effects. Supply background music via `music_path`.
 +

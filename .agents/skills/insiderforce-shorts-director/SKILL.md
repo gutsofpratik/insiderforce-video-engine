@@ -11,9 +11,9 @@ Build a clear, useful short around the actual subject the user requested. For an
 
 Select two or three references matching the requested topic, visual family, and narrative format. The software/AI explainers and older business/psychology metaphor videos are different cohorts. Do not average their palettes, staging, pacing, or asset shares into quotas. Specify the source URLs and timestamp ranges you are actually using.
 
-Use [formats and editorial decisions](references/hooks-and-scripts.md) to choose a listicle, workflow transformation, comparison, launch explanation, or visual showcase. Use [evidence status](references/channel-telemetry-87.md) when consulting historical numbers. For a concrete annotated example, read [reference-062-ledger.json](references/reference-062-ledger.json).
+Use **Promise → Mechanism → Example → Payoff** for every new script. Read the [default script structure](references/default-script-structure.md) before drafting. The [editorial decisions](references/hooks-and-scripts.md) explain how lists, workflows and comparisons can develop the middle of that same structure. Use [evidence status](references/channel-telemetry-87.md) when consulting historical numbers.
 
-For complete narrative arcs and script-to-resource mapping, read [script mapping](references/script-mapping.md). It distinguishes analysis of 87 full caption streams from six manually interpreted software arcs and maps each clause's meaning to actual resources, continuity, motion and sound. For native OpenMuse production, use the [Muse producer](../muse-video-producer/SKILL.md).
+The full-script review covers all 87 archived caption streams. The [editorial decisions](references/hooks-and-scripts.md) include six detailed timestamped cases. Use [script mapping](references/script-mapping.md) to bind the final narration to resources, continuity, motion and sound. For native OpenMuse production, use the [Muse producer](../muse-video-producer/SKILL.md).
 
 ## Acquire the subject before designing shots
 

@@ -1,8 +1,8 @@
-# Formats and editorial decisions
+# Editorial decisions for the default script structure
 
 Reference hooks are observations, not scripts to copy verbatim or experimentally proven growth tactics. Historical view counts cannot isolate the effect of wording, topic, age, distribution, or editing.
 
-For an identifiable product, choose the format after acquiring its actual logo and relevant UI screenshots from app/official/web resources. Build the visual sequence from those assets. Existing screenshots can illustrate an app perfectly well; reserve live capture for actions that need changing state. An original illustrative diagram can connect or annotate real resources, but a made-up chat window or generic motion study is not a product screenshot.
+Draft with [Promise → Mechanism → Example → Payoff](default-script-structure.md). Use the examples below to decide how to develop the middle and choose evidence. For an identifiable product, acquire its actual logo and relevant UI screenshots from app or official resources before staging. Existing screenshots can illustrate a product. Use a recording when a shot needs to show changing state.
 
 | Format | Useful opening | Explanatory progression | Visual decisions |
 |---|---|---|---|
@@ -20,6 +20,19 @@ Useful observed approaches include a specific outcome, a concrete contrast, a cr
 Source `062_0JZtdAtJiyk` opens with an outcome-first three-item promise and proceeds to the first skill. Its point is not a compulsory wording template: the benefit is legible before a long explanation of the product category. See the timestamp ledger for inspected frames.
 
 The historical `SCRIPT_AND_HOOK_PATTERNS.json` contains auto-caption-derived hook examples and snapshot view counts. Names, technical terms, and sentence boundaries can be wrong. Verify the actual clip before quoting or timing a passage. Do not interpret phrase counts as conversion or retention data.
+
+## What the complete reference arcs teach
+
+| Reference | Caption-derived passage | Observed progression | Useful mapping decision |
+|---|---|---|---|
+| `062_0JZtdAtJiyk` | 0–3.6s, then item arcs through about 47s | Specific outcome → first item immediately → distinct problem/capability/consequence units → short finishing action | A useful listicle can begin its first item quickly and omit a category lecture or installation chapter |
+| `003_qGuDcRRJAD4` | First item about 5.4s; five item arcs through about 70.8s | Audience/list promise → browser blind spot → database workflow → security risk → design extraction → current documentation | Reuse list context, not the exact same card animation. Let each item's causal idea choose its visual structure |
+| `031_g3Mh8Hws-jo` | Authority about 0–16.1s; source/analogy about 16.1–26.4s | Credible person/project → named source → organizing analogy → specialized roles → broader system → learning → friction reduction | Some topics earn a longer opening through concrete authority and useful context. A universal three-second first-item rule would misread this format |
+| `046_AAtagrbBOto` | Creation explanation about 18.4–33.9s; revision about 33.9–44.4s | Creative capability → entry point → describe/create → change the existing result → conceptual resolution | The second half should add a meaningful new verb or capability. Here, revision develops the idea beyond initial creation |
+| `048_enFgYQvI1dM` | Concept definition about 14.7–27.8s; later memory/collaboration about 36–57.8s | Paid-tool contrast → alternative → intermediary concept → implementation/comparison → memory → collaboration | Explain unfamiliar machinery before escalating claims. Use acquired product identity/UI with a simple explanatory diagram around it |
+| `001_23cUNfHdJcc` | Core mechanism about 16.5–26.2s; differentiation about 53.8–75.5s | Publication outcome → entry action → upload/link mechanism → obstacles removed → use cases → updating/management | Preserve the promised artifact while changing its role. The same screenshot/link can connect setup, result and later management details |
+
+These are interpretations of specific source scripts, not verified claims about the products or explanations of their view counts. The full report retains source caption hashes and token/time ranges for checking the observations. The source creator's ebook/follow endings are separate offers; they are not a required ending for the user's video.
 
 ## Beat selection
 

@@ -9,7 +9,7 @@ Use for Muse's video jobs. The native OpenMuse adapter reads this skill through 
 
 ## Write and map the idea
 
-Read the director's [script mapping](../insiderforce-shorts-director/references/script-mapping.md) when writing. Select references with a matching narrative purpose. The report covers 87 complete caption streams, with six manually interpreted software arcs; automated role labels are candidates. Do not use view counts to claim that a writing pattern causes virality.
+Draft each new script with **Promise → Mechanism → Example → Payoff**. Read the director's [default script structure](../insiderforce-shorts-director/references/default-script-structure.md), based on a reading of all 87 archived transcripts. For a list, repeat the mechanism and example inside each item. Finish the substantive payoff before any requested CTA. Use [script mapping](../insiderforce-shorts-director/references/script-mapping.md) after the narration is final.
 
 Make the opening's benefit concrete. Each clause should add an outcome, mechanism, useful distinction, proof or resolution. Replace generic praise and feature lists with visible actions and consequences. Define a technical term only when it becomes necessary. A list can start immediately; a mechanism explanation can earn an analogy first. A comment/follow gate requires a real deliverable and the user's desired CTA. Never borrow unsupported numbers, exclusivity or creator authority from the reference scripts.
 

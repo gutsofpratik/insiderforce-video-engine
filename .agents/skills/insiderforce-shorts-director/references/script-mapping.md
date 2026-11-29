@@ -1,21 +1,8 @@
 # Map a script to resources, visual changes and sound
 
-Use this reference when turning a topic/script into a reusable shot plan. Acquire actual product logos, app screenshots and published footage first. Then choose the narrative format and map clauses onto those resources. Do not replace the named app with a generic sample UI or an abstract preset demonstration.
+Use the [default script structure](default-script-structure.md) to draft a new script. Use this reference to turn the final narration into a shot plan. Acquire actual product logos, app screenshots and published footage before staging, then map clauses onto the resources.
 
-The supporting analysis is `analysis/SCRIPT_STRUCTURE_REPORT.json`, rebuilt with `python scripts/analyze_script_structure.py`. It covers complete caption streams for 87 archived videos, with six software transcripts interpreted manually. Automatic role labels are candidates across the whole script; they are not exact semantic ground truth. Caption-derived times are approximate, and neither role counts nor runtime fifths establish a universal five-act formula. The 66 software/AI topics and 21 business/psychology topics are broad groups with variation inside each.
-
-## What the complete reference arcs teach
-
-| Reference | Caption-derived passage | Observed progression | Useful mapping decision |
-|---|---|---|---|
-| `062_0JZtdAtJiyk` | 0–3.6s, then item arcs through about 47s | Specific outcome → first item immediately → distinct problem/capability/consequence units → short finishing action | A useful listicle can begin its first item quickly and omit a category lecture or installation chapter |
-| `003_qGuDcRRJAD4` | First item about 5.4s; five item arcs through about 70.8s | Audience/list promise → browser blind spot → database workflow → security risk → design extraction → current documentation | Reuse list context, not the exact same card animation. Let each item's causal idea choose its visual structure |
-| `031_g3Mh8Hws-jo` | Authority about 0–16.1s; source/analogy about 16.1–26.4s | Credible person/project → named source → organizing analogy → specialized roles → broader system → learning → friction reduction | Some topics earn a longer opening through concrete authority and useful context. A universal three-second first-item rule would misread this format |
-| `046_AAtagrbBOto` | Creation explanation about 18.4–33.9s; revision about 33.9–44.4s | Creative capability → entry point → describe/create → change the existing result → conceptual resolution | The second half should add a meaningful new verb or capability. Here, revision develops the idea beyond initial creation |
-| `048_enFgYQvI1dM` | Concept definition about 14.7–27.8s; later memory/collaboration about 36–57.8s | Paid-tool contrast → alternative → intermediary concept → implementation/comparison → memory → collaboration | Explain unfamiliar machinery before escalating claims. Use acquired product identity/UI with a simple explanatory diagram around it |
-| `001_23cUNfHdJcc` | Core mechanism about 16.5–26.2s; differentiation about 53.8–75.5s | Publication outcome → entry action → upload/link mechanism → obstacles removed → use cases → updating/management | Preserve the promised artifact while changing its role. The same screenshot/link can connect setup, result and later management details |
-
-These are interpretations of specific source scripts, not verified claims about the products or explanations of their view counts. The full report retains source caption hashes and token/time ranges for checking the observations. The source creator's ebook/follow endings are separate offers; they are not a required ending for the user's video.
+The [full-script review](../../../../analysis/SCRIPT_ARC_REVIEW.json) records an editorial reading of every archived transcript. The supporting `analysis/SCRIPT_STRUCTURE_REPORT.json`, rebuilt with `python scripts/analyze_script_structure.py`, contains six deeper timestamped software case studies and automated role candidates across all 87 transcripts. Caption-derived times are approximate. The 66 software/AI topics and 21 business/psychology topics are broad groups with variation inside each.
 
 ## Map meaning before preset names
 

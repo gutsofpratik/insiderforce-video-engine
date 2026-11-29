@@ -6,7 +6,7 @@ The current inventory snapshot has **91 Shorts**, with **87 archived locally**. 
 
 ## Current production workflow
 
-1. Start with the user’s topic or supplied script. Choose a structure that fits the subject and evidence. Define audience, promise and first useful payoff.
+1. Start with the user’s topic or supplied script. Draft new scripts with the [default structure](.agents/skills/insiderforce-shorts-director/references/default-script-structure.md), **Promise → Mechanism → Example → Payoff**.
 2. Assign suitable evidence to every claim. Documentation proves resource existence; successful behavior needs actual results. Original explanatory graphics do not prove an external product works.
 3. Lock narration, generate provider boundaries or align the actual recording, and bind timing to the audio SHA256. Estimated timing stays draft.
 4. Bind script, assets, claims, shots, captions, sound anchors, master mix and dependencies in a manifest.
@@ -20,7 +20,7 @@ The sibling OpenMuse project now loads [Muse's video skill](.agents/skills/muse-
 
 The [OpenMuse adapter patch](integrations/openmuse/video-studio.patch) is based on OpenMuse commit `1ac68f3909f2478ab6280883f1ab5ea65eb5719d`. Run `git apply --check <path-to-patch>` from a clean OpenMuse checkout at that revision, then run `git apply <path-to-patch>`. Set `MUSE_VIDEO_WORKSPACE` to the absolute path of this repository before starting OpenMuse. The patch adds the video adapter and leaves the upstream authentication setup in place.
 
-Write the script and resource map as JSON following [the executable plan contract](.agents/skills/muse-video-producer/references/plan-contract.md). The compiler binds contiguous script word ranges, semantic emphasis and motion anchors to actual final narration. Acquired asset hashes, source bounds, actual audio hashes and renderer dependencies are validated. Each job takes its script and assets from the user’s topic. Text-led topics can use `editorial-type` without visual assets. Script guidance is supported by [87 complete caption streams and six manually interpreted software arcs](analysis/SCRIPT_STRUCTURE_REPORT.json), with [whole-arc editorial decisions](.agents/skills/insiderforce-shorts-director/references/script-mapping.md).
+Write the script and resource map as JSON following [the executable plan contract](.agents/skills/muse-video-producer/references/plan-contract.md). The compiler binds contiguous script word ranges, semantic emphasis and motion anchors to actual final narration. Acquired asset hashes, source bounds, actual audio hashes and renderer dependencies are validated. Each job takes its script and assets from the user’s topic. Text-led topics can use `editorial-type` without visual assets. The writing default is grounded in the [per-video editorial review of 87 scripts](analysis/SCRIPT_ARC_REVIEW.json) and [six timestamped case studies](analysis/SCRIPT_STRUCTURE_REPORT.json).
 
 The library has **50 shot and animation presets** and **112 between-shot transitions**. The transitions combine 14 motion designs with eight directions or reveal origins. Muse discovers these presets and **117 bundled studio sound effects** through `read_video_studio`.
 
